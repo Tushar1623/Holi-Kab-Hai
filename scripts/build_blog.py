@@ -1,3 +1,4 @@
+import csv
 import datetime
 import glob
 import html
@@ -589,7 +590,24 @@ def render_hindi_post_page(post: dict, related: list) -> str:
 """
 
 
-def render_blog_index(posts_by_slug: dict, bengali_posts: list, hindi_posts: list) -> str:
+def load_pack_blogs() -> list:
+    csv_path = os.path.join(
+        ROOT, "blog bank", "holikabhai_co_in_complete_blogs_pack", "BLOG_KEYWORD_MAP.csv"
+    )
+    if not os.path.exists(csv_path):
+        return []
+    rows = []
+    with open(csv_path, "r", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            rows.append({
+                "slug": r["Slug"].strip(),
+                "title": r["Title"].strip(),
+                "category": r["Category"].strip(),
+            })
+    return rows
+
+
+def render_blog_index(posts_by_slug: dict, bengali_posts: list, hindi_posts: list, pack_blogs: list) -> str:
     sections = []
     for group_name, slugs in TOPIC_GROUPS.items():
         cards = "\n".join(
@@ -616,6 +634,15 @@ def render_blog_index(posts_by_slug: dict, bengali_posts: list, hindi_posts: lis
     sections.append(
         f'<section class="card group-section" lang="hi"><h2>Hindi Holi guides</h2><div class="blog-list">{hi_cards}</div></section>'
     )
+
+    if pack_blogs:
+        pack_cards = "\n".join(
+            f'<a class="rel-card" href="/blogs/{p["slug"]}/"><strong>{html.escape(p["title"])}</strong><span>{html.escape(p["category"])}</span></a>'
+            for p in pack_blogs
+        )
+        sections.append(
+            f'<section class="card group-section"><h2>2027 Complete Guides (<a href="/blogs/">/blogs/</a>)</h2><div class="blog-list">{pack_cards}</div></section>'
+        )
 
     canonical = f"{BASE_URL}/blog/"
     return f"""<!DOCTYPE html>
@@ -656,12 +683,13 @@ def render_blog_index(posts_by_slug: dict, bengali_posts: list, hindi_posts: lis
 """
 
 
-def write_sitemap(posts: list):
+def write_sitemap(posts: list, pack_blogs: list):
     today = datetime.date.today().isoformat()
     urls = [
         (f"{BASE_URL}/", "weekly", "1.0"),
         (f"{BASE_URL}/hi/holi-kab-hai-2027/", "weekly", "0.9"),
         (f"{BASE_URL}/blog/", "weekly", "0.8"),
+        (f"{BASE_URL}/blogs/", "weekly", "0.9"),
         (f"{BASE_URL}/about/", "monthly", "0.5"),
         (f"{BASE_URL}/contact/", "monthly", "0.5"),
         (f"{BASE_URL}/privacy-policy/", "yearly", "0.3"),
@@ -670,6 +698,8 @@ def write_sitemap(posts: list):
     ]
     for p in posts:
         urls.append((f"{BASE_URL}/blog/{p['slug']}/", "monthly", "0.7"))
+    for p in pack_blogs:
+        urls.append((f"{BASE_URL}/blogs/{p['slug']}/", "monthly", "0.8"))
 
     items = "\n".join(
         f"  <url>\n    <loc>{loc}</loc>\n    <lastmod>{today}</lastmod>\n    <changefreq>{freq}</changefreq>\n    <priority>{prio}</priority>\n  </url>"
@@ -706,9 +736,11 @@ def main():
         if p["slug"] not in HINDI_SLUG_TO_GROUP:
             raise ValueError(f"Hindi slug not assigned to topic group: {p['slug']}")
 
+    pack_blogs = load_pack_blogs()
+
     os.makedirs(BLOG_OUT_DIR, exist_ok=True)
     with open(os.path.join(BLOG_OUT_DIR, "index.html"), "w", encoding="utf-8") as f:
-        f.write(render_blog_index(posts_by_slug, bengali_posts, hindi_posts))
+        f.write(render_blog_index(posts_by_slug, bengali_posts, hindi_posts, pack_blogs))
 
     for p in posts:
         group = SLUG_TO_GROUP[p["slug"]]
@@ -737,8 +769,8 @@ def main():
         with open(os.path.join(post_dir, "index.html"), "w", encoding="utf-8") as f:
             f.write(render_hindi_post_page(p, related))
 
-    total_urls = write_sitemap(posts + bengali_posts + hindi_posts)
-    print(f"Built {len(posts)} main + {len(bengali_posts)} Bengali + {len(hindi_posts)} Hindi blog posts, blog/index.html, and sitemap.xml ({total_urls} URLs).")
+    total_urls = write_sitemap(posts + bengali_posts + hindi_posts, pack_blogs)
+    print(f"Built {len(posts)} main + {len(bengali_posts)} Bengali + {len(hindi_posts)} Hindi blog posts + {len(pack_blogs)} pack guides, blog/index.html, and sitemap.xml ({total_urls} URLs).")
 
 
 if __name__ == "__main__":
