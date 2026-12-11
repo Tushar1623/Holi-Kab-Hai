@@ -182,7 +182,7 @@ h1.htitle .gtext{background:linear-gradient(90deg,#FF4E8C,#FFB300,#00D4FF,#B44FF
 .hl-answer a{color:var(--purple);text-decoration:none}
 
 /* ═══ 20-YEAR TABLE ═══ */
-.table-layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:30px;align-items:start}
+.table-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:30px;align-items:start}
 .twrap{overflow-x:auto;border-radius:var(--r);border:1px solid var(--border);box-shadow:var(--sh)}
 table.htbl{width:100%;border-collapse:collapse;background:#fff;font-size:.87rem}
 table.htbl thead th{padding:14px 17px;text-align:left;font-family:var(--fh);font-size:.92rem;font-weight:700;white-space:nowrap;position:sticky;top:var(--nav-h);z-index:10;background:var(--dark);color:#fff}
@@ -493,23 +493,7 @@ body.has-anchor .cookie-banner{bottom:56px}
 }
 </style>
 </head>
-<body class="has-anchor">
-
-<!-- ═══════════ ANCHOR AD — Sticky Bottom with Dismiss ═══════════ -->
-<div class="anchor-ad" id="anchorAd" role="complementary" aria-label="Advertisement" aria-live="polite">
-  <!-- SLOT 1 — ANCHOR / STICKY FOOTER — 320×50 mobile / 728×90 desktop
-       Format: anchor | Responsive: full-width
-       Replace ca-pub-XXXXXXXXXXXXXXXX → your publisher ID
-       Replace 1111111111 → your anchor ad unit slot ID -->
-  <ins class="adsbygoogle anchor-ad-inner"
-       style="display:block"
-       data-ad-client="ca-pub-3330152306250508"
-       data-ad-slot="1111111111"
-       data-ad-format="anchor"
-       data-full-width-responsive="true"></ins>
-  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-  <button class="anchor-close" onclick="closeAnchor()" aria-label="Close advertisement" title="Close ad">✕</button>
-</div>
+<body>
 
 <!-- ═══════════ HEADER ═══════════ -->
 <header>
@@ -574,21 +558,6 @@ body.has-anchor .cookie-banner{bottom:56px}
     </div>
   </div>
 </section>
-
-<!-- ═══════════ TOP BANNER AD — Production-Ready, CLS-Safe ═══════════ -->
-<div class="ad-banner-wrap" role="complementary" aria-label="Advertisement">
-  <!-- SLOT 2 — TOP BANNER — 728×90 desktop / 320×100 large mobile banner
-       Format: auto responsive | CLS-safe: min-height:90px reserved in CSS
-       Replace ca-pub-XXXXXXXXXXXXXXXX → your publisher ID
-       Replace 2222222222 → your banner ad unit slot ID -->
-  <ins class="adsbygoogle ad-slot-banner"
-       style="display:block"
-       data-ad-client="ca-pub-3330152306250508"
-       data-ad-slot="2222222222"
-       data-ad-format="auto"
-       data-full-width-responsive="true"></ins>
-  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-</div>
 
 <!-- ═══════════ 20-YEAR HOLI DATE TABLE ═══════════ -->
 <section class="sec" id="dates">
@@ -672,22 +641,6 @@ body.has-anchor .cookie-banner{bottom:56px}
                 <td class="hrangwali"><time datetime="2032-02-26"><strong>Thu, February 26, 2032</strong></time></td>
                 <td>Thursday</td>
                 <td><span class="tag t-approx">Approx</span> <span class="tag t-leap">Leap Year</span></td>
-              </tr>
-              <!-- IN-FEED AD — after 7th row, mid-table -->
-              <tr class="infeed-ad-row">
-                <td colspan="5" class="infeed-ad-cell">
-                  <!-- SLOT 3 — IN-FEED NATIVE (mid-table, after row 7)
-                       Format: fluid / in-article | Native look inside table
-                       Replace ca-pub-XXXXXXXXXXXXXXXX → your publisher ID
-                       Replace 3333333333 → your in-feed ad unit slot ID -->
-                  <ins class="adsbygoogle ad-slot-infeed"
-                       style="display:block;text-align:center"
-                       data-ad-layout="in-article"
-                       data-ad-format="fluid"
-                       data-ad-client="ca-pub-3330152306250508"
-                       data-ad-slot="3333333333"></ins>
-                  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-                </td>
               </tr>
               <!-- ROW 8: 2033 -->
               <tr>
@@ -808,23 +761,6 @@ body.has-anchor .cookie-banner{bottom:56px}
           ⚠️ Dates from 2028 onward are <em>approximate</em> based on astronomical projection of Phalgun Purnima (±1 day by region &amp; Panchang). Always verify muhurat from your local Panchang or Jyotishi closer to the year.<br>
           ✦ <strong>2040 Special:</strong> Holika Dahan falls on February 29 — a rare Leap Day occurrence!
         </p>
-      </div>
-      <div>
-        <!-- Sidebar Ad 300×250 -->
-        <div role="complementary" aria-label="Advertisement">
-          <!-- SLOT 4 — SIDEBAR MEDIUM RECTANGLE — 300×250
-               Format: auto (non-responsive — fixed sidebar unit)
-               Hidden on mobile via CSS: @media max-width:940px
-               Replace ca-pub-XXXXXXXXXXXXXXXX → your publisher ID
-               Replace 4444444444 → your sidebar ad unit slot ID -->
-          <ins class="adsbygoogle ad-slot-sidebar"
-               style="display:block"
-               data-ad-client="ca-pub-3330152306250508"
-               data-ad-slot="4444444444"
-               data-ad-format="auto"
-               data-full-width-responsive="false"></ins>
-          <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-        </div>
       </div>
     </div>
   </div>
@@ -1315,22 +1251,6 @@ body.has-anchor .cookie-banner{bottom:56px}
 
     </div>
 
-    <!-- ═══ IN-ARTICLE AD — Production-Ready ═══ -->
-    <div class="in-article-ad" role="complementary" aria-label="Advertisement">
-      <div class="ad-label">Advertisement</div>
-      <!-- SLOT 5 — IN-ARTICLE NATIVE (below blog knowledge grid)
-           Format: fluid / in-article | Blends naturally with editorial content
-           Replace ca-pub-XXXXXXXXXXXXXXXX → your publisher ID
-           Replace 5555555555 → your in-article ad unit slot ID -->
-      <ins class="adsbygoogle ad-slot-article"
-           style="display:block;text-align:center"
-           data-ad-layout="in-article"
-           data-ad-format="fluid"
-           data-ad-client="ca-pub-3330152306250508"
-           data-ad-slot="5555555555"></ins>
-      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-    </div>
-
   </div>
 </section>
 
@@ -1426,18 +1346,6 @@ body.has-anchor .cookie-banner{bottom:56px}
   </div>
 </section>
 
-<!-- ═══════════ REMIND ME ═══════════ -->
-<section class="sec sec-dark" id="remind" style="padding-top:0">
-  <div class="wrap">
-    <div class="remind-box">
-      <h3>Get Reminded Before Holi 2027</h3>
-      <p>Never miss the Holika Dahan muhurat again. Subscribe for a browser notification 7 days and 1 day before Holi 2027 (March 22, 2027).</p>
-      <button class="remind-btn" type="button" onclick="subscribeReminder(this)">Opt In: Remind Me Before Holi 2027</button>
-      <p class="remind-note">Push notification via browser. No app download required. Unsubscribe anytime.</p>
-    </div>
-  </div>
-</section>
-
 <!-- ═══════════ FAQ ═══════════ -->
 <section class="sec faq-sec" id="faq">
   <div class="wrap">
@@ -1528,7 +1436,6 @@ body.has-anchor .cookie-banner{bottom:56px}
             <li><strong>Religious focus:</strong> Strongly tied to the Vaishnava bhakti tradition and the life of Sri Chaitanya Mahaprabhu (born on Dol Purnima, 1486 CE).</li>
             <li><strong>Basanta Utsav:</strong> In Shantiniketan (Birbhum, WB), Rabindranath Tagore created the Basanta Utsav (Spring Festival) tradition — a uniquely artistic celebration combining classical music, dance, and abir play at dawn.</li>
           </ul>
-          <strong>Dol Jatra / Basanta Utsav 2026: Wednesday, March 4, 2026</strong> [VERIFY] — aligned with Rangwali Holi.
         </div></div>
       </div>
 
@@ -1543,7 +1450,6 @@ body.has-anchor .cookie-banner{bottom:56px}
             <li>Folk dance forms: <em>Goff</em> (rope dance), <em>Ghode Modni</em> (horse dance with wooden horses), <em>Morulem</em> (peacock dance), <em>Romta Mel</em> (harvest dance)</li>
             <li>Community celebrations across Panaji, Margao, Mapusa, and Vasco</li>
           </ul>
-          <strong>Shigmo 2026: approximately February 18 – March 4, 2026</strong> [VERIFY]. Color play takes place alongside North Indian Holi on March 4.
         </div></div>
       </div>
 
@@ -1552,7 +1458,7 @@ body.has-anchor .cookie-banner{bottom:56px}
           <span>What is Kaman Pandigai in South India? How is it related to Holi?</span><span class="farr" aria-hidden="true">▼</span>
         </button>
         <div class="fa" role="region"><div class="fa-inner">
-          <strong>Kaman Pandigai</strong> (Tamil Nadu) and <strong>Kama Dahanam</strong> (Andhra Pradesh/Telangana) are the South Indian equivalents of Holika Dahan, celebrated on the same Phalgun Purnima. The festival commemorates the mythological burning of <strong>Kamadeva</strong> — the god of love — by Lord Shiva's third eye (as described in the Shiva Purana). Effigies of Kamadeva and his consort Rati are publicly burned. The following day (Rangapanchami) features color play in some communities. Unlike North Indian Holi (which centers on Prahlad-Holika mythology), Kaman Pandigai is rooted in Shiva-Parvati-Kama mythology — reflecting the different devotional traditions of South India. <strong>Kaman Pandigai 2026: March 3–4, 2026</strong> [VERIFY].
+          <strong>Kaman Pandigai</strong> (Tamil Nadu) and <strong>Kama Dahanam</strong> (Andhra Pradesh/Telangana) are the South Indian equivalents of Holika Dahan, celebrated on the same Phalgun Purnima. The festival commemorates the mythological burning of <strong>Kamadeva</strong> — the god of love — by Lord Shiva's third eye (as described in the Shiva Purana). Effigies of Kamadeva and his consort Rati are publicly burned. The following day (Rangapanchami) features color play in some communities. Unlike North Indian Holi (which centers on Prahlad-Holika mythology), Kaman Pandigai is rooted in Shiva-Parvati-Kama mythology — reflecting the different devotional traditions of South India.
         </div></div>
       </div>
 
@@ -1635,7 +1541,7 @@ body.has-anchor .cookie-banner{bottom:56px}
         <summary class="disc-summary">🔒 Privacy Policy</summary>
         <div class="disc-body">
           <h4>Privacy Policy — HoliKabHai.co.in</h4>
-          <p><strong>Effective Date:</strong> January 1, 2026 &nbsp;|&nbsp; <strong>Last Updated:</strong> May 2026</p>
+          <p><strong>Effective Date:</strong> [Effective Date] &nbsp;|&nbsp; <strong>Last Updated:</strong> 11 December 2026 &nbsp;|&nbsp; <a href="/privacy-policy/">Read full authoritative Privacy Policy</a></p>
           <p><strong>1. Information We Collect.</strong> We collect information you provide directly (e.g. via the Contact Us form: name, email address, message content), and information collected automatically when you visit this site, including: IP address, browser type, referring URL, pages viewed, and time spent on site — via Google Analytics and Google AdSense cookies.</p>
           <p><strong>2. Google AdSense &amp; Cookies.</strong> This site uses Google AdSense to serve advertisements. Google uses cookies (including the DoubleClick cookie) to serve ads based on your prior visits to this and other websites. You can opt out of personalised advertising at <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer">google.com/settings/ads</a> or via the <a href="https://www.aboutads.info" target="_blank" rel="noopener noreferrer">Network Advertising Initiative opt-out page</a>. Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to our website or other websites.</p>
           <p><strong>3. Use of Information.</strong> We use collected data to: operate and improve the site; serve relevant advertisements via Google AdSense; respond to user queries submitted via the Contact form; and comply with legal obligations under the Information Technology Act 2000 (India) and the Digital Personal Data Protection Act 2023 (DPDP Act).</p>
@@ -2497,39 +2403,6 @@ document.querySelectorAll('.lang-btn').forEach(b=>{
   if(!T[l])l='en';
   applyLang(l);
 })();
-
-/* ═══════════════════════════════════════════════
-   REMIND ME — OneSignal Push Notification
-   (Activate by un-commenting SDK in <head> and
-    replacing YOUR_ONESIGNAL_APP_ID)
-═══════════════════════════════════════════════ */
-function subscribeReminder(btn){
-  if(typeof OneSignal!=='undefined'){
-    OneSignal.push(function(){
-      OneSignal.showNativePrompt();
-      OneSignal.sendTag('remind_holi_2027','true');
-    });
-    btn.textContent='✅ Reminder Set! We\'ll notify you 7 days before Holi 2027';
-    btn.style.background='linear-gradient(135deg,#22C55E,#16A34A)';
-    btn.disabled=true;
-  }else{
-    btn.textContent='⚙️ OneSignal SDK not loaded — see <head> comments to activate';
-    btn.style.background='rgba(255,255,255,.15)';
-    btn.style.border='1px solid rgba(255,255,255,.3)';
-    btn.disabled=true;
-  }
-}
-
-/* ═══════════════════════════════════════════════
-   ANCHOR AD DISMISS
-═══════════════════════════════════════════════ */
-function closeAnchor(){
-  const a=document.getElementById('anchorAd');
-  if(a){
-    a.style.display='none';
-    document.body.classList.remove('has-anchor');
-  }
-}
 
 /* ═══════════════════════════════════════════════
    FAQ ACCORDION
