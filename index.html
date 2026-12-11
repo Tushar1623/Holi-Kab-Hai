@@ -2653,40 +2653,14 @@ function submitContactForm(){
     return;
   }
 
-  /* ── Formspree production endpoint ──────────────────────────
-     Replace YOUR_FORM_ID with the ID from your Formspree
-     dashboard (e.g. "xpwzgkrd"). Sign up free at formspree.io.
-     No backend, no server — works on Cloudflare Pages out of box.
-  ─────────────────────────────────────────────────────────── */
-  const FORMSPREE_ID = 'YOUR_FORM_ID';
-  const submitBtn = document.querySelector('.form-submit');
-  if(submitBtn){ submitBtn.textContent='Sending…'; submitBtn.disabled=true; }
-
-  fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-    body: JSON.stringify({
-      name:    document.getElementById('cf-name')?.value    || '',
-      email:   email.value,
-      subject: document.getElementById('cf-subject')?.value || '',
-      message: msg.value
-    })
-  })
-  .then(r => {
-    if(r.ok){
-      const fv=document.getElementById('contact-form-view');
-      const sv=document.getElementById('contact-success-view');
-      if(fv)fv.style.display='none';
-      if(sv)sv.style.display='block';
-    } else {
-      alert('Something went wrong. Please try again or email us directly.');
-      if(submitBtn){ submitBtn.textContent='Send Message 🚀'; submitBtn.disabled=false; }
-    }
-  })
-  .catch(()=>{
-    alert('Network error. Please check your connection and try again.');
-    if(submitBtn){ submitBtn.textContent='Send Message 🚀'; submitBtn.disabled=false; }
-  });
+  const name = document.getElementById('cf-name')?.value || '';
+  const subj = document.getElementById('cf-subject')?.value || 'HoliKabHai Contact';
+  const body = `From: ${name} (${email.value})\n\n${msg.value}`;
+  window.location.href = `mailto:[Contact Email Address]?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+  const fv=document.getElementById('contact-form-view');
+  const sv=document.getElementById('contact-success-view');
+  if(fv)fv.style.display='none';
+  if(sv)sv.style.display='block';
 }</script>
 <script>
 (function(){
