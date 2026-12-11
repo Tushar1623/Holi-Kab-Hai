@@ -4,7 +4,7 @@ slug: holi-faq
 target_keyword: holi faq
 meta_description: Answers to common questions about Holi: what it is, Holika Dahan vs Rangwali Holi, public holidays, safety and what to bring.
 author: [AUTHOR NAME]
-last_updated: [DATE]
+last_updated: 11 December 2026
 ---
 
 # Holi FAQs: Answers to Common Questions About the Festival of Colours

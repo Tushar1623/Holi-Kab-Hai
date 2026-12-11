@@ -4,7 +4,7 @@ slug: holi-songs-and-music
 target_keyword: holi songs
 meta_description: A guide to Holi songs and music, from traditional Braj folk songs to popular films tunes, and how to enjoy them on the day.
 author: [AUTHOR NAME]
-last_updated: [DATE]
+last_updated: 11 December 2026
 ---
 
 # Holi Songs and Music: Folk Traditions and Popular Holi Tunes

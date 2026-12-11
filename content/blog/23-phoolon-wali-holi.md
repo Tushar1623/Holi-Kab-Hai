@@ -4,7 +4,7 @@ slug: phoolon-wali-holi
 target_keyword: phoolon wali holi
 meta_description: Phoolon wali Holi, the flower Holi of Vrindavan: what happens, where it is held and what to expect as a visitor.
 author: [AUTHOR NAME]
-last_updated: [DATE]
+last_updated: 11 December 2026
 ---
 
 # Phoolon Wali Holi in Vrindavan: The Flower Festival Explained

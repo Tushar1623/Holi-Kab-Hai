@@ -4,7 +4,7 @@ slug: holi-quotes
 target_keyword: holi quotes
 meta_description: 30 short Holi quotes about colour, friendship, forgiveness and spring, ready to share on cards, posts and messages.
 author: [AUTHOR NAME]
-last_updated: [DATE]
+last_updated: 11 December 2026
 ---
 
 # Holi Quotes: 30 Short Quotes About Colour, Friendship and New Beginnings

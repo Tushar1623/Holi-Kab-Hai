@@ -4,7 +4,7 @@ slug: happy-holi-wishes-hindi
 target_keyword: happy holi wishes in hindi
 meta_description: होली की शुभकामनाएँ और संदेश हिंदी में, परिवार, दोस्तों और बच्चों के लिए। सरल और दिल से लिखे गए संदेश।
 author: [AUTHOR NAME]
-last_updated: [DATE]
+last_updated: 11 December 2026
 ---
 
 # होली की शुभकामनाएँ: परिवार और दोस्तों के लिए संदेश

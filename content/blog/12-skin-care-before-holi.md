@@ -4,7 +4,7 @@ slug: skin-care-before-holi
 target_keyword: skin care before holi
 meta_description: Simple skin care steps to take before Holi, from moisturising to sun protection, so colours wash off more easily.
 author: [AUTHOR NAME]
-last_updated: [DATE]
+last_updated: 11 December 2026
 ---
 
 # Skin Care Before Holi: How to Protect Your Skin from Colour

@@ -4,7 +4,7 @@ slug: holi-in-kolkata
 target_keyword: holi in kolkata
 meta_description: Holi in Kolkata: how the city celebrates Dol Jatra and Holi, the traditions and tips for locals and visitors.
 author: [AUTHOR NAME]
-last_updated: [DATE]
+last_updated: 11 December 2026
 ---
 
 # Holi in Kolkata: Where to Celebrate Dol Jatra and Holi in the City

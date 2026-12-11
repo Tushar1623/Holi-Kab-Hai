@@ -4,7 +4,7 @@ slug: holi-in-punjab
 target_keyword: holi in punjab
 meta_description: How Punjab celebrates Holi: the traditions, food, colour play and the link to Hola Mohalla, explained for readers and visitors.
 author: [AUTHOR NAME]
-last_updated: [DATE]
+last_updated: 11 December 2026
 ---
 
 # Holi in Punjab: Customs, Food and How Punjabis Celebrate Holi

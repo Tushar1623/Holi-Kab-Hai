@@ -4,7 +4,7 @@ slug: holi-photography-tips
 target_keyword: holi photography tips
 meta_description: Holi photography tips: how to protect your camera, use good light, freeze motion and take respectful photos of people.
 author: [AUTHOR NAME]
-last_updated: [DATE]
+last_updated: 11 December 2026
 ---
 
 # Holi Photography Tips: How to Capture Colour Without Ruining Your Camera

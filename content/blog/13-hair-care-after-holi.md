@@ -4,7 +4,7 @@ slug: hair-care-after-holi
 target_keyword: hair care after holi
 meta_description: How to remove Holi colour from hair safely, with gentle washing steps and care tips to stop dryness and damage.
 author: [AUTHOR NAME]
-last_updated: [DATE]
+last_updated: 11 December 2026
 ---
 
 # Hair Care After Holi: How to Wash Colour Out of Your Hair

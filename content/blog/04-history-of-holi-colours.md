@@ -4,7 +4,7 @@ slug: history-of-holi-colours
 target_keyword: history of holi colours
 meta_description: How Holi colours began as flowers and herbs, and how gulal became the colour most people use today.
 author: [AUTHOR NAME]
-last_updated: [DATE]
+last_updated: 11 December 2026
 ---
 
 # The History of Holi Colours: From Flowers and Herbs to Gulal

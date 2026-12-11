@@ -4,7 +4,7 @@ slug: holi-day-checklist
 target_keyword: holi checklist
 meta_description: A Holi day checklist for before, during and after the festival: preparation, safety, clean-up and aftercare, in one printable list.
 author: [AUTHOR NAME]
-last_updated: [DATE]
+last_updated: 11 December 2026
 ---
 
 # Holi Day Checklist: Before, During and After the Festival

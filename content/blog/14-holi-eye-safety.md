@@ -4,7 +4,7 @@ slug: holi-eye-safety
 target_keyword: holi eye safety
 meta_description: Holi eye safety tips: how to protect your eyes while playing, and what to do if colour gets in them. Includes when to see a doctor.
 author: [AUTHOR NAME]
-last_updated: [DATE]
+last_updated: 11 December 2026
 ---
 
 # Holi Eye Safety: What to Do If Colour Gets in Your Eyes

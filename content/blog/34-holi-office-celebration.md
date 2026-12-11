@@ -4,7 +4,7 @@ slug: holi-office-celebration
 target_keyword: holi office party
 meta_description: Holi office party ideas: opt-in colour play, food, music and team games that keep colleagues comfortable and respected.
 author: [AUTHOR NAME]
-last_updated: [DATE]
+last_updated: 11 December 2026
 ---
 
 # Holi Office Celebration: Ideas for a Fun, Respectful Workplace Party

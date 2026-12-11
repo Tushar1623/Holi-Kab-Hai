@@ -4,7 +4,7 @@ slug: holi-party-ideas
 target_keyword: holi party ideas
 meta_description: Holi party ideas for home and small gatherings: safe colour zones, music, food stations and games for all ages.
 author: [AUTHOR NAME]
-last_updated: [DATE]
+last_updated: 11 December 2026
 ---
 
 # Holi Party Ideas: Fun, Safe and Colourful Celebrations at Home

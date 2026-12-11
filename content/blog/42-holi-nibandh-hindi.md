@@ -4,7 +4,7 @@ slug: holi-nibandh-hindi
 target_keyword: holi par nibandh
 meta_description: होली पर निबंध हिंदी में छात्रों के लिए: छोटा और बड़ा दोनों संस्करण, होलिका दहन, रंगवाली होली और महत्व के साथ।
 author: [AUTHOR NAME]
-last_updated: [DATE]
+last_updated: 11 December 2026
 ---
 
 # होली पर निबंध: छात्रों के लिए छोटा और बड़ा निबंध

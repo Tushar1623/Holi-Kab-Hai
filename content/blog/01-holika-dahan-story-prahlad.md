@@ -4,7 +4,7 @@ slug: holika-dahan-story-prahlad
 target_keyword: holika dahan story
 meta_description: The legend of Prahlad and Holika behind Holika Dahan, explained simply, with what the bonfire symbolises.
 author: [AUTHOR NAME]
-last_updated: [DATE]
+last_updated: 11 December 2026
 ---
 
 # The Story of Holika and Prahlad: Why Holika Dahan Is Lit

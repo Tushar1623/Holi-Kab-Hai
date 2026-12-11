@@ -4,7 +4,7 @@ slug: origin-of-holi-legends
 target_keyword: origin of holi
 meta_description: The origin of Holi explained through its main legends: Prahlad and Holika, Kamadeva, Putana and Radha Krishna, with a note on how stories vary.
 author: [AUTHOR NAME]
-last_updated: [DATE]
+last_updated: 11 December 2026
 ---
 
 # The Origin of Holi: Legends, Stories and How the Festival Began

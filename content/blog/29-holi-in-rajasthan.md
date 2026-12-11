@@ -4,7 +4,7 @@ slug: holi-in-rajasthan
 target_keyword: holi in rajasthan
 meta_description: Holi in Rajasthan: Dhulandi traditions, Mewar celebrations in Udaipur and folk music, explained for readers and visitors.
 author: [AUTHOR NAME]
-last_updated: [DATE]
+last_updated: 11 December 2026
 ---
 
 # Holi in Rajasthan: Dhulandi, Mewar Traditions and Local Celebrations

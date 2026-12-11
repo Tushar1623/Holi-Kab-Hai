@@ -4,7 +4,7 @@ slug: protect-car-bike-holi-colours
 target_keyword: protect car from holi colours
 meta_description: How to protect your car and bike from Holi colours and water: cover them, park safely, and clean paint and chrome quickly.
 author: [AUTHOR NAME]
-last_updated: [DATE]
+last_updated: 11 December 2026
 ---
 
 # How to Protect Your Car and Bike from Holi Colours

@@ -4,7 +4,7 @@ slug: gujiya-recipe
 target_keyword: gujiya recipe
 meta_description: A simple gujiya recipe for Holi with khoya and dry fruit filling, step-by-step instructions and storage tips.
 author: [AUTHOR NAME]
-last_updated: [DATE]
+last_updated: 11 December 2026
 ---
 
 # Gujiya Recipe: Crisp Holi Sweets Step by Step

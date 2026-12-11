@@ -4,7 +4,7 @@ slug: dry-holi-eco-friendly
 target_keyword: eco friendly holi
 meta_description: How to celebrate an eco-friendly dry Holi: use dry natural colours, save water, and clean up responsibly.
 author: [AUTHOR NAME]
-last_updated: [DATE]
+last_updated: 11 December 2026
 ---
 
 # Dry Holi: How to Celebrate an Eco-Friendly Holi Without Wasting Water

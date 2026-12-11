@@ -4,7 +4,7 @@ slug: shigmo-goa
 target_keyword: shigmo goa
 meta_description: Shigmo in Goa: the spring festival's history, float parades, folk dances and what to expect as a visitor.
 author: [AUTHOR NAME]
-last_updated: [DATE]
+last_updated: 11 December 2026
 ---
 
 # Shigmo in Goa: Spring Festival, Parades and Folk Dances

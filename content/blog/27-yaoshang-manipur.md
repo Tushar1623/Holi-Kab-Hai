@@ -4,7 +4,7 @@ slug: yaoshang-manipur
 target_keyword: yaoshang manipur holi
 meta_description: Yaoshang in Manipur: the Holi-season festival of lights, dance and community, explained for visitors and readers.
 author: [AUTHOR NAME]
-last_updated: [DATE]
+last_updated: 11 December 2026
 ---
 
 # Yaoshang in Manipur: The Festival of Lights and Thabal Chongba

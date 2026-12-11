@@ -4,7 +4,7 @@ slug: holi-in-bengal-vs-north-india
 target_keyword: holi in bengal
 meta_description: How Holi is celebrated in Bengal compared with north India: names, rituals, music, food and the role of temples.
 author: [AUTHOR NAME]
-last_updated: [DATE]
+last_updated: 11 December 2026
 ---
 
 # Holi in Bengal vs North India: How the Celebrations Differ

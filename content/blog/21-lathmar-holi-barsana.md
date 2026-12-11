@@ -4,7 +4,7 @@ slug: lathmar-holi-barsana
 target_keyword: lathmar holi
 meta_description: Lathmar Holi in Barsana and Nandgaon explained: the tradition, what visitors see, and how to plan a respectful visit.
 author: [AUTHOR NAME]
-last_updated: [DATE]
+last_updated: 11 December 2026
 ---
 
 # Lathmar Holi in Barsana: The Playful Festival of Sticks and Colours

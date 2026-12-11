@@ -4,7 +4,7 @@ slug: holi-rangoli-designs
 target_keyword: holi rangoli designs
 meta_description: Easy Holi rangoli designs for doorsteps and courtyards, with colours, materials and step-by-step ideas for beginners.
 author: [AUTHOR NAME]
-last_updated: [DATE]
+last_updated: 11 December 2026
 ---
 
 # Holi Rangoli Designs: Easy Patterns for Your Doorstep

@@ -4,7 +4,7 @@ slug: easy-holi-drawing-kids
 target_keyword: holi drawing easy
 meta_description: Easy Holi drawing ideas for kids, with step-by-step instructions, materials and simple colouring tips for school projects.
 author: [AUTHOR NAME]
-last_updated: [DATE]
+last_updated: 11 December 2026
 ---
 
 # Easy Holi Drawing for Kids: Step-by-Step Ideas for Beginners

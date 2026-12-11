@@ -4,7 +4,7 @@ slug: speech-on-holi-school
 target_keyword: speech on holi
 meta_description: A short speech on Holi for school assemblies and competitions, with a simple structure students can memorise.
 author: [AUTHOR NAME]
-last_updated: [DATE]
+last_updated: 11 December 2026
 ---
 
 # Speech on Holi for School: Short Speech for Assembly and Competitions

@@ -4,7 +4,7 @@ slug: rangwali-holi-vs-dhulandi
 target_keyword: rangwali holi vs dhulandi
 meta_description: Rangwali Holi and Dhulandi are both colour-play days. Here is how the names differ and where each is used.
 author: [AUTHOR NAME]
-last_updated: [DATE]
+last_updated: 11 December 2026
 ---
 
 # Rangwali Holi vs Dhulandi: What Is the Difference?

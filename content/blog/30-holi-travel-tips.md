@@ -4,7 +4,7 @@ slug: holi-travel-tips
 target_keyword: holi travel tips
 meta_description: Holi travel tips for visitors: how to plan trips, book stays and transport, pack, and enjoy Holi celebrations across India.
 author: [AUTHOR NAME]
-last_updated: [DATE]
+last_updated: 11 December 2026
 ---
 
 # Holi Travel Tips: How to Plan a Trip to Holi Celebrations in India

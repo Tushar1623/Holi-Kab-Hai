@@ -4,7 +4,7 @@ slug: remove-holi-colour-from-skin
 target_keyword: how to remove holi colour from skin
 meta_description: How to remove Holi colour from skin safely, with oil, gentle cleansers and aftercare, and what to avoid to prevent irritation.
 author: [AUTHOR NAME]
-last_updated: [DATE]
+last_updated: 11 December 2026
 ---
 
 # How to Remove Holi Colour from Skin: Gentle Steps That Work

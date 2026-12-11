@@ -4,7 +4,7 @@ slug: safe-holi-colours-checklist
 target_keyword: safe holi colours
 meta_description: How to choose safe Holi colours: what to check on the label, which ingredients to avoid, and how to test a product before use.
 author: [AUTHOR NAME]
-last_updated: [DATE]
+last_updated: 11 December 2026
 ---
 
 # How to Choose Safe Holi Colours: A Label Checklist

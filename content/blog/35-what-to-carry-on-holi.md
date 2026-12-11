@@ -4,7 +4,7 @@ slug: what-to-carry-on-holi
 target_keyword: what to carry on holi
 meta_description: What to carry on Holi: a practical packing list covering clothes, eye and skin protection, water, phones and first aid.
 author: [AUTHOR NAME]
-last_updated: [DATE]
+last_updated: 11 December 2026
 ---
 
 # What to Carry on Holi: A Packing List for Colour Day

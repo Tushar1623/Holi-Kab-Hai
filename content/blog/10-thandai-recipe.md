@@ -4,7 +4,7 @@ slug: thandai-recipe
 target_keyword: thandai recipe
 meta_description: A homemade thandai recipe for Holi, made with almonds, fennel, poppy seeds and cardamom. Non-alcoholic, served chilled.
 author: [AUTHOR NAME]
-last_updated: [DATE]
+last_updated: 11 December 2026
 ---
 
 # Thandai Recipe for Holi: Homemade Chilled Milk Drink

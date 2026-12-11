@@ -4,7 +4,7 @@ slug: holi-shayari-hindi
 target_keyword: holi shayari
 meta_description: होली शायरी हिंदी में: दोस्तों, परिवार और प्रेमियों के लिए छोटी और मीठी शायरी, रंगों और प्यार के संदेश के साथ।
 author: [AUTHOR NAME]
-last_updated: [DATE]
+last_updated: 11 December 2026
 ---
 
 # होली शायरी: दोस्तों और परिवार के लिए छोटी शायरी

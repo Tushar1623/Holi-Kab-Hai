@@ -4,7 +4,7 @@ slug: essay-on-holi-english
 target_keyword: essay on holi
 meta_description: Essay on Holi in English for students: a short 150-word and a longer 300-word version, with key facts and meaning.
 author: [AUTHOR NAME]
-last_updated: [DATE]
+last_updated: 11 December 2026
 ---
 
 # Essay on Holi in English: Short and Long Versions for Students

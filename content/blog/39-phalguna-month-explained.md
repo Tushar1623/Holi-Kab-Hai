@@ -4,7 +4,7 @@ slug: phalguna-month-explained
 target_keyword: phalguna month
 meta_description: What the Phalguna month is in the Hindu calendar, why Holi falls on Phalguna Purnima, and how the month differs between calendars.
 author: [AUTHOR NAME]
-last_updated: [DATE]
+last_updated: 11 December 2026
 ---
 
 # Phalguna Month Explained: Why Holi Falls in Phalguna

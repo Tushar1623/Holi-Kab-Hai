@@ -4,7 +4,7 @@ slug: holi-celebration-in-school
 target_keyword: holi celebration in school
 meta_description: How schools can celebrate Holi safely and inclusively: dry colours, opt-in play, classroom activities and parent communication.
 author: [AUTHOR NAME]
-last_updated: [DATE]
+last_updated: 11 December 2026
 ---
 
 # Holi Celebration in School: Safe, Inclusive Ideas for Teachers and Parents

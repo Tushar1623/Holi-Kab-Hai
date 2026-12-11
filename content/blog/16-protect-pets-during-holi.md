@@ -4,7 +4,7 @@ slug: protect-pets-during-holi
 target_keyword: how to protect pets during holi
 meta_description: How to protect dogs and cats during Holi: keep them indoors, avoid colour and loud noise, and what to do if a pet reacts.
 author: [AUTHOR NAME]
-last_updated: [DATE]
+last_updated: 11 December 2026
 ---
 
 # How to Protect Pets During Holi: A Safety Checklist for Dogs and Cats

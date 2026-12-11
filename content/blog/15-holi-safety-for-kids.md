@@ -4,7 +4,7 @@ slug: holi-safety-for-kids
 target_keyword: holi safety for kids
 meta_description: Holi safety for kids: simple rules for colour play, eyes, skin, water and sweets, plus what to do if a child has a reaction.
 author: [AUTHOR NAME]
-last_updated: [DATE]
+last_updated: 11 December 2026
 ---
 
 # Holi Safety for Kids: Rules for Safe and Happy Colour Play

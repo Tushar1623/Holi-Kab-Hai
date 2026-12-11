@@ -4,7 +4,7 @@ slug: braj-holi-guide
 target_keyword: braj holi
 meta_description: A guide to Braj Holi in Mathura, Vrindavan, Nandgaon and Barsana: the traditions, the timeline and tips for visitors.
 author: [AUTHOR NAME]
-last_updated: [DATE]
+last_updated: 11 December 2026
 ---
 
 # Braj Holi Guide: Mathura, Vrindavan and Nandgaon Celebrations

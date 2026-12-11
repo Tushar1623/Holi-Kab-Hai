@@ -4,7 +4,7 @@ slug: basanta-utsav-shantiniketan
 target_keyword: basanta utsav shantiniketan
 meta_description: Basanta Utsav at Shantiniketan: Bengal's spring festival, its music, dance and colour, and tips for visitors in Holi season.
 author: [AUTHOR NAME]
-last_updated: [DATE]
+last_updated: 11 December 2026
 ---
 
 # Basanta Utsav at Shantiniketan: Bengal's Spring Festival and Holi

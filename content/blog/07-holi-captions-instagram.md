@@ -4,7 +4,7 @@ slug: holi-captions-instagram
 target_keyword: holi captions
 meta_description: Holi captions for Instagram and WhatsApp, grouped by mood: funny, romantic, family and festive, ready to copy.
 author: [AUTHOR NAME]
-last_updated: [DATE]
+last_updated: 11 December 2026
 ---
 
 # Holi Captions for Instagram and WhatsApp: 40 Ideas for Your Photos

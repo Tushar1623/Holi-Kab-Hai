@@ -4,7 +4,7 @@ slug: holi-first-aid-basics
 target_keyword: holi first aid
 meta_description: Holi first aid basics for common problems: eye irritation, skin reactions, cuts, heat tiredness, and when to call for emergency help.
 author: [AUTHOR NAME]
-last_updated: [DATE]
+last_updated: 11 December 2026
 ---
 
 # Holi First Aid Basics: What to Do for Common Holi Injuries

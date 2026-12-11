@@ -4,7 +4,7 @@ slug: holi-poem-hindi
 target_keyword: holi poem in hindi
 meta_description: होली पर हिंदी कविताएँ: बच्चों और बड़ों के लिए सरल और मधुर कविताएँ, रंगों और प्रेम के संदेश के साथ।
 author: [AUTHOR NAME]
-last_updated: [DATE]
+last_updated: 11 December 2026
 ---
 
 # होली पर कविता: हिंदी में सरल कविताएँ

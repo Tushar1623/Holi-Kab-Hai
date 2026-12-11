@@ -4,7 +4,7 @@ slug: hola-mohalla-anandpur-sahib
 target_keyword: hola mohalla
 meta_description: Hola Mohalla at Anandpur Sahib: the Sikh festival of martial arts, processions and langar, with visitor tips and dates to check.
 author: [AUTHOR NAME]
-last_updated: [DATE]
+last_updated: 11 December 2026
 ---
 
 # Hola Mohalla at Anandpur Sahib: Sikh Festival of Valour and Martial Arts

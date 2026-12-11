@@ -4,7 +4,7 @@ slug: basant-panchami-and-holi
 target_keyword: basant panchami and holi
 meta_description: How Basant Panchami, the spring festival of Saraswati, leads into Holi: the traditions, colours and what each festival celebrates.
 author: [AUTHOR NAME]
-last_updated: [DATE]
+last_updated: 11 December 2026
 ---
 
 # Basant Panchami and Holi: How Spring Festivals Connect

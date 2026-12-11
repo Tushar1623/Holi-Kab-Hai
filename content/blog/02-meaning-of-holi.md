@@ -4,7 +4,7 @@ slug: meaning-of-holi
 target_keyword: holi festival meaning
 meta_description: What Holi means, why it is celebrated, and the values behind the festival of colours, explained for first-time readers.
 author: [AUTHOR NAME]
-last_updated: [DATE]
+last_updated: 11 December 2026
 ---
 
 # What Does Holi Mean? The Meaning and Message of the Festival of Colours

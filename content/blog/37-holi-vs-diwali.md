@@ -4,7 +4,7 @@ slug: holi-vs-diwali
 target_keyword: holi vs diwali
 meta_description: Holi vs Diwali explained: the dates, the lunar cycle, the traditions, the food and the meaning behind each festival.
 author: [AUTHOR NAME]
-last_updated: [DATE]
+last_updated: 11 December 2026
 ---
 
 # Holi vs Diwali: Key Differences Between Two of India's Biggest Festivals
