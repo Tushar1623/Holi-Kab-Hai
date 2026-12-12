@@ -8,6 +8,7 @@
   <link rel="canonical" href="https://holikabhai.co.in/terms-of-service/">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#1C0A3A">
+  <script id="schema-organization" type="application/ld+json"></script>
   <style>
     :root{--bg:#faf8ff;--dark:#1C0A3A;--purple:#5B21B6;--pink:#FF1E7A;--gold:#FFB300;--text:#1f1635;--muted:#5c5275;--card:#ffffff;--border:#e7e0f7}
     *{box-sizing:border-box;margin:0;padding:0}
@@ -49,34 +50,34 @@
   <main>
     <article class="card">
       <h1>Terms of Service</h1>
-      <p class="meta"><strong>Effective Date:</strong> [Effective Date] &nbsp;|&nbsp; <strong>Last Updated:</strong> 11 December 2026 &nbsp;|&nbsp; <strong>Operator:</strong> [Operator / Legal Entity Name]</p>
+      <p class="meta"><strong>Effective Date:</strong> <span data-legal="effectiveDate"></span> &nbsp;|&nbsp; <strong>Last Updated:</strong> <span data-legal="lastUpdatedDate"></span> &nbsp;|&nbsp; <strong>Operator:</strong> <span data-legal="operatorLegalName"></span></p>
 
       <h2>1. Acceptance of Terms</h2>
-      <p>By accessing or using <strong>HoliKabHai.co.in</strong> (the "Site"), operated by <strong>[Operator / Legal Entity Name]</strong>, you agree to be bound by these Terms of Service. If you do not agree, please discontinue use of the Site.</p>
+      <p>By accessing or using <strong data-legal="brandName">HoliKabHai.co.in</strong> (the "Site"), operated by <strong data-legal="operatorLegalName"></strong>, you agree to be bound by these Terms of Service. If you do not agree, please discontinue use of the Site.</p>
 
       <h2>2. Informational Purpose</h2>
       <p>The Site publishes festival dates, Holika Dahan muhurat details, regional guides, and general cultural information for planning and educational purposes only. Always confirm ritual timings with your local Panchang or qualified Jyotishi.</p>
 
       <h2>3. Intellectual Property</h2>
-      <p>All original text, layout, graphics, and code on the Site are the intellectual property of <strong>[Operator / Legal Entity Name]</strong> / HoliKabHai.co.in unless otherwise noted. Substantial reproduction without prior written permission is prohibited.</p>
+      <p>All original text, layout, graphics, and code on the Site are the intellectual property of <strong data-legal="operatorLegalName"></strong> / <span data-legal="brandName">HoliKabHai.co.in</span> unless otherwise noted. Substantial reproduction without prior written permission is prohibited.</p>
 
       <h2>4. Advertising &amp; Affiliate Links</h2>
       <p>The Site displays third-party advertisements (including Google AdSense) and may include affiliate links. We are not responsible for the content, products, or practices of external third-party websites.</p>
 
       <h2>5. Limitation of Liability</h2>
-      <p>To the fullest extent permitted by applicable law, <strong>[Operator / Legal Entity Name]</strong> and HoliKabHai.co.in shall not be liable for any direct, indirect, incidental, or consequential damages arising from your use of the Site or reliance on its content.</p>
+      <p>To the fullest extent permitted by applicable law, <strong data-legal="operatorLegalName"></strong> and <span data-legal="brandName">HoliKabHai.co.in</span> shall not be liable for any direct, indirect, incidental, or consequential damages arising from your use of the Site or reliance on its content.</p>
 
       <h2>6. Governing Law &amp; Jurisdiction</h2>
-      <p>These Terms are governed by the laws of India. Any disputes shall be subject to the exclusive jurisdiction of the courts at <strong>[City / State, India]</strong>.</p>
+      <p>These Terms are governed by the laws of India. Any disputes shall be subject to the exclusive jurisdiction of the courts at <strong data-legal="jurisdictionCityState"></strong>.</p>
 
       <h2>7. Contact</h2>
-      <p>Questions regarding these Terms may be sent to <strong>[Contact Email Address]</strong> or <strong>[Postal Address]</strong>, or via our <a href="/contact/">Contact Us</a> page.</p>
+      <p>Questions regarding these Terms may be sent to <strong><a data-legal-email="contactEmail" href="mailto:"></a></strong> or <strong data-legal="postalAddress"></strong>, or via our <a href="/contact/">Contact Us</a> page.</p>
     </article>
   </main>
 
   <footer>
     <div class="foot-wrap">
-      <div>© 2026–2027 HoliKabHai.co.in · Operated by [Operator / Legal Entity Name]</div>
+      <div>© <span data-legal-year>2026</span> <span data-legal="brandName">HoliKabHai.co.in</span> · Operated by <span data-legal="operatorLegalName"></span></div>
       <div class="foot-links">
         <a href="/about/">About</a>
         <a href="/contact/">Contact</a>
@@ -86,5 +87,6 @@
       </div>
     </div>
   </footer>
+  <script src="/assets/site-legal-config.js"></script>
 </body>
 </html>

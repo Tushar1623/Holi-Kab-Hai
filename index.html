@@ -13,7 +13,7 @@
 <link rel="alternate" hreflang="hi" href="https://holikabhai.co.in/hi/holi-kab-hai-2027/" />
 <link rel="alternate" hreflang="x-default" href="https://holikabhai.co.in/" />
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
-<meta name="author" content="Holi Kab Hai">
+<meta name="author" content="HoliKabHai.co.in">
 <meta name="theme-color" content="#1C0A3A">
 
 <!-- ═══ OPEN GRAPH ═══ -->
@@ -21,7 +21,7 @@
 <meta property="og:url" id="og-url" content="/">
 <meta property="og:title" content="Holi 2027 Date: 22 March (Mon) | Holika Dahan 21 March">
 <meta property="og:description" content="Holika Dahan 21 March, Holi 22 March 2027. Check Phalgun Purnima Tithi, Pradosh Kaal muhurat, live IST countdown &amp; 20-year Holi calendar.">
-<meta property="og:site_name" content="Holi Kab Hai">
+<meta property="og:site_name" content="HoliKabHai.co.in">
 <meta property="og:locale" content="en_IN">
 <meta property="og:image" id="og-image" content="/assets/og-holi-2026.webp">
 <meta property="og:image:width" content="1200">
@@ -56,6 +56,7 @@
 <script id="schema-breadcrumb" type="application/ld+json"></script>
 <script id="schema-events" type="application/ld+json"></script>
 <script id="schema-website" type="application/ld+json"></script>
+<script id="schema-organization" type="application/ld+json"></script>
 <script id="schema-howto" type="application/ld+json"></script>
 
 <style>
@@ -498,7 +499,7 @@ body.has-anchor .cookie-banner{bottom:56px}
 <!-- ═══════════ HEADER ═══════════ -->
 <header>
   <nav aria-label="Main navigation">
-    <a href="/" class="logo"><em>Holi</em> Kab Hai</a>
+    <a href="/" class="logo"><em>HoliKabHai</em>.co.in</a>
     <ul class="nav-links" id="navLinks" role="list">
       <li><a href="#dates">Dates</a></li>
       <li><a href="#astro">Muhurat</a></li>
@@ -1515,7 +1516,7 @@ body.has-anchor .cookie-banner{bottom:56px}
 <footer>
   <!-- ── Main footer row ── -->
   <div class="footer-in">
-    <div class="flogo">🎨 <em>Holi</em> Kab Hai</div>
+    <div class="flogo">🎨 <em>HoliKabHai</em>.co.in</div>
     <nav class="flinks" aria-label="Footer site navigation">
       <a href="#dates">Dates</a>
       <a href="#astro">Muhurat</a>
@@ -1527,7 +1528,7 @@ body.has-anchor .cookie-banner{bottom:56px}
       <a href="/contact/">Contact</a>
     </nav>
     <div style="text-align:right;font-size:.78rem;opacity:.6">
-      © 2026 HoliKabHai.co.in · होली कब है<br>
+      © <span data-legal-year>2026</span> <span data-legal="brandName">HoliKabHai.co.in</span> · Operated by <span data-legal="operatorLegalName"></span><br>
       Holi 2027: <time datetime="2027-03-22">March 22, Monday</time>
     </div>
   </div>
@@ -1788,7 +1789,7 @@ body.has-anchor .cookie-banner{bottom:56px}
         },
         "organizer":{
           "@type":"Organization",
-          "name":"Holi Kab Hai",
+          "name":"HoliKabHai.co.in",
           "url": o + "/"
         }
       },
@@ -1858,7 +1859,7 @@ body.has-anchor .cookie-banner{bottom:56px}
         },
         "organizer":{
           "@type":"Organization",
-          "name":"Holi Kab Hai",
+          "name":"HoliKabHai.co.in",
           "url": o + "/"
         }
       },
@@ -1894,7 +1895,7 @@ body.has-anchor .cookie-banner{bottom:56px}
         },
         "organizer":{
           "@type":"Organization",
-          "name":"Holi Kab Hai",
+          "name":"HoliKabHai.co.in",
           "url": o + "/"
         }
       },
@@ -1930,7 +1931,7 @@ body.has-anchor .cookie-banner{bottom:56px}
         },
         "organizer":{
           "@type":"Organization",
-          "name":"Holi Kab Hai",
+          "name":"HoliKabHai.co.in",
           "url": o + "/"
         }
       },
@@ -1965,19 +1966,21 @@ body.has-anchor .cookie-banner{bottom:56px}
         },
         "organizer":{
           "@type":"Organization",
-          "name":"Holi Kab Hai",
+          "name":"HoliKabHai.co.in",
           "url": o + "/"
         }
       }
     ];
 
     /* WebSite */
+    const cfg = window.siteLegalConfig || {};
     const ws = {
       "@context":"https://schema.org","@type":"WebSite",
-      "name":"Holi Kab Hai","url": o + "/",
+      "@id": o + "/#website",
+      "name": cfg.brandName && cfg.brandName.indexOf('[') !== 0 ? cfg.brandName : "HoliKabHai.co.in","url": o + "/",
       "description":"Reference guide for Holi festival dates (Holi 2027 on March 22, Holika Dahan on March 21), 20-year Holi calendar 2026–2046, Phalgun Purnima calculation, regional celebrations, and safety tips.",
       "potentialAction":{"@type":"SearchAction","target": o + "/?q={search_term_string}","query-input":"required name=search_term_string"},
-      "publisher":{"@type":"Organization","name":"Holi Kab Hai","url": o + "/"}
+      "publisher":{"@id": o + "/#organization"}
     };
 
     /* HowTo */
@@ -2529,7 +2532,12 @@ function submitContactForm(){
   const name = document.getElementById('cf-name')?.value || '';
   const subj = document.getElementById('cf-subject')?.value || 'HoliKabHai Contact';
   const body = `From: ${name} (${email.value})\n\n${msg.value}`;
-  window.location.href = `mailto:[Contact Email Address]?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+  const contactEmail = (window.siteLegalConfig && window.siteLegalConfig.contactEmail) || '';
+  if (!contactEmail || contactEmail.indexOf('[') === 0) {
+    alert('Please configure contactEmail in /assets/site-legal-config.js or visit /contact/.');
+    return;
+  }
+  window.location.href = `mailto:${contactEmail}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
   const fv=document.getElementById('contact-form-view');
   const sv=document.getElementById('contact-success-view');
   if(fv)fv.style.display='none';
@@ -2549,5 +2557,6 @@ function submitContactForm(){
   document.addEventListener('keydown',function(e){ if(e.key==='Escape') setOpen(false); });
 })();
 </script>
+<script src="/assets/site-legal-config.js"></script>
 </body>
 </html>

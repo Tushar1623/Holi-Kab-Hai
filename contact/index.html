@@ -8,6 +8,8 @@
   <link rel="canonical" href="https://holikabhai.co.in/contact/">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#1C0A3A">
+  <script id="schema-organization" type="application/ld+json"></script>
+  <script id="schema-contact" type="application/ld+json"></script>
   <style>
     :root{--bg:#faf8ff;--dark:#1C0A3A;--purple:#5B21B6;--pink:#FF1E7A;--gold:#FFB300;--text:#1f1635;--muted:#5c5275;--card:#ffffff;--border:#e7e0f7}
     *{box-sizing:border-box;margin:0;padding:0}
@@ -54,25 +56,25 @@
   <main>
     <article class="card">
       <h1>Contact Us</h1>
-      <p class="meta"><strong>Last Updated:</strong> 11 December 2026</p>
+      <p class="meta"><strong>Last Updated:</strong> <span data-legal="lastUpdatedDate"></span></p>
       <p>Have a question about Holi 2027 dates, a regional Panchang correction, a privacy/data request under the DPDP Act 2023, or a general suggestion? Reach us using the details or form below.</p>
 
       <h2>Direct Contact Details</h2>
       <p>
-        <strong>Operator:</strong> [Operator / Legal Entity Name]<br>
-        <strong>Email:</strong> [Contact Email Address]<br>
-        <strong>Postal Address:</strong> [Postal Address]<br>
+        <strong>Operator:</strong> <span data-legal="operatorLegalName"></span><br>
+        <strong>Email:</strong> <a data-legal-email="contactEmail" href="mailto:"></a><br>
+        <strong>Postal Address:</strong> <span data-legal="postalAddress"></span><br>
         <strong>Response Time:</strong> Typically within 48–72 business hours.
       </p>
 
       <h2>Send a Message</h2>
-      <p>Please email us directly at <a href="mailto:[Contact Email Address]">[Contact Email Address]</a>. By contacting us, you acknowledge our <a href="/privacy-policy/">Privacy Policy</a>.</p>
+      <p>Please email us directly at <a data-legal-email="contactEmail" href="mailto:"></a>. By contacting us, you acknowledge our <a href="/privacy-policy/">Privacy Policy</a>.</p>
     </article>
   </main>
 
   <footer>
     <div class="foot-wrap">
-      <div>© 2026–2027 HoliKabHai.co.in · Operated by [Operator / Legal Entity Name]</div>
+      <div>© <span data-legal-year>2026</span> <span data-legal="brandName">HoliKabHai.co.in</span> · Operated by <span data-legal="operatorLegalName"></span></div>
       <div class="foot-links">
         <a href="/about/">About</a>
         <a href="/contact/">Contact</a>
@@ -82,5 +84,6 @@
       </div>
     </div>
   </footer>
+  <script src="/assets/site-legal-config.js"></script>
 </body>
 </html>

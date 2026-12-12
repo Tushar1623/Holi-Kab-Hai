@@ -8,6 +8,8 @@
   <link rel="canonical" href="https://holikabhai.co.in/about/">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#1C0A3A">
+  <script id="schema-organization" type="application/ld+json"></script>
+  <script id="schema-about" type="application/ld+json"></script>
   <style>
     :root{--bg:#faf8ff;--dark:#1C0A3A;--purple:#5B21B6;--pink:#FF1E7A;--gold:#FFB300;--text:#1f1635;--muted:#5c5275;--card:#ffffff;--border:#e7e0f7}
     *{box-sizing:border-box;margin:0;padding:0}
@@ -50,7 +52,7 @@
   <main>
     <article class="card">
       <h1>About HoliKabHai.co.in</h1>
-      <p class="meta"><strong>Last Updated:</strong> 11 December 2026 &nbsp;|&nbsp; <strong>Published by:</strong> [Operator / Legal Entity Name]</p>
+      <p class="meta"><strong>Last Updated:</strong> <span data-legal="lastUpdatedDate"></span> &nbsp;|&nbsp; <strong>Published by:</strong> <span data-legal="operatorLegalName"></span></p>
 
       <h2>Our Mission</h2>
       <p><strong>HoliKabHai.co.in</strong> is a dedicated reference guide for Holi festival dates, Holika Dahan muhurat timings, Phalgun Purnima Tithi explanations, and regional celebration traditions across India. Our goal is to provide clear, verified, and accessible festival information in English, Hindi, Bengali, Marathi, and Gujarati.</p>
@@ -59,16 +61,16 @@
       <p>Hindu festival dates depend on the lunisolar Hindu Panchang, local sunrise times, and evening Pradosh Kaal rules. For confirmed upcoming years—such as <strong>Holika Dahan 2027 on Sunday, March 21, 2027</strong> and <strong>Rangwali Holi 2027 on Monday, March 22, 2027</strong>—we cross-check published almanacs including Drik Panchang and regional Panchang references. Long-range future projections (2028–2046) are clearly labeled as approximate until official annual Panchangs are published.</p>
 
       <h2>Editorial Independence &amp; Transparency</h2>
-      <p>HoliKabHai.co.in is independently operated by <strong>[Operator / Legal Entity Name]</strong> at <strong>[Postal Address]</strong>. The site is supported by display advertising (Google AdSense) and clearly disclosed affiliate recommendations. Advertising and affiliate partnerships never influence our calendar dates, Panchang notes, or safety guidance.</p>
+      <p><span data-legal="brandName">HoliKabHai.co.in</span> is independently operated by <strong data-legal="operatorLegalName"></strong> at <strong data-legal="postalAddress"></strong>. The site is supported by display advertising (Google AdSense) and clearly disclosed affiliate recommendations. Advertising and affiliate partnerships never influence our calendar dates, Panchang notes, or safety guidance.</p>
 
       <h2>Contact the Team</h2>
-      <p>If you spot a regional Panchang discrepancy or have a suggestion, please reach out via our <a href="/contact/">Contact Us</a> page or email <strong>[Contact Email Address]</strong>.</p>
+      <p>If you spot a regional Panchang discrepancy or have a suggestion, please reach out via our <a href="/contact/">Contact Us</a> page or email <strong><a data-legal-email="contactEmail" href="mailto:"></a></strong>.</p>
     </article>
   </main>
 
   <footer>
     <div class="foot-wrap">
-      <div>© 2026–2027 HoliKabHai.co.in · Operated by [Operator / Legal Entity Name]</div>
+      <div>© <span data-legal-year>2026</span> <span data-legal="brandName">HoliKabHai.co.in</span> · Operated by <span data-legal="operatorLegalName"></span></div>
       <div class="foot-links">
         <a href="/about/">About</a>
         <a href="/contact/">Contact</a>
@@ -78,5 +80,6 @@
       </div>
     </div>
   </footer>
+  <script src="/assets/site-legal-config.js"></script>
 </body>
 </html>

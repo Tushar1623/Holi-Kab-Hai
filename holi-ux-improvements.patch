@@ -1,0 +1,411 @@
+diff --git a/ads.txt b/ads.txt
+index 4729ed9..64e355a 100644
+--- a/ads.txt
++++ b/ads.txt
+@@ -1 +1 @@
+-google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
++google.com, pub-3330152306250508, DIRECT, f08c47fec0942fa0
+diff --git a/index.html b/index.html
+index 09c5715..b878ccf 100644
+--- a/index.html
++++ b/index.html
+@@ -100,7 +100,7 @@ nav{max-width:1240px;margin:0 auto;padding:0 16px;height:var(--nav-h);display:fl
+ }
+ 
+ /* ═══ HERO ═══ */
+-.hero{background:linear-gradient(145deg,#160626 0%,#250d52 45%,#3d1280 75%,#160a30 100%);position:relative;overflow:hidden;padding:82px 24px 110px;cursor:crosshair;min-height:88vh;display:flex;align-items:center}
++.hero{background:linear-gradient(145deg,#160626 0%,#250d52 45%,#3d1280 75%,#160a30 100%);position:relative;overflow:hidden;padding:82px 24px 110px;min-height:88vh;display:flex;align-items:center}
+ .orb{position:absolute;border-radius:50%;filter:blur(65px);animation:floatOrb 9s ease-in-out infinite;pointer-events:none}
+ .o1{width:420px;height:420px;background:var(--pink);top:-120px;right:-80px;opacity:.28}
+ .o2{width:320px;height:320px;background:var(--blue);bottom:-60px;left:-80px;opacity:.22;animation-delay:-3s}
+@@ -182,7 +182,7 @@ h1.htitle .gtext{background:linear-gradient(90deg,#FF4E8C,#FFB300,#00D4FF,#B44FF
+ .hl-answer a{color:var(--purple);text-decoration:none}
+ 
+ /* ═══ 20-YEAR TABLE ═══ */
+-.table-layout{display:grid;grid-template-columns:1fr 310px;gap:30px;align-items:start}
++.table-layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:30px;align-items:start}
+ .twrap{overflow-x:auto;border-radius:var(--r);border:1px solid var(--border);box-shadow:var(--sh)}
+ table.htbl{width:100%;border-collapse:collapse;background:#fff;font-size:.87rem}
+ table.htbl thead th{padding:14px 17px;text-align:left;font-family:var(--fh);font-size:.92rem;font-weight:700;white-space:nowrap;position:sticky;top:var(--nav-h);z-index:10;background:var(--dark);color:#fff}
+@@ -254,7 +254,8 @@ table.htbl tbody td{padding:12px 17px;vertical-align:middle;border-bottom:1px so
+ .hcard ul{padding-left:16px}
+ .hcard li{margin-bottom:5px}
+ .hcard strong{color:var(--dark)}
+-.natural-colors-table{width:100%;border-collapse:collapse;margin-top:28px;background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:var(--sh)}
++.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:28px;border-radius:var(--r)}
++.natural-colors-table{width:100%;border-collapse:collapse;margin-top:0;background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:var(--sh)}
+ .natural-colors-table th{background:var(--dark);color:#fff;padding:12px 16px;text-align:left;font-family:var(--fh);font-size:.9rem;font-weight:700}
+ .natural-colors-table td{padding:12px 16px;border-bottom:1px solid rgba(0,0,0,.06);font-size:.86rem;color:var(--muted);vertical-align:middle}
+ .natural-colors-table tr:nth-child(even){background:#f9f6ff}
+@@ -438,7 +439,7 @@ body.has-anchor .cookie-banner{bottom:56px}
+   .modal-box{padding:28px 20px}
+   .cookie-banner{padding:12px 16px}
+   .policy-bar-inner{justify-content:center;text-align:center}
+-  .policy-copy{width:100%;text-align:center}
++  .policy-copy{width:100%;text-align:center;white-space:normal}
+ }
+ 
+ /* ── Req 4: High-contrast text on glassmorphism / dark overlay backgrounds ── */
+@@ -461,7 +462,7 @@ body.has-anchor .cookie-banner{bottom:56px}
+ .affl-card{transition:transform .28s cubic-bezier(.34,1.56,.64,1),box-shadow .28s ease}
+ .affl-card:hover{transform:translateY(-4px) scale(1.02);box-shadow:0 10px 30px rgba(0,0,0,.12)}
+ /* ═══ RESPONSIVE ═══ */
+-@media(max-width:940px){.table-layout{grid-template-columns:1fr}.ad-slot-sidebar{display:none}}
++@media(max-width:940px){.table-layout{grid-template-columns:minmax(0,1fr)}.ad-slot-sidebar{display:none}}
+ @media(max-width:620px){
+   .nav-links{display:none}
+   .cdunits{gap:9px}
+@@ -477,6 +478,19 @@ body.has-anchor .cookie-banner{bottom:56px}
+   .atl-row{flex-direction:column;gap:4px}
+   .atl-time{min-width:auto}
+ }
++/* ═══ MOBILE MENU (hamburger) ═══ */
++.menu-toggle{display:none;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:40px;height:40px;padding:0;background:none;border:1px solid rgba(255,255,255,.2);border-radius:10px;cursor:pointer;flex-shrink:0}
++.menu-toggle span{display:block;width:18px;height:2px;background:#fff;border-radius:2px;transition:transform .25s,opacity .25s}
++.menu-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
++.menu-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
++.menu-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
++.menu-toggle:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
++@media(max-width:768px){
++  .menu-toggle{display:flex}
++  .nav-links.open{display:flex;flex-direction:column;align-items:stretch;gap:0;position:absolute;top:var(--nav-h);left:0;right:0;background:var(--dark);border-bottom:1px solid rgba(255,255,255,.1);padding:6px 16px 14px;box-shadow:0 14px 28px rgba(0,0,0,.35)}
++  .nav-links.open a{display:block;padding:13px 4px;font-size:.98rem;border-bottom:1px solid rgba(255,255,255,.07)}
++  .nav-links.open li:last-child a{border-bottom:none}
++}
+ </style>
+ </head>
+ <body class="has-anchor">
+@@ -489,7 +503,7 @@ body.has-anchor .cookie-banner{bottom:56px}
+        Replace 1111111111 → your anchor ad unit slot ID -->
+   <ins class="adsbygoogle anchor-ad-inner"
+        style="display:block"
+-       data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
++       data-ad-client="ca-pub-3330152306250508"
+        data-ad-slot="1111111111"
+        data-ad-format="anchor"
+        data-full-width-responsive="true"></ins>
+@@ -501,7 +515,7 @@ body.has-anchor .cookie-banner{bottom:56px}
+ <header>
+   <nav aria-label="Main navigation">
+     <a href="/" class="logo"><em>Holi</em> Kab Hai</a>
+-    <ul class="nav-links" role="list">
++    <ul class="nav-links" id="navLinks" role="list">
+       <li><a href="#dates">Dates</a></li>
+       <li><a href="#astro">Muhurat</a></li>
+       <li><a href="#regional">Regional</a></li>
+@@ -516,6 +530,9 @@ body.has-anchor .cookie-banner{bottom:56px}
+       <button class="lang-btn" data-lang="mr" aria-pressed="false">मर</button>
+       <button class="lang-btn" data-lang="gu" aria-pressed="false">ગુ</button>
+     </div>
++    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
++      <span></span><span></span><span></span>
++    </button>
+   </nav>
+ </header>
+ 
+@@ -539,8 +556,8 @@ body.has-anchor .cookie-banner{bottom:56px}
+       <div class="dcard">
+         <div class="dlabel" id="card-l2">Holi 2028 Date</div>
+         <div class="dyear" id="after-year">2028</div>
+-        <div class="ddate" id="after-date"><time datetime="2028-03-10">Mar 10, Sat</time></div>
+-        <div class="dsub" id="card-s2">Holika Dahan: <time datetime="2028-03-09">Fri, Mar 9</time></div>
++        <div class="ddate" id="after-date"><time datetime="2028-03-10">Mar 10, Fri</time></div>
++        <div class="dsub" id="card-s2">Holika Dahan: <time datetime="2028-03-09">Thu, Mar 9</time></div>
+       </div>
+     </div>
+     <div class="cdwrap" role="timer" aria-live="polite" aria-atomic="true">
+@@ -566,7 +583,7 @@ body.has-anchor .cookie-banner{bottom:56px}
+        Replace 2222222222 → your banner ad unit slot ID -->
+   <ins class="adsbygoogle ad-slot-banner"
+        style="display:block"
+-       data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
++       data-ad-client="ca-pub-3330152306250508"
+        data-ad-slot="2222222222"
+        data-ad-format="auto"
+        data-full-width-responsive="true"></ins>
+@@ -582,7 +599,7 @@ body.has-anchor .cookie-banner{bottom:56px}
+       <p class="sec-sub" style="margin:0 auto" id="tbl-sub">A 20-year Holi calendar with Holika Dahan dates, Rangwali Holi dates, and weekdays. <strong>2026 &amp; 2027 confirmed.</strong> Dates from 2028 are approximate (±1 day by region).</p>
+     </div>
+     <div class="hl-answer">
+-      <strong>Quick Answer:</strong> <time datetime="2027-03-22"><strong>Holi 2027 = Monday, March 22, 2027</strong></time> &nbsp;·&nbsp; <time datetime="2028-03-10"><strong>Holi 2028 = Saturday, March 10, 2028</strong></time><br>
++      <strong>Quick Answer:</strong> <time datetime="2027-03-22"><strong>Holi 2027 = Monday, March 22, 2027</strong></time> &nbsp;·&nbsp; <time datetime="2028-03-10"><strong>Holi 2028 = Friday, March 10, 2028</strong></time><br>
+       <strong>Holika Dahan Muhurat 2027:</strong> Purnima Tithi begins <time datetime="2027-03-21T16:00+05:30"><strong>March 21 ~4:00 PM IST</strong></time> → Ends <time datetime="2027-03-22T18:00+05:30"><strong>March 22 ~6:00 PM IST</strong></time>. Auspicious Pradosh Kaal muhurat = <time datetime="2027-03-21T18:30+05:30">March 21, ~6:30 PM–midnight IST</time>.
+       <a href="#astro" style="color:var(--purple);font-size:.85rem;margin-left:8px;text-decoration:none">→ Full Calculation Explained</a>
+     </div>
+@@ -619,17 +636,17 @@ body.has-anchor .cookie-banner{bottom:56px}
+               <!-- ROW 3: 2028 — Leap Year -->
+               <tr>
+                 <td><span class="ybadge">2028</span></td>
+-                <td class="hdahan"><time datetime="2028-03-09">Fri, March 9, 2028</time></td>
+-                <td class="hrangwali"><time datetime="2028-03-10"><strong>Sat, March 10, 2028</strong></time></td>
+-                <td>Saturday</td>
++                <td class="hdahan"><time datetime="2028-03-09">Thu, March 9, 2028</time></td>
++                <td class="hrangwali"><time datetime="2028-03-10"><strong>Fri, March 10, 2028</strong></time></td>
++                <td>Friday</td>
+                 <td><span class="tag t-approx">Approx</span> <span class="tag t-leap">Leap Year</span></td>
+               </tr>
+               <!-- ROW 4: 2029 -->
+               <tr>
+                 <td><span class="ybadge">2029</span></td>
+-                <td class="hdahan"><time datetime="2029-02-28">Thu, February 28, 2029</time></td>
+-                <td class="hrangwali"><time datetime="2029-03-01"><strong>Fri, March 1, 2029</strong></time></td>
+-                <td>Friday</td>
++                <td class="hdahan"><time datetime="2029-02-28">Wed, February 28, 2029</time></td>
++                <td class="hrangwali"><time datetime="2029-03-01"><strong>Thu, March 1, 2029</strong></time></td>
++                <td>Thursday</td>
+                 <td><span class="tag t-approx">Approx</span></td>
+               </tr>
+               <!-- ROW 5: 2030 -->
+@@ -667,7 +684,7 @@ body.has-anchor .cookie-banner{bottom:56px}
+                        style="display:block;text-align:center"
+                        data-ad-layout="in-article"
+                        data-ad-format="fluid"
+-                       data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
++                       data-ad-client="ca-pub-3330152306250508"
+                        data-ad-slot="3333333333"></ins>
+                   <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+                 </td>
+@@ -675,33 +692,33 @@ body.has-anchor .cookie-banner{bottom:56px}
+               <!-- ROW 8: 2033 -->
+               <tr>
+                 <td><span class="ybadge">2033</span></td>
+-                <td class="hdahan"><time datetime="2033-03-15">Wed, March 15, 2033</time></td>
+-                <td class="hrangwali"><time datetime="2033-03-16"><strong>Thu, March 16, 2033</strong></time></td>
+-                <td>Thursday</td>
++                <td class="hdahan"><time datetime="2033-03-15">Tue, March 15, 2033</time></td>
++                <td class="hrangwali"><time datetime="2033-03-16"><strong>Wed, March 16, 2033</strong></time></td>
++                <td>Wednesday</td>
+                 <td><span class="tag t-approx">Approx</span></td>
+               </tr>
+               <!-- ROW 9: 2034 -->
+               <tr>
+                 <td><span class="ybadge">2034</span></td>
+-                <td class="hdahan"><time datetime="2034-03-05">Mon, March 5, 2034</time></td>
+-                <td class="hrangwali"><time datetime="2034-03-06"><strong>Tue, March 6, 2034</strong></time></td>
+-                <td>Tuesday</td>
++                <td class="hdahan"><time datetime="2034-03-05">Sun, March 5, 2034</time></td>
++                <td class="hrangwali"><time datetime="2034-03-06"><strong>Mon, March 6, 2034</strong></time></td>
++                <td>Monday</td>
+                 <td><span class="tag t-approx">Approx</span></td>
+               </tr>
+               <!-- ROW 10: 2035 -->
+               <tr>
+                 <td><span class="ybadge">2035</span></td>
+-                <td class="hdahan"><time datetime="2035-03-23">Sat, March 23, 2035</time></td>
+-                <td class="hrangwali"><time datetime="2035-03-24"><strong>Sun, March 24, 2035</strong></time></td>
+-                <td>Sunday</td>
++                <td class="hdahan"><time datetime="2035-03-23">Fri, March 23, 2035</time></td>
++                <td class="hrangwali"><time datetime="2035-03-24"><strong>Sat, March 24, 2035</strong></time></td>
++                <td>Saturday</td>
+                 <td><span class="tag t-approx">Approx</span></td>
+               </tr>
+               <!-- ROW 11: 2036 — Leap Year -->
+               <tr>
+                 <td><span class="ybadge">2036</span></td>
+-                <td class="hdahan"><time datetime="2036-03-11">Thu, March 11, 2036</time></td>
+-                <td class="hrangwali"><time datetime="2036-03-12"><strong>Fri, March 12, 2036</strong></time></td>
+-                <td>Friday</td>
++                <td class="hdahan"><time datetime="2036-03-11">Tue, March 11, 2036</time></td>
++                <td class="hrangwali"><time datetime="2036-03-12"><strong>Wed, March 12, 2036</strong></time></td>
++                <td>Wednesday</td>
+                 <td><span class="tag t-approx">Approx</span> <span class="tag t-leap">Leap Year</span></td>
+               </tr>
+               <!-- ROW 12: 2037 -->
+@@ -715,73 +732,73 @@ body.has-anchor .cookie-banner{bottom:56px}
+               <!-- ROW 13: 2038 -->
+               <tr>
+                 <td><span class="ybadge">2038</span></td>
+-                <td class="hdahan"><time datetime="2038-02-19">Sat, February 19, 2038</time></td>
+-                <td class="hrangwali"><time datetime="2038-02-20"><strong>Sun, February 20, 2038</strong></time></td>
+-                <td>Sunday</td>
++                <td class="hdahan"><time datetime="2038-02-19">Fri, February 19, 2038</time></td>
++                <td class="hrangwali"><time datetime="2038-02-20"><strong>Sat, February 20, 2038</strong></time></td>
++                <td>Saturday</td>
+                 <td><span class="tag t-approx">Approx</span></td>
+               </tr>
+               <!-- ROW 14: 2039 -->
+               <tr>
+                 <td><span class="ybadge">2039</span></td>
+-                <td class="hdahan"><time datetime="2039-03-10">Sat, March 10, 2039</time></td>
+-                <td class="hrangwali"><time datetime="2039-03-11"><strong>Sun, March 11, 2039</strong></time></td>
+-                <td>Sunday</td>
++                <td class="hdahan"><time datetime="2039-03-10">Thu, March 10, 2039</time></td>
++                <td class="hrangwali"><time datetime="2039-03-11"><strong>Fri, March 11, 2039</strong></time></td>
++                <td>Friday</td>
+                 <td><span class="tag t-approx">Approx</span></td>
+               </tr>
+               <!-- ROW 15: 2040 — Leap Year — Holika Dahan on Leap Day! -->
+               <tr>
+                 <td><span class="ybadge">2040</span></td>
+-                <td class="hdahan"><time datetime="2040-02-29">Thu, February 29, 2040</time> ✦</td>
+-                <td class="hrangwali"><time datetime="2040-03-01"><strong>Fri, March 1, 2040</strong></time></td>
+-                <td>Friday</td>
++                <td class="hdahan"><time datetime="2040-02-29">Wed, February 29, 2040</time> ✦</td>
++                <td class="hrangwali"><time datetime="2040-03-01"><strong>Thu, March 1, 2040</strong></time></td>
++                <td>Thursday</td>
+                 <td><span class="tag t-approx">Approx</span> <span class="tag t-leap">Leap Year</span> <span class="tag t-leapday">Feb 29 ✦</span></td>
+               </tr>
+               <!-- ROW 16: 2041 -->
+               <tr>
+                 <td><span class="ybadge">2041</span></td>
+-                <td class="hdahan"><time datetime="2041-03-18">Tue, March 18, 2041</time></td>
+-                <td class="hrangwali"><time datetime="2041-03-19"><strong>Wed, March 19, 2041</strong></time></td>
+-                <td>Wednesday</td>
++                <td class="hdahan"><time datetime="2041-03-18">Mon, March 18, 2041</time></td>
++                <td class="hrangwali"><time datetime="2041-03-19"><strong>Tue, March 19, 2041</strong></time></td>
++                <td>Tuesday</td>
+                 <td><span class="tag t-approx">Approx</span></td>
+               </tr>
+               <!-- ROW 17: 2042 -->
+               <tr>
+                 <td><span class="ybadge">2042</span></td>
+-                <td class="hdahan"><time datetime="2042-03-08">Mon, March 8, 2042</time></td>
+-                <td class="hrangwali"><time datetime="2042-03-09"><strong>Tue, March 9, 2042</strong></time></td>
+-                <td>Tuesday</td>
++                <td class="hdahan"><time datetime="2042-03-08">Sat, March 8, 2042</time></td>
++                <td class="hrangwali"><time datetime="2042-03-09"><strong>Sun, March 9, 2042</strong></time></td>
++                <td>Sunday</td>
+                 <td><span class="tag t-approx">Approx</span></td>
+               </tr>
+               <!-- ROW 18: 2043 -->
+               <tr>
+                 <td><span class="ybadge">2043</span></td>
+-                <td class="hdahan"><time datetime="2043-02-26">Sat, February 26, 2043</time></td>
+-                <td class="hrangwali"><time datetime="2043-02-27"><strong>Sun, February 27, 2043</strong></time></td>
+-                <td>Sunday</td>
++                <td class="hdahan"><time datetime="2043-02-26">Thu, February 26, 2043</time></td>
++                <td class="hrangwali"><time datetime="2043-02-27"><strong>Fri, February 27, 2043</strong></time></td>
++                <td>Friday</td>
+                 <td><span class="tag t-approx">Approx</span></td>
+               </tr>
+               <!-- ROW 19: 2044 — Leap Year -->
+               <tr>
+                 <td><span class="ybadge">2044</span></td>
+-                <td class="hdahan"><time datetime="2044-03-15">Thu, March 15, 2044</time></td>
+-                <td class="hrangwali"><time datetime="2044-03-16"><strong>Fri, March 16, 2044</strong></time></td>
+-                <td>Friday</td>
++                <td class="hdahan"><time datetime="2044-03-15">Tue, March 15, 2044</time></td>
++                <td class="hrangwali"><time datetime="2044-03-16"><strong>Wed, March 16, 2044</strong></time></td>
++                <td>Wednesday</td>
+                 <td><span class="tag t-approx">Approx</span> <span class="tag t-leap">Leap Year</span></td>
+               </tr>
+               <!-- ROW 20: 2045 -->
+               <tr>
+                 <td><span class="ybadge">2045</span></td>
+-                <td class="hdahan"><time datetime="2045-03-05">Tue, March 5, 2045</time></td>
+-                <td class="hrangwali"><time datetime="2045-03-06"><strong>Wed, March 6, 2045</strong></time></td>
+-                <td>Wednesday</td>
++                <td class="hdahan"><time datetime="2045-03-05">Sun, March 5, 2045</time></td>
++                <td class="hrangwali"><time datetime="2045-03-06"><strong>Mon, March 6, 2045</strong></time></td>
++                <td>Monday</td>
+                 <td><span class="tag t-approx">Approx</span></td>
+               </tr>
+               <!-- ROW 21: 2046 -->
+               <tr>
+                 <td><span class="ybadge">2046</span></td>
+-                <td class="hdahan"><time datetime="2046-03-24">Sun, March 24, 2046</time></td>
+-                <td class="hrangwali"><time datetime="2046-03-25"><strong>Mon, March 25, 2046</strong></time></td>
+-                <td>Monday</td>
++                <td class="hdahan"><time datetime="2046-03-24">Sat, March 24, 2046</time></td>
++                <td class="hrangwali"><time datetime="2046-03-25"><strong>Sun, March 25, 2046</strong></time></td>
++                <td>Sunday</td>
+                 <td><span class="tag t-approx">Approx</span></td>
+               </tr>
+             </tbody>
+@@ -802,7 +819,7 @@ body.has-anchor .cookie-banner{bottom:56px}
+                Replace 4444444444 → your sidebar ad unit slot ID -->
+           <ins class="adsbygoogle ad-slot-sidebar"
+                style="display:block"
+-               data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
++               data-ad-client="ca-pub-3330152306250508"
+                data-ad-slot="4444444444"
+                data-ad-format="auto"
+                data-full-width-responsive="false"></ins>
+@@ -1130,7 +1147,7 @@ body.has-anchor .cookie-banner{bottom:56px}
+     </div>
+ 
+     <h3 style="font-family:var(--fh);font-size:1.3rem;font-weight:700;color:var(--dark);margin:44px 0 20px;text-align:center">Make Your Own Natural Holi Colors: Recipe Table</h3>
+-    <table class="natural-colors-table" aria-label="Natural Holi color recipes from kitchen ingredients">
++    <div class="scroll-x"><table class="natural-colors-table" aria-label="Natural Holi color recipes from kitchen ingredients">
+       <thead>
+         <tr>
+           <th scope="col">Color</th>
+@@ -1198,7 +1215,7 @@ body.has-anchor .cookie-banner{bottom:56px}
+           <td>Babies, elderly, chemotherapy patients, sensitive skin</td>
+         </tr>
+       </tbody>
+-    </table>
++    </table></div>
+   </div>
+ </section>
+ 
+@@ -1282,7 +1299,7 @@ body.has-anchor .cookie-banner{bottom:56px}
+            style="display:block;text-align:center"
+            data-ad-layout="in-article"
+            data-ad-format="fluid"
+-           data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
++           data-ad-client="ca-pub-3330152306250508"
+            data-ad-slot="5555555555"></ins>
+       <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+     </div>
+@@ -1439,25 +1456,25 @@ body.has-anchor .cookie-banner{bottom:56px}
+           <ul>
+             <li><strong>2026:</strong> <time datetime="2026-03-03">Tuesday, March 3</time> ✓ Confirmed</li>
+             <li><strong>2027:</strong> <time datetime="2027-03-22">Monday, March 22</time> ✓ Confirmed</li>
+-            <li><strong>2028:</strong> <time datetime="2028-03-10">Saturday, March 10</time> (Leap Year)</li>
+-            <li><strong>2029:</strong> <time datetime="2029-03-01">Friday, March 1</time></li>
++            <li><strong>2028:</strong> <time datetime="2028-03-10">Friday, March 10</time> (Leap Year)</li>
++            <li><strong>2029:</strong> <time datetime="2029-03-01">Thursday, March 1</time></li>
+             <li><strong>2030:</strong> <time datetime="2030-02-18">Monday, February 18</time></li>
+             <li><strong>2031:</strong> <time datetime="2031-03-09">Sunday, March 9</time></li>
+             <li><strong>2032:</strong> <time datetime="2032-02-26">Thursday, February 26</time> (Leap Year)</li>
+-            <li><strong>2033:</strong> <time datetime="2033-03-16">Thursday, March 16</time></li>
+-            <li><strong>2034:</strong> <time datetime="2034-03-06">Tuesday, March 6</time></li>
+-            <li><strong>2035:</strong> <time datetime="2035-03-24">Sunday, March 24</time></li>
+-            <li><strong>2036:</strong> <time datetime="2036-03-12">Friday, March 12</time> (Leap Year)</li>
++            <li><strong>2033:</strong> <time datetime="2033-03-16">Wednesday, March 16</time></li>
++            <li><strong>2034:</strong> <time datetime="2034-03-06">Monday, March 6</time></li>
++            <li><strong>2035:</strong> <time datetime="2035-03-24">Saturday, March 24</time></li>
++            <li><strong>2036:</strong> <time datetime="2036-03-12">Wednesday, March 12</time> (Leap Year)</li>
+             <li><strong>2037:</strong> <time datetime="2037-03-02">Monday, March 2</time></li>
+-            <li><strong>2038:</strong> <time datetime="2038-02-20">Sunday, February 20</time></li>
+-            <li><strong>2039:</strong> <time datetime="2039-03-11">Sunday, March 11</time></li>
+-            <li><strong>2040:</strong> <time datetime="2040-03-01">Friday, March 1</time> (Leap Year — Holika Dahan on Feb 29!)</li>
+-            <li><strong>2041:</strong> <time datetime="2041-03-19">Wednesday, March 19</time></li>
+-            <li><strong>2042:</strong> <time datetime="2042-03-09">Tuesday, March 9</time></li>
+-            <li><strong>2043:</strong> <time datetime="2043-02-27">Sunday, February 27</time></li>
+-            <li><strong>2044:</strong> <time datetime="2044-03-16">Friday, March 16</time> (Leap Year)</li>
+-            <li><strong>2045:</strong> <time datetime="2045-03-06">Wednesday, March 6</time></li>
+-            <li><strong>2046:</strong> <time datetime="2046-03-25">Monday, March 25</time></li>
++            <li><strong>2038:</strong> <time datetime="2038-02-20">Saturday, February 20</time></li>
++            <li><strong>2039:</strong> <time datetime="2039-03-11">Friday, March 11</time></li>
++            <li><strong>2040:</strong> <time datetime="2040-03-01">Thursday, March 1</time> (Leap Year — Holika Dahan on Feb 29!)</li>
++            <li><strong>2041:</strong> <time datetime="2041-03-19">Tuesday, March 19</time></li>
++            <li><strong>2042:</strong> <time datetime="2042-03-09">Sunday, March 9</time></li>
++            <li><strong>2043:</strong> <time datetime="2043-02-27">Friday, February 27</time></li>
++            <li><strong>2044:</strong> <time datetime="2044-03-16">Wednesday, March 16</time> (Leap Year)</li>
++            <li><strong>2045:</strong> <time datetime="2045-03-06">Monday, March 6</time></li>
++            <li><strong>2046:</strong> <time datetime="2046-03-25">Sunday, March 25</time></li>
+           </ul>
+           All dates from 2028 onward are approximate (±1 day by region). <a href="#dates" style="color:var(--purple)">→ View full table with Holika Dahan dates</a>
+         </div></div>
+@@ -2679,5 +2696,19 @@ function submitContactForm(){
+     if(submitBtn){ submitBtn.textContent='Send Message 🚀'; submitBtn.disabled=false; }
+   });
+ }</script>
++<script>
++(function(){
++  var t=document.getElementById('menuToggle'), l=document.getElementById('navLinks');
++  if(!t||!l) return;
++  function setOpen(open){
++    l.classList.toggle('open',open);
++    t.setAttribute('aria-expanded',String(open));
++    t.setAttribute('aria-label',open?'Close menu':'Open menu');
++  }
++  t.addEventListener('click',function(){ setOpen(!l.classList.contains('open')); });
++  l.querySelectorAll('a').forEach(function(a){ a.addEventListener('click',function(){ setOpen(false); }); });
++  document.addEventListener('keydown',function(e){ if(e.key==='Escape') setOpen(false); });
++})();
++</script>
+ </body>
+ </html>
