@@ -1,0 +1,19 @@
+{
+  "operator_name": "REQUIRED",
+  "contact_email": "REQUIRED",
+  "postal_address": "REQUIRED",
+  "grievance_officer_name": "REQUIRED",
+  "grievance_email": "REQUIRED",
+  "author_name": "REQUIRED",
+  "site_url": "https://holikabhai.co.in",
+  "formspree_id": "REQUIRED",
+  "adsense_client": "REQUIRED",
+  "adsense_slots": {
+    "anchor": "REQUIRED",
+    "banner": "REQUIRED",
+    "infeed": "REQUIRED",
+    "sidebar": "REQUIRED",
+    "article": "REQUIRED"
+  },
+  "jurisdiction_city": "REQUIRED"
+}
