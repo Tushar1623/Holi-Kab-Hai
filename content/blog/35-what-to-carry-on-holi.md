@@ -55,5 +55,3 @@ Holi is messy, sunny and full of surprises. Packing the right things before you 
 ## Quick tip
 
 Pack the day before, and check the list on the morning of the festival.
-
-*Reviewed on [DATE].*

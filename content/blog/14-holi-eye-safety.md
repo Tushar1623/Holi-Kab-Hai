@@ -40,5 +40,3 @@ Do not put any medicine or drops in your eye without advice from a doctor or pha
 ## Keep children safe
 
 Children are more likely to rub their eyes. Supervise play closely, and keep glitter and loose powder away from them.
-
-*Reviewed on [DATE].*

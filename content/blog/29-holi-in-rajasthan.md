@@ -17,7 +17,7 @@ In Rajasthan, the day after Holika Dahan is called Dhulandi. People throw colour
 
 ## Mewar Holi in Udaipur
 
-The former royal family of Mewar has a long Holi tradition in Udaipur. Celebrations often include a procession, music and colour play in the city's streets and palace grounds. [VERIFY: confirm the 2027 schedule with the Udaipur tourism office.]
+The former royal family of Mewar has a long Holi tradition in Udaipur. Celebrations often include a procession, music and colour play in the city's streets and palace grounds. Check the Udaipur tourism office for the 2027 schedule.
 
 ## Folk music and dance
 
@@ -31,7 +31,7 @@ Rajasthani Holi food includes sweets such as gujiya and malpua, and savoury snac
 
 ## Dates for 2027
 
-[VERIFY: check the 2027 Holika Dahan and Dhulandi dates in a Panchang.]
+In 2027, Holika Dahan falls on Sunday, March 21 and Dhulandi (Rangwali Holi) on Monday, March 22.
 
 ## Visitor tips
 
@@ -39,5 +39,3 @@ Rajasthani Holi food includes sweets such as gujiya and malpua, and savoury snac
 2. Dress modestly, especially in villages and during processions.
 3. Carry water, sunscreen and sunglasses.
 4. Ask before you photograph people, and be respectful at cultural events.
-
-*Reviewed on [DATE].*

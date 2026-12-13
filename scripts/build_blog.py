@@ -391,7 +391,7 @@ HEADER_HTML = """
 FOOTER_HTML = """
   <footer>
     <div class="foot-wrap">
-      <div>© 2026–2027 HoliKabHai.co.in · Holika Dahan: 21 March 2027 | Holi: 22 March 2027</div>
+      <div>© 2026–2027 HoliKabHai.co.in · Independent Indian Festival &amp; Calendar Guide</div>
       <div class="foot-links">
         <a href="/about/">About</a>
         <a href="/contact/">Contact</a>
@@ -444,7 +444,7 @@ def render_post_page(post: dict, related: list) -> str:
       <p class="meta"><strong>Topic:</strong> {group_name} &nbsp;|&nbsp; <strong>Author:</strong> {a_esc} &nbsp;|&nbsp; <strong>Last Updated:</strong> {u_esc}</p>
       {post["body_html"]}
       <div class="nav-cta">
-        <a class="btn-pill" href="/">Holi 2027 Date Guide (21–22 March 2027)</a>
+        <a class="btn-pill" href="/">Holi Date Guide &amp; Calendar</a>
         <a class="btn-pill" href="/blog/">All Holi Blog Posts</a>
       </div>
     </article>
@@ -505,7 +505,7 @@ def render_bengali_post_page(post: dict, related: list) -> str:
       <p class="meta"><strong>বিষয়:</strong> {group_name} &nbsp;|&nbsp; <strong>লেখক:</strong> {a_esc} &nbsp;|&nbsp; <strong>আপডেট:</strong> {u_esc}</p>
       {post["body_html"]}
       <div class="nav-cta">
-        <a class="btn-pill" href="/#dates">Holi 2027 Date Guide (21–22 March 2027)</a>
+        <a class="btn-pill" href="/#dates">Holi Date Guide &amp; Calendar</a>
         <a class="btn-pill" href="/hi/holi-kab-hai-2027/">होली 2027 (हिंदी)</a>
         <a class="btn-pill" href="/blog/">All Holi Blog Posts</a>
       </div>
@@ -514,7 +514,7 @@ def render_bengali_post_page(post: dict, related: list) -> str:
     <section class="card" aria-label="Related posts">
       <h2>Related posts</h2>
       <div class="related-grid">
-        <a class="rel-card" href="/#dates"><strong>Holi 2027 Date &amp; 20-Year Calendar</strong><span>Holika Dahan: Sunday, 21 March 2027 · Rangwali Holi: Monday, 22 March 2027.</span></a>
+        <a class="rel-card" href="/#dates"><strong>Holi Date &amp; 20-Year Calendar</strong><span>View verified Holika Dahan and Rangwali Holi dates (2026–2046).</span></a>
         <a class="rel-card" href="/hi/holi-kab-hai-2027/"><strong>होली कब है 2027? (हिंदी गाइड)</strong><span>21 मार्च होलिका दहन और 22 मार्च रंगवाली होली की पूरी जानकारी।</span></a>
         {rel_cards}
       </div>
@@ -569,7 +569,7 @@ def render_hindi_post_page(post: dict, related: list) -> str:
       <p class="meta"><strong>विषय:</strong> {group_name} &nbsp;|&nbsp; <strong>लेखक:</strong> {a_esc} &nbsp;|&nbsp; <strong>अपडेट:</strong> {u_esc}</p>
       {post["body_html"]}
       <div class="nav-cta">
-        <a class="btn-pill" href="/#dates">Holi 2027 Date Guide (21–22 March 2027)</a>
+        <a class="btn-pill" href="/#dates">Holi Date Guide &amp; Calendar</a>
         <a class="btn-pill" href="/hi/holi-kab-hai-2027/">होली 2027 (हिंदी)</a>
         <a class="btn-pill" href="/blog/">All Holi Blog Posts</a>
       </div>
@@ -578,7 +578,7 @@ def render_hindi_post_page(post: dict, related: list) -> str:
     <section class="card" aria-label="Related posts">
       <h2>Related posts</h2>
       <div class="related-grid">
-        <a class="rel-card" href="/#dates"><strong>Holi 2027 Date &amp; 20-Year Calendar</strong><span>Holika Dahan: Sunday, 21 March 2027 · Rangwali Holi: Monday, 22 March 2027.</span></a>
+        <a class="rel-card" href="/#dates"><strong>Holi Date &amp; 20-Year Calendar</strong><span>View verified Holika Dahan and Rangwali Holi dates (2026–2046).</span></a>
         <a class="rel-card" href="/hi/holi-kab-hai-2027/"><strong>होली कब है 2027? (मुख्य हिंदी गाइड)</strong><span>21 मार्च होलिका दहन और 22 मार्च रंगवाली होली की पूरी जानकारी।</span></a>
         {rel_cards}
       </div>

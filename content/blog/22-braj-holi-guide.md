@@ -31,7 +31,7 @@ Braj Holi usually includes:
 3. **Phoolon wali Holi:** flower Holi in Vrindavan temples.
 4. **Main Holi day:** colour play across the towns.
 
-The exact dates for 2027 are [VERIFY: check each temple's and town's published schedule].
+Check each temple's and town's published schedule for exact 2027 dates.
 
 ## Tips for visitors
 
@@ -44,5 +44,3 @@ The exact dates for 2027 are [VERIFY: check each temple's and town's published s
 ## Be respectful
 
 Many people visit for worship as well as celebration. Keep noise and colour play away from temple entrances, and follow local guidance.
-
-*Reviewed on [DATE].*

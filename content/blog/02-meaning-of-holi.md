@@ -39,5 +39,3 @@ Colours are said to represent joy and the many shades of life. In some tradition
 ## Holi in one sentence
 
 Holi is a celebration of spring, the triumph of good, and the joy of meeting people with an open heart.
-
-*Reviewed on [DATE].*

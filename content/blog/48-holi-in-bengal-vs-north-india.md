@@ -36,5 +36,3 @@ Bengal also celebrates Basanta Utsav, the spring festival at Shantiniketan, whic
 ## Which should you choose?
 
 If you want a bonfire and a big colour day, north India is a good choice. If you want temple rituals, music and a slower, more devotional celebration, Bengal offers that.
-
-*Reviewed on [DATE].*

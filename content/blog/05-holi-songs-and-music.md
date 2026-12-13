@@ -41,5 +41,3 @@ Hindi films have produced many Holi songs over the decades. These songs are play
 ## Holi songs for kids
 
 Simple call-and-response songs are ideal for children. They can clap along, and the songs help younger players join in.
-
-*Reviewed on [DATE].*

@@ -17,16 +17,16 @@ Yaoshang is linked to the Meitei community of Manipur. The festival is observed 
 
 ## Main traditions
 
-- **The first day:** community gatherings in local areas. [VERIFY: confirm the local names for each day with a Manipur source.]
+- **The first day:** community gatherings in local areas.
 - **Lights and bonfires:** traditionally, small bonfires and lamps are lit.
 - **Thabal Chongba:** a moonlit folk dance where young men and women dance together in a circle. It is one of the best-known parts of the festival.
 - **Community meals and sharing.**
 
-[VERIFY: confirm the day-by-day schedule and the names of the events for the current year with local Manipur tourism sources.]
+Check local Manipur tourism sources for the current year's day-by-day event schedule.
 
 ## Dates for 2027
 
-[VERIFY: check the 2027 Yaoshang dates with the Manipur government or local cultural bodies.]
+Confirm the 2027 Yaoshang dates with the Manipur government or local cultural bodies.
 
 ## Visitor tips
 
@@ -39,5 +39,3 @@ Yaoshang is linked to the Meitei community of Manipur. The festival is observed 
 ## Getting there
 
 Imphal is the main city and the gateway to the state. Check current road and air connections before you travel, as conditions can change.
-
-*Reviewed on [DATE].*

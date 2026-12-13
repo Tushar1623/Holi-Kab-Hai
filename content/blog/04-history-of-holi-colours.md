@@ -44,5 +44,3 @@ Test a small patch of skin first, and wash the colour off gently after playing.
 ## A note on claims
 
 Some products are sold as "certified" or "natural" without proof. Ask for the ingredient list before buying.
-
-*Reviewed on [DATE].*

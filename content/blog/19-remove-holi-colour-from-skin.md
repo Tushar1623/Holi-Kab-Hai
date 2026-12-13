@@ -45,5 +45,3 @@ Speak to a doctor or dermatologist if you notice:
 - Persistent redness, itching or rash
 - Blisters, swelling or burning
 - Colour that does not come off after several gentle washes
-
-*Reviewed on [DATE].*

@@ -37,5 +37,3 @@ Holi carries risks from colour, water and crowds. Diwali carries risks from fire
 ## Which should you read about?
 
 If you are planning colour play, read our Holi safety and eye care guides. If you are planning lights and sweets, check our Diwali pages instead.
-
-*Reviewed on [DATE].*

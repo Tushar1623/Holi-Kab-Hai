@@ -47,5 +47,3 @@ Gujiya is the sweet that most homes make for Holi. It is a crisp pastry filled w
 
 - Use dates or coconut in the filling.
 - Bake instead of frying for a lighter version.
-
-*Reviewed on [DATE].*

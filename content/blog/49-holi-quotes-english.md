@@ -58,5 +58,3 @@ Short quotes make it easy to share the spirit of Holi. These are original lines,
 28. Play with colour, live with love.
 29. One day of colour, a year of happiness.
 30. Happy Holi, from our hearts to yours.
-
-*Reviewed on [DATE].*

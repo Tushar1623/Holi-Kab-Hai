@@ -37,5 +37,3 @@ Traditions differ by region, but many families:
 ## A note on timing
 
 The exact start time depends on your city and the Holi tithi that year. Check your local Panchang before lighting the fire.
-
-*Reviewed on [DATE].*

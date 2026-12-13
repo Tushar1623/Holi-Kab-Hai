@@ -24,7 +24,7 @@ The festival is linked to the playful love story of Radha and Krishna. According
 
 ## When to visit
 
-Lathmar Holi is held a few days before Rangwali Holi. The exact date for 2027 is [VERIFY: confirm with the Barsana temple or local Braj tourism information].
+Lathmar Holi is held a few days before Rangwali Holi. Check the Barsana temple trust or Uttar Pradesh tourism schedule for the exact 2027 date.
 
 ## Visitor tips
 
@@ -37,5 +37,3 @@ Lathmar Holi is held a few days before Rangwali Holi. The exact date for 2027 is
 ## Getting there
 
 Barsana is roughly 45 km from Mathura. Most visitors travel by road from Mathura or Vrindavan. Ask about local transport before you travel.
-
-*Reviewed on [DATE].*

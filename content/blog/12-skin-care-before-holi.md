@@ -38,5 +38,3 @@ A lip balm or lip butter helps keep lips from drying and stops colour from settl
 ## If you have sensitive skin
 
 Speak to a dermatologist before Holi if you have a skin condition such as eczema or psoriasis. They can suggest products that suit you.
-
-*Reviewed on [DATE].*

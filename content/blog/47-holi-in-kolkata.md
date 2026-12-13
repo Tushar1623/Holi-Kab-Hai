@@ -26,7 +26,7 @@ Dol Jatra is celebrated on the full moon of Phalguna. Images of Radha and Krishn
 
 ## Dates for 2027
 
-[VERIFY: confirm the 2027 Dol Jatra date with a Bengali Panchang or a Kolkata temple schedule.]
+In 2027, Dol Jatra / Rangwali Holi falls on Monday, March 22 (confirm local temple timings with a Bengali Panchang).
 
 ## Tips for visitors
 
@@ -39,5 +39,3 @@ Dol Jatra is celebrated on the full moon of Phalguna. Images of Radha and Krishn
 ## Keep it safe
 
 Use dry colours, protect your eyes, and avoid crowded lanes during peak hours. Check the advice in our Holi eye safety and skin care guides before you go.
-
-*Reviewed on [DATE].*

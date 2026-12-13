@@ -24,7 +24,7 @@ Phoolon wali Holi, which means "Holi with flowers," is part of the Braj Holi tra
 
 ## Where it is held
 
-The festival is most closely associated with temples in Vrindavan. [VERIFY: confirm the temple and the 2027 date with the temple's official schedule.]
+The festival is most closely associated with temples in Vrindavan. Confirm the exact 2027 timing with the temple's official schedule.
 
 ## Why flowers?
 
@@ -40,5 +40,3 @@ Flowers are used in worship across Hindu tradition. In the Braj context, they sy
 ## Planning your visit
 
 Vrindavan is about 11 km from Mathura. Plan your travel in advance, and check temple timings on the day.
-
-*Reviewed on [DATE].*

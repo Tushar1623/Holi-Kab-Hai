@@ -41,5 +41,3 @@ Ask guests to bring old clothes. Make it clear that no one should be coloured ag
 ## Clean-up plan
 
 Lay down old sheets or tarpaulins before the party. Plan who will sweep, wash furniture and dispose of colour packets.
-
-*Reviewed on [DATE].*

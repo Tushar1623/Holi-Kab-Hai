@@ -28,5 +28,3 @@ On the following day, people celebrate Rangwali Holi, also called Dhulandi in so
 Holi also carries a social message. On this day, rich and poor, young and old play together. Old quarrels are forgotten. The festival encourages forgiveness and friendship.
 
 In conclusion, Holi is more than a festival of colours. It celebrates the arrival of spring, the triumph of good, and the bonds that bring people together.
-
-*Reviewed on [DATE].*

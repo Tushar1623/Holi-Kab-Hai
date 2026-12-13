@@ -39,5 +39,3 @@ Avoid cheap powders with unlisted ingredients, which can pollute water and harm 
 ## Make it a community habit
 
 Ask your residents' association or school to plan a dry Holi event. Shared rules make it easier for everyone to take part.
-
-*Reviewed on [DATE].*

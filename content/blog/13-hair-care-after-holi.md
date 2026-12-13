@@ -44,5 +44,3 @@ If you have dyed or highlighted hair, wait a few days before washing it again, a
 ## When to see a professional
 
 If colour does not come out after several washes, or if your scalp becomes itchy, red or sore, speak to a dermatologist or hairdresser.
-
-*Reviewed on [DATE].*

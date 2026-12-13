@@ -49,5 +49,3 @@ Holi is a great theme for children's art. These three drawings use simple shapes
 ## Simple project idea
 
 Ask each child to draw one Holi scene. Put all the drawings together in a class display called "Our Holi Colours."
-
-*Reviewed on [DATE].*

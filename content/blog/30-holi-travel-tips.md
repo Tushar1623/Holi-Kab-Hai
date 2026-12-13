@@ -46,5 +46,3 @@ Holi is celebrated differently across India. Braj is known for long, temple-base
 ## Be respectful
 
 Many Holi events are also religious or cultural. Dress modestly, remove shoes where required, and ask before taking photographs of people.
-
-*Reviewed on [DATE].*

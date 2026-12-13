@@ -35,5 +35,3 @@ Holi colours can stain paint, leave marks on chrome and get into vehicle interio
 ## Don't forget the paint
 
 Coloured powder left on paint for a long time can cause staining. Clean the vehicle as soon as you can after play.
-
-*Reviewed on [DATE].*

@@ -45,5 +45,3 @@ Holi makes for some of the most vivid photos of the year, but powder and water a
 ## After the shoot
 
 Clean your gear as soon as you can. Wipe the lens, dry the body, and remove the battery and memory card before storing it in a dry place.
-
-*Reviewed on [DATE].*

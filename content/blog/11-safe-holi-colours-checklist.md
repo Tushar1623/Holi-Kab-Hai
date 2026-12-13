@@ -38,5 +38,3 @@ Buy from shops that show clear labels and return policies. Avoid unlabelled powd
 ## When in doubt
 
 Choose plain, simple colours, such as dried flower or herb powders, and keep them away from eyes and the mouth.
-
-*Reviewed on [DATE].*

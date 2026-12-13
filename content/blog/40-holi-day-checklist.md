@@ -54,5 +54,3 @@ A simple checklist helps you enjoy Holi without forgetting the important things.
 - [ ] Eye pain or redness that doesn't fade (see a doctor)
 - [ ] Skin rash, swelling or itching (see a doctor)
 - [ ] Dizziness, confusion or heat tiredness (rest and seek help if it continues)
-
-*Reviewed on [DATE].*

@@ -37,5 +37,3 @@ Either name is correct. If your audience is in north India, "Rangwali Holi" is t
 ## A safety note
 
 Whatever you call it, choose gentle colours, protect your eyes and avoid playing with people who don't want to take part.
-
-*Reviewed on [DATE].*

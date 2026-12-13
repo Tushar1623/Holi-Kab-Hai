@@ -32,5 +32,3 @@ Because the lunar calendar does not match the Gregorian calendar, Holi moves eac
 ## Other festivals in Phalguna
 
 Several other observances fall in this month, including some regional spring festivals. Check your regional Panchang for the full list.
-
-*Reviewed on [DATE].*

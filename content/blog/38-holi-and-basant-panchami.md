@@ -35,6 +35,4 @@ Holi is on the full moon of Phalguna, several weeks after Basant Panchami. It is
 
 ## Dates
 
-Basant Panchami is usually observed in January or February. [VERIFY: check the exact date for the year with a Panchang.]
-
-*Reviewed on [DATE].*
+Basant Panchami is usually observed in January or February. Check a Panchang for the exact date each year.

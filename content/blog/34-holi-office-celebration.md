@@ -46,5 +46,3 @@ Assign the clean-up before the day, and lay down sheets in the play area. Ask th
 ## Inclusive note
 
 Some colleagues may not celebrate Holi, or may prefer to avoid colour for religious, cultural or health reasons. Invite everyone, and make sure no one feels pressured to take part.
-
-*Reviewed on [DATE].*

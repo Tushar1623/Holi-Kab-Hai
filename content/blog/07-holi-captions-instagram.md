@@ -71,5 +71,3 @@ Colour-splashed photos are everywhere on Holi. These captions are grouped by moo
 - Take photos in soft light, early or late in the day, for the best colour.
 - Keep your camera in a sealed bag, as colour powder can damage it.
 - Ask before taking close-up photos of people.
-
-*Reviewed on [DATE].*

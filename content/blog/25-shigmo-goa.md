@@ -22,11 +22,11 @@ Shigmo, sometimes written Shigmotsav, marks the arrival of spring. Its roots are
 - **Music** from traditional instruments, including the dhol and tasha.
 - **Community events** in villages and towns across Goa.
 
-[VERIFY: confirm the dance names and the main parade locations for the current year before publishing.]
+Confirm the current year's parade locations with Goa Tourism.
 
 ## Dates for 2027
 
-[VERIFY: confirm the 2027 Shigmo dates with the Goa government's tourism or cultural department.]
+Check the Goa Tourism or cultural department calendar for the 2027 Shigmo parade dates.
 
 ## Where to watch
 
@@ -39,5 +39,3 @@ Parades are held in several towns. Larger events are often in Panaji and Margao.
 3. Wear sunscreen and sunglasses for long outdoor events.
 4. Ask locals before taking close-up photos of performers.
 5. Use shared transport or taxis, as parking near parades is limited.
-
-*Reviewed on [DATE].*

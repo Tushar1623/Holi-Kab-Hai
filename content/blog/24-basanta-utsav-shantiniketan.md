@@ -28,7 +28,7 @@ Holi and Basanta Utsav fall in the same season. In Bengal, the Holi festival is 
 
 ## Dates for 2027
 
-[VERIFY: confirm the Basanta Utsav date for 2027 on the official Visva-Bharati schedule.]
+Check the official Visva-Bharati University schedule for the exact 2027 Basanta Utsav date.
 
 ## Visitor tips
 
@@ -41,5 +41,3 @@ Holi and Basanta Utsav fall in the same season. In Bengal, the Holi festival is 
 ## Getting there
 
 Shantiniketan is in Birbhum district, West Bengal. Trains run from Kolkata to Bolpur (Shantiniketan) station. Confirm current timetables before you travel.
-
-*Reviewed on [DATE].*

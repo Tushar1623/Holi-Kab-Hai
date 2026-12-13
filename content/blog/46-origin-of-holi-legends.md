@@ -38,5 +38,3 @@ Holi has been celebrated for many centuries, and its stories were shared orally 
 ## Holi today
 
 Whichever story you prefer, the festival today combines bonfires, colour play, music and sweets. It is a time to celebrate spring, forgive and enjoy friendship.
-
-*Reviewed on [DATE].*

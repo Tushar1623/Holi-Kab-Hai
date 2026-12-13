@@ -42,5 +42,3 @@ Thandai is a chilled, spiced milk drink served on Holi. This recipe makes a fami
 ## About bhang
 
 Some traditional thandai recipes include bhang (cannabis). This recipe does not, and we don't recommend adding it. Intoxicants can cause harm, and it is illegal to sell or serve cannabis in many places.
-
-*Reviewed on [DATE].*

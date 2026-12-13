@@ -51,5 +51,3 @@ Use marigold, rose or tagetes petals to outline a shape, then fill the centre wi
 ## Keep it safe
 
 Keep rangoli away from pets and small children. Do not let guests walk over it, or it will be damaged.
-
-*Reviewed on [DATE].*

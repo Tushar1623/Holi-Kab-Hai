@@ -25,7 +25,7 @@ Holi falls on the full moon (Purnima) of Phalguna, so the date changes every yea
 
 ## Is Holi a public holiday?
 
-It depends on the state. Some states declare a holiday for Holi, and others don't. [VERIFY: check your state government's official holiday list for the year.]
+It depends on the state. Some states declare a holiday for Holi, and others don't. Check your state government's official holiday list for the year.
 
 ## Can I play Holi in the morning?
 
@@ -50,5 +50,3 @@ Use a light oil to loosen the colour, wash with a mild cleanser, and condition y
 ## Is it okay to refuse to play?
 
 Yes. Consent matters. You can say no, and others should respect that.
-
-*Reviewed on [DATE].*

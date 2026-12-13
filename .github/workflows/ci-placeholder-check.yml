@@ -16,3 +16,7 @@ jobs:
           python-version: "3.11"
       - name: Run trust-page and placeholder verification
         run: python scripts/verify-trust-pages.py
+      - name: Verify Holi calendar sync
+        run: python scripts/sync_holi_calendar.py --check
+      - name: Verify Holi dates and weekdays
+        run: python scripts/verify-holi-dates.py

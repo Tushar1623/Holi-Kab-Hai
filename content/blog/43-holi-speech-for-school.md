@@ -35,5 +35,3 @@ Thank you.
 2. Make eye contact with the audience.
 3. Speak clearly and at a steady pace.
 4. Add a personal example, such as a favourite Holi memory, if you can.
-
-*Reviewed on [DATE].*

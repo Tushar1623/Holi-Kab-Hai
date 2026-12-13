@@ -47,5 +47,3 @@ Send a note before the day with:
 ## After the day
 
 Clean up the area together. Teach children to put colour waste in the bin, not down the drain.
-
-*Reviewed on [DATE].*

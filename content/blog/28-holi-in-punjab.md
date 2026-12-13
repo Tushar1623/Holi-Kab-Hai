@@ -29,7 +29,7 @@ Hola Mohalla, celebrated at Anandpur Sahib, is a Sikh festival that follows Holi
 
 ## Dates for 2027
 
-[VERIFY: confirm the 2027 Holika Dahan and Holi dates from a Panchang, and the Hola Mohalla dates from the Gurdwara calendar.]
+In 2027, Holika Dahan falls on Sunday, March 21 and Rangwali Holi on Monday, March 22 (check the Gurdwara calendar for Hola Mohalla dates).
 
 ## Tips for readers
 
@@ -37,5 +37,3 @@ Hola Mohalla, celebrated at Anandpur Sahib, is a Sikh festival that follows Holi
 2. Wear light, old clothes for colour play.
 3. Take water and sunscreen, as the spring sun can be strong.
 4. Keep colour away from eyes and food.
-
-*Reviewed on [DATE].*

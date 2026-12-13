@@ -46,5 +46,3 @@ If someone has swelling of the face, lips or throat, trouble breathing or wheezi
 ## Emergency numbers
 
 In India, call 112 for emergency services. Check your local emergency number before the day.
-
-*Reviewed on [DATE].*

@@ -25,7 +25,7 @@ Guru Gobind Singh Ji started Hola Mohalla as a gathering where Sikhs could pract
 
 ## Dates for 2027
 
-[VERIFY: Hola Mohalla is usually observed the day after Holi. Check the 2027 date with the official Gurdwara Sis Ganj Sahib or Takht Sri Keshgarh Sahib schedule before publishing.]
+Hola Mohalla is usually observed around the day after Holi; check the official Takht Sri Keshgarh Sahib schedule for the exact 2027 dates.
 
 ## Visitor tips
 
@@ -38,5 +38,3 @@ Guru Gobind Singh Ji started Hola Mohalla as a gathering where Sikhs could pract
 ## Getting there
 
 Anandpur Sahib is in Rupnagar district, Punjab. Buses and trains serve nearby towns, and the festival brings heavy traffic, so plan extra travel time.
-
-*Reviewed on [DATE].*

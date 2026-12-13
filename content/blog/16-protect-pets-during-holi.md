@@ -42,5 +42,3 @@ Don't feed pets sweets, gujiya, or anything with nuts, sugar or spices. Keep swe
 ## Signs of stress
 
 Pacing, hiding, panting, drooling or trembling can all mean your pet is stressed. Keep them in a calm space, and speak to your vet if the signs don't ease.
-
-*Reviewed on [DATE].*

@@ -25,9 +25,33 @@ TOKEN_RE = re.compile(
     r")\](?!\()"
     r"|\{\{[^}]+\}\}"
     r"|\b(?:TBD|TODO)\b"
-    r"|example\.com|123 Main St",
+    r"|example\.com|123 Main St|REPLACE_WITH_[A-Z0-9_]+|pub-X{4,}",
     re.IGNORECASE,
 )
+
+# Editorial draft markers, unapproved attributions, and numeric audit refs
+EDITORIAL_RE = re.compile(
+    r"\[(?:VERIFY|CHECK|TBD|TODO|DRAFT|CONFIRM|SOURCE|FIX)(?::[^\]]*)?\]"
+    r"|\[DATE\]"
+    r"|HinduTone|hindutone\.com"
+    r"|FAQ states"
+    r"|\bplaceholder\b(?!=)"
+    r"|\[\d+\.\d+\.\d+\]",
+    re.IGNORECASE,
+)
+
+SKIP_DIRS = {".git", "node_modules", "scripts", "__pycache__"}
+CONTENT_EXTS = {".html", ".md", ".js"}
+
+
+def iter_content_files(root: str) -> list[str]:
+    files: list[str] = []
+    for dirpath, dirnames, filenames in os.walk(root):
+        dirnames[:] = sorted(d for d in dirnames if d not in SKIP_DIRS)
+        for fn in sorted(filenames):
+            if os.path.splitext(fn)[1].lower() in CONTENT_EXTS:
+                files.append(os.path.join(dirpath, fn))
+    return files
 
 
 def parse_legal_config(cfg_path: str) -> dict[str, str]:
@@ -76,15 +100,24 @@ def main() -> int:
         with open(fp, "r", encoding="utf-8") as f:
             for lineno, line in enumerate(f, 1):
                 for m in TOKEN_RE.finditer(line):
-                    errors.append(f"{rel}:{lineno}: {m.group(0)}")
+                    errors.append(f"{rel}:{lineno}: {line.strip()}")
+
+    # 4. Scan all rendered HTML, Markdown, and JS files for editorial draft markers,
+    #    unapproved attributions, and numeric audit references
+    for fp in iter_content_files(ROOT):
+        rel = os.path.relpath(fp, ROOT)
+        with open(fp, "r", encoding="utf-8") as f:
+            for lineno, line in enumerate(f, 1):
+                if EDITORIAL_RE.search(line):
+                    errors.append(f"{rel}:{lineno}: {line.strip()}")
 
     if errors:
-        print(f"FAIL: {len(errors)} trust-page verification issue(s) found:")
+        print(f"FAIL: {len(errors)} pre-deploy content verification issue(s) found:")
         for err in errors:
             print(f"  {err}")
         return 1
 
-    print(f"OK: All {len(TRUST_ROUTES)} trust pages verified with zero placeholders.")
+    print(f"OK: All {len(TRUST_ROUTES)} trust pages and content files verified cleanly.")
     return 0
 
 

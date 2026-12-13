@@ -40,5 +40,3 @@ Holi is often played in the sun. Give children water often, and keep them out of
 - **Eyes:** rinse with clean water and follow the advice in our eye safety guide. See a doctor if redness or pain continues.
 - **Skin:** rinse off the colour with mild soap and water. Stop using that colour, and see a doctor if rash, swelling or itching continues.
 - **Breathing difficulty:** call emergency services immediately.
-
-*Reviewed on [DATE].*
