@@ -727,7 +727,7 @@ def get_verified_holi_2027_dataset() -> dict:
         },
         "calendar_note": "Drik Panchang and Time and Date confirm Monday, March 22, 2027 for Rangwali Holi and Sunday, March 21, 2027 for Holika Dahan. Some traditional Panchangs and administrative holiday lists show Tuesday, March 23, 2027.",
         "license": "CC BY 4.0 (attribution required)",
-        "attribution": "Dates & Muhurat via HoliKabHai.co.in (https://holikabhai.co.in/)",
+        "attribution": "Powered by HoliKabHai.co.in (https://holikabhai.co.in/)",
     }
 
 
@@ -739,6 +739,7 @@ def render_embed_widget(data: dict) -> str:
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, follow">
   <title>Holi 2027 Countdown Widget — HoliKabHai</title>
   <style>
     *{{box-sizing:border-box;margin:0;padding:0}}
@@ -767,7 +768,7 @@ def render_embed_widget(data: dict) -> str:
       <div class="u"><span class="n" id="m">--</span><span class="l">Mins</span></div>
       <div class="u"><span class="n" id="s">--</span><span class="l">Secs</span></div>
     </div>
-    <div class="ft"><a href="https://holikabhai.co.in/" target="_blank" rel="noopener">Dates &amp; Muhurat via HoliKabHai.co.in</a></div>
+    <div class="ft"><a href="https://holikabhai.co.in/" target="_blank" rel="noopener">Powered by HoliKabHai.co.in</a></div>
   </div>
   <script>
     (function(){{
@@ -800,7 +801,7 @@ def render_press_page(data: dict) -> str:
         '<iframe src="https://holikabhai.co.in/embed/holi-2027-widget.html" '
         'width="100%" height="230" style="border:0;border-radius:14px;max-width:440px" '
         'loading="lazy" title="Holi 2027 Countdown Widget"></iframe>\n'
-        '<p><a href="https://holikabhai.co.in/">Dates &amp; Muhurat via HoliKabHai.co.in</a></p>'
+        '<p><a href="https://holikabhai.co.in/">Powered by HoliKabHai.co.in</a></p>'
     )
     return f"""<!DOCTYPE html>
 <html lang="en-IN" dir="ltr">
@@ -872,7 +873,6 @@ def write_sitemap(posts: list):
         (f"{BASE_URL}/hi/holi-kab-hai-2027/", "weekly", "0.9"),
         (f"{BASE_URL}/blog/", "weekly", "0.8"),
         (f"{BASE_URL}/press/", "monthly", "0.7"),
-        (f"{BASE_URL}/data/holi-2027.json", "monthly", "0.6"),
         (f"{BASE_URL}/about/", "monthly", "0.5"),
         (f"{BASE_URL}/contact/", "monthly", "0.5"),
         (f"{BASE_URL}/privacy-policy/", "yearly", "0.3"),
