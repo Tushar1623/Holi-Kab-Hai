@@ -2,11 +2,10 @@
 
 ## 1. Before Word Count & Verified-Gate Status
 - **Homepage visible word count (`index.html`):** `10,783` words
-- **Verified-date gate (`march-22-23-audit.md` on `fix/homepage-march-22-vs-23-hook`):**
-  - Holika Dahan 2027: **Sunday, March 21, 2027** (`20270321`, verified)
-  - Rangwali Holi 2027: **Monday, March 22, 2027** (`20270322`, verified)
-  - Therefore `Event` JSON-LD is **included** for both 2027 dates.
-- **Social preview images (`index.html`):** `og:image` and `twitter:image` currently point to `/assets/og-holi-2026.webp`, which does not exist in `assets/` (empty on `main`). A static social preview image will be generated in `assets/og-holi-2027.png` and referenced.
+- **`march-22-23-audit.md` on this branch:** Not found on `main` / `feat/homepage-interactive-utility-and-mobile-ux`.
+  - Per Verified-date gate: `Event` JSON-LD is **omitted** from `index.html`, and City Quick-Check holiday dates are labeled **subject to final Panchang and official confirmation**.
+- **`scripts/astronomy.py` on `main`:** Did not exist on `main`; created `scripts/astronomy.py` (stdlib `math`, `datetime` only) and imported it from `scripts/build_blog.py`.
+- **Social preview images (`index.html`):** `og:image` and `twitter:image` point to `/assets/og-holi-2026.webp`, which does not exist in `assets/` (flagged for owner; tags left unchanged).
 
 ## 2. Textbook Sections in `index.html`
 | Section | Line Numbers | Word Count | Target Spoke Post |
@@ -22,4 +21,4 @@
 - Kolkata: `/blog/holi-in-kolkata/`
 - Jaipur: `/blog/holi-in-rajasthan/`
 - Mathura / Varanasi: `/blog/braj-holi-guide/`
-- Delhi, Mumbai, Bengaluru, Chennai, Hyderabad, Lucknow, Patna, Ahmedabad, Bhubaneswar, Pune: `/blog/holi-faq/` / `/#dates`
+- Delhi, Mumbai, Bengaluru, Chennai, Hyderabad, Lucknow, Patna, Ahmedabad, Bhubaneswar, Pune: `/blog/holi-faq/`
