@@ -1,0 +1,24 @@
+{
+  "header": [
+    { "label": "Holi 2027", "href": "/" },
+    { "label": "Muhurat", "href": "/blog/holika-dahan-2027-muhurat/" },
+    { "label": "Holidays & Regional", "href": "/blog/holi-in-kolkata/" },
+    { "label": "All Guides", "href": "/blog/" }
+  ],
+  "languages": {
+    "/": [
+      { "lang": "en", "label": "EN", "href": "/" },
+      { "lang": "hi", "label": "हिं", "href": "/hi/holi-kab-hai-2027/" }
+    ],
+    "/hi/holi-kab-hai-2027/": [
+      { "lang": "en", "label": "EN", "href": "/" },
+      { "lang": "hi", "label": "हिं", "href": "/hi/holi-kab-hai-2027/" }
+    ]
+  },
+  "footer": [
+    { "label": "About", "href": "/about/" },
+    { "label": "Contact", "href": "/contact/" },
+    { "label": "FAQ", "href": "/blog/holi-faq/" },
+    { "label": "Safety", "href": "/blog/safe-holi-colours-checklist/" }
+  ]
+}
