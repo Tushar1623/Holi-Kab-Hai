@@ -431,6 +431,7 @@ def render_post_page(post: dict, related: list) -> str:
   <meta property="og:title" content="{html.escape(post['title'], quote=True)}">
   <meta property="og:description" content="{d_esc}">
   <meta property="og:url" content="{canonical}">
+  <meta property="og:site_name" content="HoliKabHai">
   <style>
 {SHARED_CSS}
   </style>
@@ -488,6 +489,7 @@ def render_bengali_post_page(post: dict, related: list) -> str:
   <meta property="og:title" content="{html.escape(post['title'], quote=True)}">
   <meta property="og:description" content="{d_esc}">
   <meta property="og:url" content="{canonical}">
+  <meta property="og:site_name" content="HoliKabHai">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -552,6 +554,7 @@ def render_hindi_post_page(post: dict, related: list) -> str:
   <meta property="og:title" content="{html.escape(post['title'], quote=True)}">
   <meta property="og:description" content="{d_esc}">
   <meta property="og:url" content="{canonical}">
+  <meta property="og:site_name" content="HoliKabHai">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -628,6 +631,7 @@ def render_blog_index(posts_by_slug: dict, bengali_posts: list, hindi_posts: lis
   <link rel="canonical" href="{canonical}">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#1C0A3A">
+  <meta property="og:site_name" content="HoliKabHai">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
