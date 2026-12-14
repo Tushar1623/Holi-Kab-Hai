@@ -52,6 +52,8 @@ def main() -> int:
             errors.append("Widget contains external <script src>")
         if re.search(r"<link[^>]+href=", w_txt, re.I):
             errors.append("Widget contains external <link href>")
+        if re.search(r"\bfetch\s*\(|XMLHttpRequest", w_txt, re.I):
+            errors.append("Widget contains fetch/XHR network call")
         for ext_url in re.findall(r'(?:src|href)="(https?://[^"]+)"', w_txt, re.I):
             if ext_url != "https://holikabhai.co.in/":
                 errors.append(f"Widget has unexpected external URL: {ext_url}")
