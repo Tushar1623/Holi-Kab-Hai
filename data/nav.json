@@ -1,0 +1,44 @@
+{
+  "primary": [
+    { "label": "Holi 2027 Date", "href": "/" },
+    { "label": "Blog & Guides", "href": "/blog/" },
+    { "label": "Holi FAQ", "href": "/blog/holi-faq/" },
+    { "label": "Dol Jatra (Bengal)", "href": "/blog/holi-in-kolkata/" },
+    { "label": "Regional Holi", "href": "/blog/braj-holi-guide/" },
+    { "label": "Safe Colors", "href": "/blog/safe-holi-colours-checklist/" },
+    {
+      "label": "More Guides",
+      "href": "/blog/",
+      "children": [
+        { "label": "Holika Dahan Story", "href": "/blog/holika-dahan-story-prahlad/" },
+        { "label": "Phalguna Purnima", "href": "/blog/phalguna-month-explained/" },
+        { "label": "Lathmar Holi Barsana", "href": "/blog/lathmar-holi-barsana/" },
+        { "label": "Shigmo Goa", "href": "/blog/shigmo-goa/" },
+        { "label": "Hola Mohalla Punjab", "href": "/blog/hola-mohalla-anandpur-sahib/" },
+        { "label": "Holi 2027 Hindi (हिंदी)", "href": "/hi/holi-kab-hai-2027/" },
+        { "label": "About", "href": "/about/" },
+        { "label": "Contact", "href": "/contact/" }
+      ]
+    }
+  ],
+  "popularGuides": [
+    { "label": "Holi 2027 date and Phalgun Purnima overview", "href": "/" },
+    { "label": "Holi 2027 frequently asked questions", "href": "/blog/holi-faq/" },
+    { "label": "Dol Jatra 2027 and Kolkata Holi guide", "href": "/blog/holi-in-kolkata/" },
+    { "label": "Braj and Mathura-Vrindavan Holi guide", "href": "/blog/braj-holi-guide/" },
+    { "label": "Holika Dahan story of Prahlada", "href": "/blog/holika-dahan-story-prahlad/" },
+    { "label": "Phalguna Purnima month explained", "href": "/blog/phalguna-month-explained/" },
+    { "label": "Safe natural Holi colours checklist", "href": "/blog/safe-holi-colours-checklist/" },
+    { "label": "Holi 2027 Hindi guide (होली कब है)", "href": "/hi/holi-kab-hai-2027/" }
+  ],
+  "translations": {
+    "/": [
+      { "lang": "en", "label": "EN", "href": "/" },
+      { "lang": "hi", "label": "हिं", "href": "/hi/holi-kab-hai-2027/" }
+    ],
+    "/hi/holi-kab-hai-2027/": [
+      { "lang": "en", "label": "EN", "href": "/" },
+      { "lang": "hi", "label": "हिं", "href": "/hi/holi-kab-hai-2027/" }
+    ]
+  }
+}

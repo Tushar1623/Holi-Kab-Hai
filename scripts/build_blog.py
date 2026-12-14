@@ -3,6 +3,10 @@ import glob
 import html
 import os
 import re
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import nav_component
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONTENT_DIR = os.path.join(ROOT, "content", "blog")
@@ -335,12 +339,21 @@ SHARED_CSS = """
   :root{--bg:#faf8ff;--dark:#1C0A3A;--purple:#5B21B6;--pink:#FF1E7A;--gold:#FFB300;--text:#1f1635;--muted:#5c5275;--card:#ffffff;--border:#e7e0f7}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.78}
-  header{background:linear-gradient(135deg,#160626,#250d52);color:#fff;padding:18px 24px}
-  .nav-wrap{max-width:960px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
-  .brand{color:#fff;text-decoration:none;font-weight:800;font-size:1.15rem}
-  .brand span{color:var(--gold)}
-  nav a{color:rgba(255,255,255,.88);text-decoration:none;font-size:.92rem;margin-left:16px}
-  nav a:hover{color:#fff;text-decoration:underline}
+  header{background:linear-gradient(135deg,#160626,#250d52);color:#fff;padding:14px 24px;position:sticky;top:0;z-index:100}
+  header nav{max-width:960px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+  .logo{color:#fff;text-decoration:none;font-weight:800;font-size:1.15rem}
+  .logo em{color:var(--gold);font-style:normal}
+  .nav-links{display:flex;flex-wrap:wrap;align-items:center;gap:16px;list-style:none}
+  .nav-links a{color:rgba(255,255,255,.88);text-decoration:none;font-size:.88rem;font-weight:500}
+  .nav-links a:hover,.nav-links a.active{color:var(--gold)}
+  .nav-more{position:relative}
+  .nav-more summary{list-style:none;cursor:pointer;color:rgba(255,255,255,.88);font-size:.88rem;font-weight:500}
+  .nav-more summary::-webkit-details-marker{display:none}
+  .nav-more summary:hover{color:var(--gold)}
+  .nav-more-menu{position:absolute;top:calc(100% + 8px);right:0;min-width:220px;background:#160626;border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:8px 0;list-style:none;box-shadow:0 12px 28px rgba(0,0,0,.35);z-index:200}
+  .nav-more-menu a{display:block;padding:8px 14px;font-size:.84rem;color:rgba(255,255,255,.88);text-decoration:none}
+  .nav-more-menu a:hover{color:var(--gold);background:rgba(255,255,255,.06)}
+  .menu-toggle{display:none;background:none;border:0;cursor:pointer;padding:4px}
   main{max-width:960px;margin:36px auto;padding:0 20px}
   .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:32px;box-shadow:0 8px 24px rgba(28,10,58,.05);margin-bottom:24px}
   h1{font-size:clamp(1.65rem,3.6vw,2.2rem);color:var(--dark);line-height:1.25;margin-bottom:10px}
@@ -370,25 +383,20 @@ SHARED_CSS = """
   .foot-wrap{max-width:960px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   .foot-links a{color:rgba(255,255,255,.88);text-decoration:none;margin-right:14px}
   .foot-links a:hover{text-decoration:underline}
+  .popular-guides{max-width:960px;margin:16px auto 0;padding-top:14px;border-top:1px solid rgba(255,255,255,.12)}
+  .popular-guides strong{display:block;color:#fff;font-size:.85rem;margin-bottom:8px}
+  .popular-guides ul{display:flex;flex-wrap:wrap;gap:8px 16px;list-style:none;padding:0;margin:0}
+  .popular-guides a{color:rgba(255,255,255,.82);text-decoration:none;font-size:.82rem}
+  .popular-guides a:hover{color:var(--gold);text-decoration:underline}
 """.strip()
 
-HEADER_HTML = """
-  <header>
-    <div class="nav-wrap">
-      <a class="brand" href="/">Holi<span>KabHai</span>.co.in</a>
-      <nav aria-label="Primary navigation">
-        <a href="/">Holi 2027 Date</a>
-        <a href="/blog/">Blog</a>
-        <a href="/hi/holi-kab-hai-2027/">हिंदी</a>
-        <a href="/about/">About</a>
-        <a href="/contact/">Contact</a>
-      </nav>
-    </div>
-  </header>
-""".strip()
+def render_header(current_path: str) -> str:
+    return f"  <header>\n  {nav_component.render_nav_html(current_path, '  ')}\n  </header>"
 
-FOOTER_HTML = """
-  <footer>
+
+def render_footer() -> str:
+    pop = nav_component.render_popular_guides_html("    ")
+    return f"""  <footer>
     <div class="foot-wrap">
       <div>© 2026–2027 HoliKabHai.co.in · Holika Dahan: 21 March 2027 | Holi: 22 March 2027</div>
       <div class="foot-links">
@@ -399,8 +407,8 @@ FOOTER_HTML = """
         <a href="/disclaimer/">Disclaimer</a>
       </div>
     </div>
-  </footer>
-""".strip()
+{pop}
+  </footer>"""
 
 
 def render_post_page(post: dict, related: list) -> str:
@@ -436,7 +444,7 @@ def render_post_page(post: dict, related: list) -> str:
   </style>
 </head>
 <body>
-{HEADER_HTML}
+{render_header('/blog/' + post['slug'] + '/')}
   <main>
     <article class="card">
       <h1>{t_esc}</h1>
@@ -455,7 +463,7 @@ def render_post_page(post: dict, related: list) -> str:
       </div>
     </section>
   </main>
-{FOOTER_HTML}
+{render_footer()}
 </body>
 </html>
 """
@@ -497,7 +505,7 @@ def render_bengali_post_page(post: dict, related: list) -> str:
   </style>
 </head>
 <body>
-{HEADER_HTML}
+{render_header('/blog/' + post['slug'] + '/')}
   <main>
     <article class="card">
       <h1>{t_esc}</h1>
@@ -519,7 +527,7 @@ def render_bengali_post_page(post: dict, related: list) -> str:
       </div>
     </section>
   </main>
-{FOOTER_HTML}
+{render_footer()}
 </body>
 </html>
 """
@@ -561,7 +569,7 @@ def render_hindi_post_page(post: dict, related: list) -> str:
   </style>
 </head>
 <body>
-{HEADER_HTML}
+{render_header('/blog/' + post['slug'] + '/')}
   <main>
     <article class="card">
       <h1>{t_esc}</h1>
@@ -583,7 +591,7 @@ def render_hindi_post_page(post: dict, related: list) -> str:
       </div>
     </section>
   </main>
-{FOOTER_HTML}
+{render_footer()}
 </body>
 </html>
 """
@@ -638,7 +646,7 @@ def render_blog_index(posts_by_slug: dict, bengali_posts: list, hindi_posts: lis
   </style>
 </head>
 <body>
-{HEADER_HTML}
+{render_header('/blog/')}
   <main>
     <div class="card">
       <h1>Holi 2027 Blog &amp; Guides</h1>
@@ -650,7 +658,7 @@ def render_blog_index(posts_by_slug: dict, bengali_posts: list, hindi_posts: lis
     </div>
     {"".join(sections)}
   </main>
-{FOOTER_HTML}
+{render_footer()}
 </body>
 </html>
 """
@@ -737,6 +745,7 @@ def main():
         with open(os.path.join(post_dir, "index.html"), "w", encoding="utf-8") as f:
             f.write(render_hindi_post_page(p, related))
 
+    nav_component.sync_homepage()
     total_urls = write_sitemap(posts + bengali_posts + hindi_posts)
     print(f"Built {len(posts)} main + {len(bengali_posts)} Bengali + {len(hindi_posts)} Hindi blog posts, blog/index.html, and sitemap.xml ({total_urls} URLs).")
 
