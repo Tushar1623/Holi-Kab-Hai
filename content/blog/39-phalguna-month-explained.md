@@ -33,4 +33,18 @@ Because the lunar calendar does not match the Gregorian calendar, Holi moves eac
 
 Several other observances fall in this month, including some regional spring festivals. Check your regional Panchang for the full list.
 
+## What Is a Tithi? Lunar Perigee, Apogee, Kshaya & Vriddhi Tithi
+
+A **Tithi** is the time required for the angular separation between the Sun and Moon, as seen from Earth, to increase by exactly **12 degrees**. Each lunar month has 30 Tithis (15 in Shukla Paksha and 15 in Krishna Paksha). Because the Moon's orbital speed changes—moving faster near **perigee** (closest to Earth) and slower near **apogee** (farthest from Earth)—a Tithi is not a fixed 24-hour day and can last roughly **19 to 26 hours**.
+
+When a Tithi begins and ends entirely within a single solar day without spanning a sunrise, it is called a **Kshaya Tithi** (a skipped or lost lunar day). Conversely, when a Tithi spans across three consecutive sunrises, it is called a **Vriddhi Tithi** (an extended lunar day). Purnima is the 15th Tithi of Shukla Paksha, occurring when the Sun–Moon angular separation reaches 180 degrees.
+
+## Surya Siddhanta & Modern Ephemeris Calculations
+
+The **Surya Siddhanta** (compiled around 400–500 CE) is India's classical mathematical astronomy treatise underlying the Hindu Panchang. It calculates the sidereal year as 365 days, 6 hours, 12 minutes, and 36 seconds, and the Moon's mean sidereal period as 27 days, 7 hours, 43 minutes, and 11.5 seconds, using epicycle correction models. Modern Panchang publishers cross-reference Surya Siddhanta parameters with modern ephemeris calculations (such as Swiss Ephemeris) to compute Tithi and Pradosh Kaal timings to the minute in IST.
+
+## Pradosh Kaal, Adhika Maas & Regional Sunrise Differences
+
+Under Dharmashastra rules, Holika Dahan must take place during **Pradosh Kaal** (the 2 hours 24 minutes window after sunset, equal to three 48-minute *muhurtas*) while Purnima Tithi is active and free of **Bhadra** (Vishti Karana). Because the Hindu lunar year (~354 days) is roughly 11 days shorter than the tropical solar year, an extra intercalary month (**Adhika Maas** or *Purushottam Maas*) is inserted every 2 to 3 years when a solar month has no Sankranti, returning Holi to nearly the same Gregorian date every 19 years (the Metonic cycle). When a Tithi begins or ends near local sunrise, eastern cities (such as Kolkata) and western cities (such as Mumbai or Ahmedabad) can occasionally classify a sunrise-based observance one day apart.
+
 *Reviewed on [DATE].*
