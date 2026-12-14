@@ -603,6 +603,7 @@ body.has-anchor .cookie-banner{bottom:56px}
       <strong>Quick Answer:</strong> <time datetime="2027-03-22"><strong>Holi 2027 = Monday, March 22, 2027</strong></time> &nbsp;·&nbsp; <time datetime="2028-03-10"><strong>Holi 2028 = Friday, March 10, 2028</strong></time><br>
       <strong>Holika Dahan Muhurat 2027:</strong> Purnima Tithi begins <time datetime="2027-03-21T16:00+05:30"><strong>March 21 ~4:00 PM IST</strong></time> → Ends <time datetime="2027-03-22T18:00+05:30"><strong>March 22 ~6:00 PM IST</strong></time>. Auspicious Pradosh Kaal muhurat = <time datetime="2027-03-21T18:30+05:30">March 21, ~6:30 PM–midnight IST</time>.
       <a href="#astro" style="color:var(--purple);font-size:.85rem;margin-left:8px;text-decoration:none">→ Full Calculation Explained</a>
+      <div class="share-actions" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px"></div>
     </div>
     <div class="table-layout">
       <div>
@@ -968,6 +969,7 @@ body.has-anchor .cookie-banner{bottom:56px}
     </p>
     <div class="hl-answer">
       <strong>Topic Cluster:</strong> India celebrates Holi under different names across regions — <strong>Dol Jatra</strong> (West Bengal), <strong>Lathmar Holi</strong> (Barsana/Mathura), <strong>Hola Mohalla</strong> (Punjab), <strong>Shigmo</strong> (Goa), <strong>Kaman Pandigai</strong> (Tamil Nadu), <strong>Basanta Utsav</strong> (Shantiniketan) — each with distinct ritual significance.
+      <div class="share-actions" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px"></div>
     </div>
     <div class="regional-grid">
 
@@ -2721,6 +2723,38 @@ function submitContactForm(){
   t.addEventListener('click',function(){ setOpen(!l.classList.contains('open')); });
   l.querySelectorAll('a').forEach(function(a){ a.addEventListener('click',function(){ setOpen(false); }); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape') setOpen(false); });
+})();
+</script>
+<script>
+(function(){
+  var shareMsg = "Holi 2027: Holika Dahan is on Sunday, March 21, 2027 and Rangwali Holi is on Monday, March 22, 2027. Full dates & timings via HoliKabHai.co.in: " + window.location.href;
+  var waHref = "https://wa.me/?text=" + encodeURIComponent(shareMsg);
+  document.querySelectorAll('.share-actions').forEach(function(box){
+    var wa = document.createElement('a');
+    wa.href = waHref;
+    wa.target = '_blank';
+    wa.rel = 'noopener noreferrer';
+    wa.textContent = 'WhatsApp Share';
+    wa.style.cssText = 'display:inline-block;background:#128C7E;color:#fff;padding:6px 12px;border-radius:999px;font-size:.82rem;font-weight:600;text-decoration:none';
+    box.appendChild(wa);
+
+    if(!navigator.clipboard){ return; }
+    var cp = document.createElement('button');
+    cp.type = 'button';
+    cp.textContent = 'Copy Link';
+    cp.style.cssText = 'background:#f4efff;border:1px solid #d8ccf5;color:#5B21B6;padding:6px 12px;border-radius:999px;font-size:.82rem;font-weight:600;cursor:pointer';
+    cp.addEventListener('click', function(){
+      try{
+        navigator.clipboard.writeText(window.location.href).then(function(){
+          cp.textContent = 'Copied!';
+          setTimeout(function(){ cp.textContent = 'Copy Link'; }, 2000);
+        }).catch(function(){ cp.style.display = 'none'; });
+      }catch(_e){
+        cp.style.display = 'none';
+      }
+    });
+    box.appendChild(cp);
+  });
 })();
 </script>
 </body>

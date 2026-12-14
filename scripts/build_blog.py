@@ -404,6 +404,41 @@ FOOTER_HTML = """
   </footer>
 """.strip()
 
+SHARE_SCRIPT_HTML = """
+  <script>
+  (function(){
+    var shareMsg = "Holi 2027: Holika Dahan is on Sunday, March 21, 2027 and Rangwali Holi is on Monday, March 22, 2027. Full guide via HoliKabHai.co.in: " + window.location.href;
+    var waHref = "https://wa.me/?text=" + encodeURIComponent(shareMsg);
+    document.querySelectorAll('.share-actions').forEach(function(box){
+      var wa = document.createElement('a');
+      wa.href = waHref;
+      wa.target = '_blank';
+      wa.rel = 'noopener noreferrer';
+      wa.textContent = 'WhatsApp Share';
+      wa.style.cssText = 'display:inline-block;background:#128C7E;color:#fff;padding:7px 14px;border-radius:999px;font-size:.85rem;font-weight:600;text-decoration:none';
+      box.appendChild(wa);
+
+      if(!navigator.clipboard){ return; }
+      var cp = document.createElement('button');
+      cp.type = 'button';
+      cp.textContent = 'Copy Link';
+      cp.style.cssText = 'background:#f4efff;border:1px solid #d8ccf5;color:#5B21B6;padding:7px 14px;border-radius:999px;font-size:.85rem;font-weight:600;cursor:pointer';
+      cp.addEventListener('click', function(){
+        try{
+          navigator.clipboard.writeText(window.location.href).then(function(){
+            cp.textContent = 'Copied!';
+            setTimeout(function(){ cp.textContent = 'Copy Link'; }, 2000);
+          }).catch(function(){ cp.style.display = 'none'; });
+        }catch(_e){
+          cp.style.display = 'none';
+        }
+      });
+      box.appendChild(cp);
+    });
+  })();
+  </script>
+""".strip()
+
 
 def render_post_page(post: dict, related: list) -> str:
     lang = "hi" if post["slug"] in HINDI_SLUGS else "en-IN"
@@ -449,6 +484,7 @@ def render_post_page(post: dict, related: list) -> str:
         <a class="btn-pill" href="/">Holi 2027 Date Guide (21–22 March 2027)</a>
         <a class="btn-pill" href="/blog/">All Holi Blog Posts</a>
       </div>
+      <div class="share-actions" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px"></div>
     </article>
 
     <section class="card" aria-label="Related posts">
@@ -459,6 +495,7 @@ def render_post_page(post: dict, related: list) -> str:
     </section>
   </main>
 {FOOTER_HTML}
+{SHARE_SCRIPT_HTML}
 </body>
 </html>
 """
@@ -512,6 +549,7 @@ def render_bengali_post_page(post: dict, related: list) -> str:
         <a class="btn-pill" href="/hi/holi-kab-hai-2027/">होली 2027 (हिंदी)</a>
         <a class="btn-pill" href="/blog/">All Holi Blog Posts</a>
       </div>
+      <div class="share-actions" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px"></div>
     </article>
 
     <section class="card" aria-label="Related posts">
@@ -524,6 +562,7 @@ def render_bengali_post_page(post: dict, related: list) -> str:
     </section>
   </main>
 {FOOTER_HTML}
+{SHARE_SCRIPT_HTML}
 </body>
 </html>
 """
@@ -577,6 +616,7 @@ def render_hindi_post_page(post: dict, related: list) -> str:
         <a class="btn-pill" href="/hi/holi-kab-hai-2027/">होली 2027 (हिंदी)</a>
         <a class="btn-pill" href="/blog/">All Holi Blog Posts</a>
       </div>
+      <div class="share-actions" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px"></div>
     </article>
 
     <section class="card" aria-label="Related posts">
@@ -589,6 +629,7 @@ def render_hindi_post_page(post: dict, related: list) -> str:
     </section>
   </main>
 {FOOTER_HTML}
+{SHARE_SCRIPT_HTML}
 </body>
 </html>
 """
@@ -657,6 +698,7 @@ def render_blog_index(posts_by_slug: dict, bengali_posts: list, hindi_posts: lis
     {"".join(sections)}
   </main>
 {FOOTER_HTML}
+{SHARE_SCRIPT_HTML}
 </body>
 </html>
 """
