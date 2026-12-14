@@ -1,6 +1,7 @@
 import datetime
 import glob
 import html
+import json
 import os
 import re
 
@@ -397,6 +398,7 @@ FOOTER_HTML = """
         <a href="/privacy-policy/">Privacy Policy</a>
         <a href="/terms-of-service/">Terms of Service</a>
         <a href="/disclaimer/">Disclaimer</a>
+        <a href="/press/">Embed / Press Kit</a>
       </div>
     </div>
   </footer>
@@ -660,12 +662,175 @@ def render_blog_index(posts_by_slug: dict, bengali_posts: list, hindi_posts: lis
 """
 
 
+def get_verified_holi_2027_dataset() -> dict:
+    dahan_date = datetime.date(2027, 3, 21)
+    holi_date = datetime.date(2027, 3, 22)
+    if dahan_date.weekday() != 6 or holi_date.weekday() != 0:
+        raise AssertionError("2027 Holi weekday verification failed")
+    return {
+        "year": 2027,
+        "brand": "HoliKabHai",
+        "source_audit": "march-22-23-audit.md",
+        "holika_dahan": {
+            "date": dahan_date.isoformat(),
+            "weekday": dahan_date.strftime("%A"),
+            "display": f"{dahan_date.strftime('%A, %B')} {dahan_date.day}, {dahan_date.year}",
+            "status": "verified",
+        },
+        "rangwali_holi": {
+            "date": holi_date.isoformat(),
+            "weekday": holi_date.strftime("%A"),
+            "display": f"{holi_date.strftime('%A, %B')} {holi_date.day}, {holi_date.year}",
+            "status": "verified",
+        },
+        "calendar_note": "Drik Panchang and Time and Date confirm Monday, March 22, 2027 for Rangwali Holi and Sunday, March 21, 2027 for Holika Dahan. Some traditional Panchangs and administrative holiday lists show Tuesday, March 23, 2027.",
+        "license": "CC BY 4.0 (attribution required)",
+        "attribution": "Dates & Muhurat via HoliKabHai.co.in (https://holikabhai.co.in/)",
+    }
+
+
+def render_embed_widget(data: dict) -> str:
+    hd = data["holika_dahan"]
+    rh = data["rangwali_holi"]
+    return f"""<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Holi 2027 Countdown Widget — HoliKabHai</title>
+  <style>
+    *{{box-sizing:border-box;margin:0;padding:0}}
+    body{{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#1C0A3A;color:#fff;padding:16px;text-align:center}}
+    .box{{max-width:420px;margin:0 auto;background:rgba(255,255,255,.08);border:1px solid rgba(255,179,0,.4);border-radius:14px;padding:16px}}
+    h1{{font-size:1.1rem;color:#FFB300;margin-bottom:8px}}
+    .dates{{font-size:.86rem;line-height:1.5;margin-bottom:12px;color:#f3e8ff}}
+    .cd{{display:flex;justify-content:center;gap:10px;margin-bottom:12px}}
+    .u{{background:rgba(0,0,0,.28);border-radius:10px;padding:8px 10px;min-width:62px}}
+    .n{{display:block;font-size:1.35rem;font-weight:800;color:#FFD54F}}
+    .l{{font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;color:#e9d5ff}}
+    .ft{{font-size:.78rem;color:#e9d5ff}}
+    .ft a{{color:#FFB300;text-decoration:underline;font-weight:600}}
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>Holi 2027 Countdown</h1>
+    <div class="dates">
+      <div><strong>Holika Dahan:</strong> {html.escape(hd['display'])}</div>
+      <div><strong>Main Holi:</strong> {html.escape(rh['display'])}</div>
+    </div>
+    <div class="cd" id="cd">
+      <div class="u"><span class="n" id="d">--</span><span class="l">Days</span></div>
+      <div class="u"><span class="n" id="h">--</span><span class="l">Hours</span></div>
+      <div class="u"><span class="n" id="m">--</span><span class="l">Mins</span></div>
+      <div class="u"><span class="n" id="s">--</span><span class="l">Secs</span></div>
+    </div>
+    <div class="ft"><a href="https://holikabhai.co.in/" target="_blank" rel="noopener">Dates &amp; Muhurat via HoliKabHai.co.in</a></div>
+  </div>
+  <script>
+    (function(){{
+      var target = new Date("{rh['date']}T00:00:00+05:30").getTime();
+      function tick(){{
+        var diff = Math.max(0, target - Date.now());
+        var d = Math.floor(diff / 86400000);
+        var h = Math.floor((diff % 86400000) / 3600000);
+        var m = Math.floor((diff % 3600000) / 60000);
+        var s = Math.floor((diff % 60000) / 1000);
+        document.getElementById("d").textContent = d;
+        document.getElementById("h").textContent = ("0" + h).slice(-2);
+        document.getElementById("m").textContent = ("0" + m).slice(-2);
+        document.getElementById("s").textContent = ("0" + s).slice(-2);
+      }}
+      tick();
+      setInterval(tick, 1000);
+    }})();
+  </script>
+</body>
+</html>
+"""
+
+
+def render_press_page(data: dict) -> str:
+    hd = data["holika_dahan"]
+    rh = data["rangwali_holi"]
+    canonical = f"{BASE_URL}/press/"
+    embed_code = (
+        '<iframe src="https://holikabhai.co.in/embed/holi-2027-widget.html" '
+        'width="100%" height="230" style="border:0;border-radius:14px;max-width:440px" '
+        'loading="lazy" title="Holi 2027 Countdown Widget"></iframe>\n'
+        '<p><a href="https://holikabhai.co.in/">Dates &amp; Muhurat via HoliKabHai.co.in</a></p>'
+    )
+    return f"""<!DOCTYPE html>
+<html lang="en-IN" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Holi 2027 Press Kit &amp; Embeddable Countdown Widget — HoliKabHai</title>
+  <meta name="description" content="Verified Holi 2027 fact sheet, JSON date endpoint, and free embeddable Holi 2027 countdown widget for journalists, schools, and community portals.">
+  <link rel="canonical" href="{canonical}">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1C0A3A">
+  <meta property="og:site_name" content="HoliKabHai">
+  <style>
+{SHARED_CSS}
+  pre{{background:#160626;color:#f3e8ff;padding:14px;border-radius:10px;overflow-x:auto;font-size:.84rem;margin:12px 0}}
+  </style>
+</head>
+<body>
+{HEADER_HTML}
+  <main>
+    <div class="card">
+      <h1>Holi 2027 Press Kit &amp; Embeddable Widget</h1>
+      <p class="meta">For journalists, bloggers, schools, and community portals · Brand: <strong>HoliKabHai</strong></p>
+
+      <h2>Verified 2027 Fact Box</h2>
+      <ul>
+        <li><strong>Holika Dahan 2027:</strong> {html.escape(hd['display'])} (status: {html.escape(hd['status'])})</li>
+        <li><strong>Rangwali Holi 2027:</strong> {html.escape(rh['display'])} (status: {html.escape(rh['status'])})</li>
+        <li><strong>Holika Dahan Muhurat Rule:</strong> Performed during Bhadra-free Pradosh Kaal after sunset while Phalguna Purnima Tithi is active.</li>
+        <li><strong>March 22 vs. March 23 Note:</strong> {html.escape(data['calendar_note'])} See <a href="/blog/phalguna-month-explained/">Phalguna Month Explained</a> and <a href="/blog/holi-faq/">Holi FAQs</a> for background.</li>
+      </ul>
+
+      <h2>JSON Date Endpoint</h2>
+      <p>Machine-readable verified 2027 dataset with status, license, and attribution: <a href="/data/holi-2027.json">/data/holi-2027.json</a>.</p>
+
+      <h2>Live Countdown Widget Preview &amp; Embed Code</h2>
+      <p>Paste this zero-dependency iframe snippet into any website or school portal:</p>
+      <div style="margin:16px 0">
+        <iframe src="/embed/holi-2027-widget.html" width="100%" height="230" style="border:0;border-radius:14px;max-width:440px" loading="lazy" title="Holi 2027 Countdown Widget Preview"></iframe>
+      </div>
+      <pre id="embed-snippet">{html.escape(embed_code)}</pre>
+      <button type="button" class="btn-pill" id="copy-embed-btn" onclick="copyEmbedCode()">Copy Embed Code</button>
+      <span id="copy-embed-status" style="margin-left:10px;font-size:.88rem;color:var(--purple)"></span>
+    </div>
+  </main>
+{FOOTER_HTML}
+  <script>
+    function copyEmbedCode(){{
+      var code = document.getElementById("embed-snippet").textContent;
+      var status = document.getElementById("copy-embed-status");
+      if(navigator.clipboard){{
+        navigator.clipboard.writeText(code).then(function(){{
+          status.textContent = "Copied!";
+        }}).catch(function(){{ status.textContent = "Copy manually from above."; }});
+      }}else{{
+        status.textContent = "Copy manually from above.";
+      }}
+    }}
+  </script>
+</body>
+</html>
+"""
+
+
 def write_sitemap(posts: list):
     today = datetime.date.today().isoformat()
     urls = [
         (f"{BASE_URL}/", "weekly", "1.0"),
         (f"{BASE_URL}/hi/holi-kab-hai-2027/", "weekly", "0.9"),
         (f"{BASE_URL}/blog/", "weekly", "0.8"),
+        (f"{BASE_URL}/press/", "monthly", "0.7"),
+        (f"{BASE_URL}/data/holi-2027.json", "monthly", "0.6"),
         (f"{BASE_URL}/about/", "monthly", "0.5"),
         (f"{BASE_URL}/contact/", "monthly", "0.5"),
         (f"{BASE_URL}/privacy-policy/", "yearly", "0.3"),
@@ -741,8 +906,26 @@ def main():
         with open(os.path.join(post_dir, "index.html"), "w", encoding="utf-8") as f:
             f.write(render_hindi_post_page(p, related))
 
+    dataset = get_verified_holi_2027_dataset()
+    embed_dir = os.path.join(ROOT, "embed")
+    os.makedirs(embed_dir, exist_ok=True)
+    with open(os.path.join(embed_dir, "holi-2027-widget.html"), "w", encoding="utf-8") as f:
+        f.write(render_embed_widget(dataset))
+
+    data_dir = os.path.join(ROOT, "data")
+    os.makedirs(data_dir, exist_ok=True)
+    json_str = json.dumps(dataset, indent=2, ensure_ascii=False)
+    json.loads(json_str)
+    with open(os.path.join(data_dir, "holi-2027.json"), "w", encoding="utf-8") as f:
+        f.write(json_str + "\n")
+
+    press_dir = os.path.join(ROOT, "press")
+    os.makedirs(press_dir, exist_ok=True)
+    with open(os.path.join(press_dir, "index.html"), "w", encoding="utf-8") as f:
+        f.write(render_press_page(dataset))
+
     total_urls = write_sitemap(posts + bengali_posts + hindi_posts)
-    print(f"Built {len(posts)} main + {len(bengali_posts)} Bengali + {len(hindi_posts)} Hindi blog posts, blog/index.html, and sitemap.xml ({total_urls} URLs).")
+    print(f"Built {len(posts)} main + {len(bengali_posts)} Bengali + {len(hindi_posts)} Hindi blog posts, embed widget, press hub, holi-2027.json, blog/index.html, and sitemap.xml ({total_urls} URLs).")
 
 
 if __name__ == "__main__":

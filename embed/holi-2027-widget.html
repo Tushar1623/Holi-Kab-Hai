@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Holi 2027 Countdown Widget — HoliKabHai</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#1C0A3A;color:#fff;padding:16px;text-align:center}
+    .box{max-width:420px;margin:0 auto;background:rgba(255,255,255,.08);border:1px solid rgba(255,179,0,.4);border-radius:14px;padding:16px}
+    h1{font-size:1.1rem;color:#FFB300;margin-bottom:8px}
+    .dates{font-size:.86rem;line-height:1.5;margin-bottom:12px;color:#f3e8ff}
+    .cd{display:flex;justify-content:center;gap:10px;margin-bottom:12px}
+    .u{background:rgba(0,0,0,.28);border-radius:10px;padding:8px 10px;min-width:62px}
+    .n{display:block;font-size:1.35rem;font-weight:800;color:#FFD54F}
+    .l{font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;color:#e9d5ff}
+    .ft{font-size:.78rem;color:#e9d5ff}
+    .ft a{color:#FFB300;text-decoration:underline;font-weight:600}
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>Holi 2027 Countdown</h1>
+    <div class="dates">
+      <div><strong>Holika Dahan:</strong> Sunday, March 21, 2027</div>
+      <div><strong>Main Holi:</strong> Monday, March 22, 2027</div>
+    </div>
+    <div class="cd" id="cd">
+      <div class="u"><span class="n" id="d">--</span><span class="l">Days</span></div>
+      <div class="u"><span class="n" id="h">--</span><span class="l">Hours</span></div>
+      <div class="u"><span class="n" id="m">--</span><span class="l">Mins</span></div>
+      <div class="u"><span class="n" id="s">--</span><span class="l">Secs</span></div>
+    </div>
+    <div class="ft"><a href="https://holikabhai.co.in/" target="_blank" rel="noopener">Dates &amp; Muhurat via HoliKabHai.co.in</a></div>
+  </div>
+  <script>
+    (function(){
+      var target = new Date("2027-03-22T00:00:00+05:30").getTime();
+      function tick(){
+        var diff = Math.max(0, target - Date.now());
+        var d = Math.floor(diff / 86400000);
+        var h = Math.floor((diff % 86400000) / 3600000);
+        var m = Math.floor((diff % 3600000) / 60000);
+        var s = Math.floor((diff % 60000) / 1000);
+        document.getElementById("d").textContent = d;
+        document.getElementById("h").textContent = ("0" + h).slice(-2);
+        document.getElementById("m").textContent = ("0" + m).slice(-2);
+        document.getElementById("s").textContent = ("0" + s).slice(-2);
+      }
+      tick();
+      setInterval(tick, 1000);
+    })();
+  </script>
+</body>
+</html>
