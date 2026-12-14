@@ -1,13 +1,22 @@
 import datetime
 import glob
 import html
+import json
 import os
 import re
+import sys
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+if SCRIPT_DIR not in sys.path:
+    sys.path.insert(0, SCRIPT_DIR)
+
+import astronomy
+
+ROOT = os.path.dirname(SCRIPT_DIR)
 CONTENT_DIR = os.path.join(ROOT, "content", "blog")
 BENGALI_CONTENT_DIR = os.path.join(ROOT, "content", "bengali")
 HINDI_CONTENT_DIR = os.path.join(ROOT, "content", "hindi")
+STATES_DATA_PATH = os.path.join(ROOT, "data", "states_holi_2027.json")
 BLOG_OUT_DIR = os.path.join(ROOT, "blog")
 BASE_URL = "https://holikabhai.co.in"
 
@@ -589,8 +598,196 @@ def render_hindi_post_page(post: dict, related: list) -> str:
 """
 
 
-def render_blog_index(posts_by_slug: dict, bengali_posts: list, hindi_posts: list) -> str:
+def render_state_page(state_obj: dict, states_by_slug: dict) -> str:
+    slug = state_obj["slug"]
+    canonical = f"{BASE_URL}/blog/{slug}/"
+    timings = astronomy.compute_state_holi_2027_timings(state_obj["lat"], state_obj["lon"])
+    hd = timings["holika_dahan"]
+    rh = timings["rangwali_holi"]
+
+    observances_html = "\n".join(
+        f"<li>{html.escape(item)}</li>" for item in state_obj["observances"]
+    )
+
+    sections_html = []
+    for sec in state_obj["sections"]:
+        paras = "\n".join(f"<p>{html.escape(p)}</p>" for p in sec["paragraphs"])
+        sections_html.append(f"<h2>{html.escape(sec['heading'])}</h2>\n{paras}")
+
+    faq_html = []
+    faq_entities = []
+    for item in state_obj["faqs"]:
+        faq_html.append(
+            f"<h3>{html.escape(item['q'])}</h3>\n<p>{html.escape(item['a'])}</p>"
+        )
+        faq_entities.append({
+            "@type": "Question",
+            "name": item["q"],
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": item["a"],
+            },
+        })
+
+    faq_schema = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": faq_entities,
+    }
+    breadcrumb_schema = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": f"{BASE_URL}/",
+            },
+            {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Blog",
+                "item": f"{BASE_URL}/blog/",
+            },
+            {
+                "@type": "ListItem",
+                "position": 3,
+                "name": state_obj["link_text"],
+                "item": canonical,
+            },
+        ],
+    }
+
+    related_cards = []
+    for rel_slug in state_obj.get("related_states", []):
+        rel = states_by_slug.get(rel_slug)
+        if rel:
+            related_cards.append(
+                f'<a class="rel-card" href="/blog/{rel["slug"]}/">'
+                f'<strong>{html.escape(rel["link_text"])}</strong>'
+                f'<span>{html.escape(rel["local_festival_name"])} · {html.escape(rel["anchor_city"])}</span>'
+                f"</a>"
+            )
+    related_cards.append(
+        '<a class="rel-card" href="/"><strong>Holi 2027 Date Guide</strong>'
+        '<span>National dates: Holika Dahan 21 March &amp; Holi 22 March 2027</span></a>'
+    )
+    related_cards.append(
+        '<a class="rel-card" href="/blog/"><strong>All Holi 2027 Guides</strong>'
+        '<span>Browse all state calendars, recipes, safety &amp; Puja Vidhi guides</span></a>'
+    )
+
+    secondary = ", ".join(state_obj.get("secondary_cities", []))
+    coords_label = f"{state_obj['lat']:.4f}° N, {state_obj['lon']:.4f}° E"
+
+    return f"""<!DOCTYPE html>
+<html lang="en-IN" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{html.escape(state_obj['title'])}</title>
+  <meta name="description" content="{html.escape(state_obj['meta_description'])}">
+  <link rel="canonical" href="{canonical}">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1C0A3A">
+  <style>
+{SHARED_CSS}
+  .breadcrumb{{font-size:.86rem;color:var(--muted);margin-bottom:14px}}
+  .breadcrumb a{{text-decoration:none}}
+  .status-box{{background:#f4efff;border-left:4px solid var(--purple);padding:12px 16px;border-radius:0 8px 8px 0;margin:14px 0 18px;font-size:.94rem}}
+  </style>
+  <script type="application/ld+json">{json.dumps(faq_schema, ensure_ascii=False)}</script>
+  <script type="application/ld+json">{json.dumps(breadcrumb_schema, ensure_ascii=False)}</script>
+</head>
+<body>
+{HEADER_HTML}
+  <main>
+    <article class="card">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a> &rsaquo; <a href="/blog/">Blog</a> &rsaquo; <span>{html.escape(state_obj['state'])}</span>
+      </nav>
+      <h1>{html.escape(state_obj['h1'])}</h1>
+      <div class="meta">State: <strong>{html.escape(state_obj['state'])}</strong> · Anchor City: <strong>{html.escape(state_obj['anchor_city'])}</strong> ({coords_label}) · Local Name: <strong>{html.escape(state_obj['local_festival_name'])}</strong></div>
+
+      <div class="status-box">
+        <strong>2027 Key Dates:</strong> Holika Dahan on <strong>Sunday, March 21, 2027</strong> · Main Holi / Rangwali on <strong>Monday, March 22, 2027</strong>.<br>
+        <strong>Public Holiday Status:</strong> {html.escape(state_obj['holiday_status'])}.
+      </div>
+
+      <h2>Key 2027 Observances in {html.escape(state_obj['state'])}</h2>
+      <ul>
+        {observances_html}
+      </ul>
+      <p>{html.escape(state_obj['calendar_note'])}</p>
+
+      <h2>{html.escape(state_obj['anchor_city'])} Sunrise, Sunset, Rahu Kaal &amp; Pradosh (2027)</h2>
+      <p>Calculated deterministically in IST (UTC+05:30) for <strong>{html.escape(state_obj['anchor_city'])}</strong> ({coords_label}{f"; also relevant for {html.escape(secondary)}" if secondary else ""}). Pradosh Kaal is shown using the standard convention of sunset to sunset + 2 hours 24 minutes.</p>
+      <div class="tbl-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Observance</th>
+              <th>Date &amp; Day</th>
+              <th>Sunrise</th>
+              <th>Sunset</th>
+              <th>Rahu Kaal</th>
+              <th>Pradosh Kaal (Convention)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Holika Dahan</td>
+              <td>{hd['date']} ({hd['weekday']})</td>
+              <td>{hd['sunrise']}</td>
+              <td>{hd['sunset']}</td>
+              <td>{hd['rahu_kaal']}</td>
+              <td>{hd['pradosh_kaal']}</td>
+            </tr>
+            <tr>
+              <td>Rangwali Holi</td>
+              <td>{rh['date']} ({rh['weekday']})</td>
+              <td>{rh['sunrise']}</td>
+              <td>{rh['sunset']}</td>
+              <td>{rh['rahu_kaal']}</td>
+              <td>{rh['pradosh_kaal']}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      {"".join(sections_html)}
+
+      <h2>Frequently Asked Questions: Holi 2027 in {html.escape(state_obj['state'])}</h2>
+      {"".join(faq_html)}
+
+      <div class="nav-cta">
+        <a class="btn-pill" href="/">Back to Holi 2027 Date Page</a>
+        <a class="btn-pill" href="/blog/">All Holi Blog Posts</a>
+      </div>
+    </article>
+    <section class="card">
+      <h2>Related State Guides &amp; Resources</h2>
+      <div class="related-grid">
+        {"".join(related_cards)}
+      </div>
+    </section>
+  </main>
+{FOOTER_HTML}
+</body>
+</html>
+"""
+
+
+def render_blog_index(posts_by_slug: dict, bengali_posts: list, hindi_posts: list, state_pages: list) -> str:
     sections = []
+    state_cards = "\n".join(
+        f'<a class="rel-card" href="/blog/{s["slug"]}/"><strong>{html.escape(s["link_text"])}</strong><span>{html.escape(s["local_festival_name"])} · {html.escape(s["anchor_city"])}</span></a>'
+        for s in state_pages
+    )
+    sections.append(
+        f'<section class="card group-section"><h2>Holi 2027 Date by State</h2><div class="blog-list">{state_cards}</div></section>'
+    )
     for group_name, slugs in TOPIC_GROUPS.items():
         cards = "\n".join(
             f'<a class="rel-card" href="/blog/{s}/"><strong>{html.escape(posts_by_slug[s]["title"])}</strong><span>{html.escape(posts_by_slug[s]["meta_description"])}</span></a>'
@@ -656,7 +853,7 @@ def render_blog_index(posts_by_slug: dict, bengali_posts: list, hindi_posts: lis
 """
 
 
-def write_sitemap(posts: list):
+def write_sitemap(posts: list, state_pages: list):
     today = datetime.date.today().isoformat()
     urls = [
         (f"{BASE_URL}/", "weekly", "1.0"),
@@ -668,8 +865,17 @@ def write_sitemap(posts: list):
         (f"{BASE_URL}/terms-of-service/", "yearly", "0.3"),
         (f"{BASE_URL}/disclaimer/", "yearly", "0.3"),
     ]
+    seen_locs = {u[0] for u in urls}
+    for s in state_pages:
+        loc = f"{BASE_URL}/blog/{s['slug']}/"
+        if loc not in seen_locs:
+            seen_locs.add(loc)
+            urls.append((loc, "monthly", "0.8"))
     for p in posts:
-        urls.append((f"{BASE_URL}/blog/{p['slug']}/", "monthly", "0.7"))
+        loc = f"{BASE_URL}/blog/{p['slug']}/"
+        if loc not in seen_locs:
+            seen_locs.add(loc)
+            urls.append((loc, "monthly", "0.7"))
 
     items = "\n".join(
         f"  <url>\n    <loc>{loc}</loc>\n    <lastmod>{today}</lastmod>\n    <changefreq>{freq}</changefreq>\n    <priority>{prio}</priority>\n  </url>"
@@ -682,6 +888,11 @@ def write_sitemap(posts: list):
 
 
 def main():
+    astronomy.verify_2027_weekdays()
+    with open(STATES_DATA_PATH, "r", encoding="utf-8") as f:
+        state_pages = json.load(f)
+    states_by_slug = {s["slug"]: s for s in state_pages}
+
     md_paths = sorted(glob.glob(os.path.join(CONTENT_DIR, "*.md")))
     posts = [parse_post(p) for p in md_paths]
     posts_by_slug = {p["slug"]: p for p in posts}
@@ -708,9 +919,12 @@ def main():
 
     os.makedirs(BLOG_OUT_DIR, exist_ok=True)
     with open(os.path.join(BLOG_OUT_DIR, "index.html"), "w", encoding="utf-8") as f:
-        f.write(render_blog_index(posts_by_slug, bengali_posts, hindi_posts))
+        f.write(render_blog_index(posts_by_slug, bengali_posts, hindi_posts, state_pages))
 
     for p in posts:
+        if p["slug"] in states_by_slug:
+            # Consolidated in place by state page renderer (e.g. holi-in-kolkata)
+            continue
         group = SLUG_TO_GROUP[p["slug"]]
         siblings = [s for s in TOPIC_GROUPS[group] if s != p["slug"]]
         related = [posts_by_slug[s] for s in siblings[:3]]
@@ -718,6 +932,12 @@ def main():
         os.makedirs(post_dir, exist_ok=True)
         with open(os.path.join(post_dir, "index.html"), "w", encoding="utf-8") as f:
             f.write(render_post_page(p, related))
+
+    for s in state_pages:
+        state_dir = os.path.join(BLOG_OUT_DIR, s["slug"])
+        os.makedirs(state_dir, exist_ok=True)
+        with open(os.path.join(state_dir, "index.html"), "w", encoding="utf-8") as f:
+            f.write(render_state_page(s, states_by_slug))
 
     for p in bengali_posts:
         group = BENGALI_SLUG_TO_GROUP[p["slug"]]
@@ -737,8 +957,8 @@ def main():
         with open(os.path.join(post_dir, "index.html"), "w", encoding="utf-8") as f:
             f.write(render_hindi_post_page(p, related))
 
-    total_urls = write_sitemap(posts + bengali_posts + hindi_posts)
-    print(f"Built {len(posts)} main + {len(bengali_posts)} Bengali + {len(hindi_posts)} Hindi blog posts, blog/index.html, and sitemap.xml ({total_urls} URLs).")
+    total_urls = write_sitemap(posts + bengali_posts + hindi_posts, state_pages)
+    print(f"Built {len(posts)} main + {len(state_pages)} state + {len(bengali_posts)} Bengali + {len(hindi_posts)} Hindi blog posts, blog/index.html, and sitemap.xml ({total_urls} URLs).")
 
 
 if __name__ == "__main__":
