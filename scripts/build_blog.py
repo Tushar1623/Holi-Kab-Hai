@@ -669,6 +669,13 @@ def render_state_page(state_obj: dict, states_by_slug: dict) -> str:
                 f'<span>{html.escape(rel["local_festival_name"])} · {html.escape(rel["anchor_city"])}</span>'
                 f"</a>"
             )
+    for g in state_obj.get("related_guides", []):
+        related_cards.append(
+            f'<a class="rel-card" href="/blog/{g["slug"]}/">'
+            f'<strong>{html.escape(g["title"])}</strong>'
+            f'<span>{html.escape(g["desc"])}</span>'
+            f"</a>"
+        )
     related_cards.append(
         '<a class="rel-card" href="/"><strong>Holi 2027 Date Guide</strong>'
         '<span>National dates: Holika Dahan 21 March &amp; Holi 22 March 2027</span></a>'
@@ -680,6 +687,34 @@ def render_state_page(state_obj: dict, states_by_slug: dict) -> str:
 
     secondary = ", ".join(state_obj.get("secondary_cities", []))
     coords_label = f"{state_obj['lat']:.4f}° N, {state_obj['lon']:.4f}° E"
+
+    is_pending_udaya = any("Pending" in obs and ("Dol" in obs or "Dola" in obs) for obs in state_obj["observances"])
+    if is_pending_udaya:
+        dates_summary = "<strong>2027 Purnima Window:</strong> March 21–22, 2027 (exact Dol/Dola Purnima date pending regional Panjika confirmation; national Rangwali Holi falls on Monday, March 22, 2027)."
+    else:
+        dates_summary = "<strong>2027 Key Dates:</strong> Holika Dahan on <strong>Sunday, March 21, 2027</strong> · Main Holi / Rangwali on <strong>Monday, March 22, 2027</strong>."
+
+    astro_rows = [
+        (state_obj["anchor_city"], coords_label, "Holika Dahan Eve", hd),
+        (state_obj["anchor_city"], coords_label, "Rangwali Holi Day", rh),
+    ]
+    for extra in state_obj.get("extra_astronomy_cities", []):
+        et = astronomy.compute_state_holi_2027_timings(extra["lat"], extra["lon"])
+        ec = f"{extra['lat']:.4f}° N, {extra['lon']:.4f}° E"
+        astro_rows.append((extra["name"], ec, "Holika Dahan Eve", et["holika_dahan"]))
+        astro_rows.append((extra["name"], ec, "Rangwali Holi Day", et["rangwali_holi"]))
+
+    astro_tbody = "\n".join(
+        f"""            <tr>
+              <td>{html.escape(city)} ({c_lbl})</td>
+              <td>{obs_lbl} · {t['date']} ({t['weekday']})</td>
+              <td>{t['sunrise']}</td>
+              <td>{t['sunset']}</td>
+              <td>{t['rahu_kaal']} ({t['rahu_kaal_label']})</td>
+              <td>{t['pradosh_kaal']}</td>
+            </tr>"""
+        for city, c_lbl, obs_lbl, t in astro_rows
+    )
 
     return f"""<!DOCTYPE html>
 <html lang="en-IN" dir="ltr">
@@ -711,7 +746,7 @@ def render_state_page(state_obj: dict, states_by_slug: dict) -> str:
       <div class="meta">State: <strong>{html.escape(state_obj['state'])}</strong> · Anchor City: <strong>{html.escape(state_obj['anchor_city'])}</strong> ({coords_label}) · Local Name: <strong>{html.escape(state_obj['local_festival_name'])}</strong></div>
 
       <div class="status-box">
-        <strong>2027 Key Dates:</strong> Holika Dahan on <strong>Sunday, March 21, 2027</strong> · Main Holi / Rangwali on <strong>Monday, March 22, 2027</strong>.<br>
+        {dates_summary}<br>
         <strong>Public Holiday Status:</strong> {html.escape(state_obj['holiday_status'])}.
       </div>
 
@@ -722,36 +757,21 @@ def render_state_page(state_obj: dict, states_by_slug: dict) -> str:
       <p>{html.escape(state_obj['calendar_note'])}</p>
 
       <h2>{html.escape(state_obj['anchor_city'])} Sunrise, Sunset, Rahu Kaal &amp; Pradosh (2027)</h2>
-      <p>Calculated deterministically in IST (UTC+05:30) for <strong>{html.escape(state_obj['anchor_city'])}</strong> ({coords_label}{f"; also relevant for {html.escape(secondary)}" if secondary else ""}). Pradosh Kaal is shown using the standard convention of sunset to sunset + 2 hours 24 minutes.</p>
+      <p>Calculated deterministically in IST (UTC+05:30) for <strong>{html.escape(state_obj['anchor_city'])}</strong> ({coords_label}{f"; also relevant for {html.escape(secondary)}" if secondary else ""}). Rahu Kaal uses the fixed weekday-specific 1/8th daytime segment (Sunday = Segment 8/8, Monday = Segment 2/8). Pradosh Kaal is shown using the standard convention of sunset to sunset + 2 hours 24 minutes.</p>
       <div class="tbl-scroll">
         <table>
           <thead>
             <tr>
-              <th>Observance</th>
+              <th>City (Coordinates)</th>
               <th>Date &amp; Day</th>
               <th>Sunrise</th>
               <th>Sunset</th>
-              <th>Rahu Kaal</th>
+              <th>Rahu Kaal (Segment)</th>
               <th>Pradosh Kaal (Convention)</th>
             </tr>
           </thead>
           <tbody>
-            <tr>
-              <td>Holika Dahan</td>
-              <td>{hd['date']} ({hd['weekday']})</td>
-              <td>{hd['sunrise']}</td>
-              <td>{hd['sunset']}</td>
-              <td>{hd['rahu_kaal']}</td>
-              <td>{hd['pradosh_kaal']}</td>
-            </tr>
-            <tr>
-              <td>Rangwali Holi</td>
-              <td>{rh['date']} ({rh['weekday']})</td>
-              <td>{rh['sunrise']}</td>
-              <td>{rh['sunset']}</td>
-              <td>{rh['rahu_kaal']}</td>
-              <td>{rh['pradosh_kaal']}</td>
-            </tr>
+{astro_tbody}
           </tbody>
         </table>
       </div>

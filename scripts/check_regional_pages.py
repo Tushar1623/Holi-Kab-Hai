@@ -58,6 +58,8 @@ def main() -> int:
     index_html = open(os.path.join(ROOT, "index.html"), "r", encoding="utf-8").read()
     blog_index_html = open(os.path.join(ROOT, "blog", "index.html"), "r", encoding="utf-8").read()
 
+    word_counts: dict[str, int] = {}
+
     for s in states:
         slug = s["slug"]
         page_path = os.path.join(ROOT, "blog", slug, "index.html")
@@ -78,17 +80,38 @@ def main() -> int:
         if coords not in content:
             errors.append(f"{slug}: missing coordinates {coords}")
 
-        # Astronomy check
+        # Astronomy check (including Rahu Kaal segment label)
         timings = astronomy.compute_state_holi_2027_timings(s["lat"], s["lon"])
         for key in ("holika_dahan", "rangwali_holi"):
             t = timings[key]
-            for field in ("sunrise", "sunset", "rahu_kaal", "pradosh_kaal"):
+            for field in ("sunrise", "sunset", "rahu_kaal", "rahu_kaal_label", "pradosh_kaal"):
                 if t[field] not in content:
                     errors.append(f"{slug}: missing {key}.{field} ({t[field]})")
 
         # Gazette disclaimer check
         if "Subject to official state gazette confirmation for 2027" not in content:
             errors.append(f"{slug}: missing unverified holiday status disclaimer")
+
+        # Pending-date guardrails
+        if slug == "holi-in-kolkata":
+            if "Pending Bangla Panjika confirmation" not in content:
+                errors.append(f"{slug}: missing 'Pending Bangla Panjika confirmation'")
+            if "2027 Key Dates:" in content:
+                errors.append(f"{slug}: must not present Dol Purnima under confirmed 2027 Key Dates")
+        elif slug == "holi-2027-date-odisha":
+            if "Pending Odisha Panjika confirmation" not in content:
+                errors.append(f"{slug}: missing 'Pending Odisha Panjika confirmation'")
+            if "2027 Key Dates:" in content:
+                errors.append(f"{slug}: must not present Dola Purnima under confirmed 2027 Key Dates")
+        elif slug in ("holi-2027-date-maharashtra", "holi-2027-date-uttar-pradesh"):
+            if "Pending Panchang confirmation for 2027" not in content:
+                errors.append(f"{slug}: missing 'Pending Panchang confirmation for 2027'")
+
+        if slug == "holi-2027-date-uttar-pradesh":
+            if 'href="/blog/braj-holi-guide/"' not in content:
+                errors.append(f"{slug}: missing link to /blog/braj-holi-guide/")
+            if 'href="/blog/lathmar-holi-barsana/"' not in content:
+                errors.append(f"{slug}: missing link to /blog/lathmar-holi-barsana/")
 
         # JSON-LD FAQPage & BreadcrumbList check
         ld_blocks = re.findall(
@@ -112,6 +135,7 @@ def main() -> int:
             errors.append(f"{slug}: missing <article class=\"card\">")
         else:
             words = strip_tags(art_match.group(1)).split()
+            word_counts[slug] = len(words)
             if len(words) < 300:
                 errors.append(f"{slug}: article word count {len(words)} < 300")
 
@@ -136,13 +160,23 @@ def main() -> int:
         if f"{BASE_URL}{expected_href}" not in loc_set:
             errors.append(f"sitemap.xml: missing {BASE_URL}{expected_href}")
 
+    # Confirm only 1 WB page and 1 Braj/Lathmar target
+    wb_targets = [
+        d for d in os.listdir(os.path.join(ROOT, "blog"))
+        if "west-bengal" in d or d == "holi-in-kolkata"
+    ]
+    if wb_targets != ["holi-in-kolkata"]:
+        errors.append(f"Expected only ['holi-in-kolkata'] for WB, found {wb_targets}")
+
     if errors:
         print("REGIONAL PAGE CHECK FAILED:")
         for err in errors:
             print(f"  - {err}")
         return 1
 
-    print(f"OK: All {len(states)} state pages, astronomy values, JSON-LD, links, and sitemap verified.")
+    print(f"OK: All {len(states)} state pages, astronomy values, Pending flags, JSON-LD, links, and sitemap verified.")
+    for slug, wc in word_counts.items():
+        print(f"  {slug}: {wc} words")
     return 0
 
 

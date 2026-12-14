@@ -138,6 +138,8 @@ def compute_city_day_timings(
         "sunrise": format_ist_time(sunrise_dt),
         "sunset": format_ist_time(sunset_dt),
         "rahu_kaal": f"{format_ist_time(rahu_start_dt)} – {format_ist_time(rahu_end_dt)}",
+        "rahu_kaal_segment": seg_idx,
+        "rahu_kaal_label": f"Segment {seg_idx}/8",
         "pradosh_kaal": f"{format_ist_time(pradosh_start_dt)} – {format_ist_time(pradosh_end_dt)}",
     }
 
@@ -159,4 +161,4 @@ if __name__ == "__main__":
     for key, vals in delhi.items():
         print(f"  {key} ({vals['date']}, {vals['weekday']}): "
               f"Sunrise {vals['sunrise']} | Sunset {vals['sunset']} | "
-              f"Rahu Kaal {vals['rahu_kaal']} | Pradosh {vals['pradosh_kaal']}")
+              f"Rahu Kaal {vals['rahu_kaal']} ({vals['rahu_kaal_label']}) | Pradosh {vals['pradosh_kaal']}")
