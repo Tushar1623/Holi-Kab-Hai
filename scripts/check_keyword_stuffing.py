@@ -14,11 +14,9 @@ STRIP_RE = re.compile(r"<(?:script|style)\b[^>]*>.*?</(?:script|style)>", re.IGN
 BODY_RE = re.compile(r"<body\b[^>]*>(.*?)</body>", re.IGNORECASE | re.DOTALL)
 TAG_RE = re.compile(r"<[^>]+>")
 
-STUFFED_PHRASES = [
-    r"holika dahan 2027 date and time",
-    r"होलिका दहन शुभ मुहूर्त 2027",
-]
-STUFFED_RE = re.compile("|".join(STUFFED_PHRASES), re.IGNORECASE)
+TERM_PAT = r"(?:holika dahan 2027 date and time|holika dahan muhurat 2027|bhadra kaal|chhoti holi 2027|होलिका दहन शुभ मुहूर्त 2027)"
+# Flag unpunctuated runs of 3+ stuffed keywords, not legitimate single-term prose mentions
+STUFFED_RE = re.compile(rf"{TERM_PAT}(?:[\s,|/]+{TERM_PAT}){{2,}}", re.IGNORECASE)
 HIDDEN_BLOCK_RE = re.compile(
     r'<([a-z0-9]+)\b[^>]*(?:style=["\'][^"\']*(?:display\s*:\s*none|visibility\s*:\s*hidden|text-indent\s*:\s*-9999)[^"\']*["\']|class=["\'][^"\']*\bsr-only\b[^"\']*["\'])[^>]*>(.*?)</\1>',
     re.IGNORECASE | re.DOTALL,
