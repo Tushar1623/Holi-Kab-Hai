@@ -158,8 +158,9 @@ def generate_hero_html(data, nl: str) -> str:
 
 
 def generate_table_html(data, nl: str) -> str:
+    preview = [r for r in data if 2026 <= r["year"] <= 2030]
     rows = []
-    for idx, r in enumerate(data, 1):
+    for idx, r in enumerate(preview, 1):
         y = r["year"]
         hd = datetime.date.fromisoformat(r["holikaDahan"])
         rw = datetime.date.fromisoformat(r["rangwaliHoli"])

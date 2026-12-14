@@ -95,7 +95,7 @@ window.festivalTimings = {
           "Bhadra Punchha: " + ft.bhadraPunchhaWindow + " (Mar 22); Bhadra Mukha: " + ft.bhadraMukhaWindow +
           " (Mar 22) (Bhadra concludes at " + ft.bhadraEndTime + " per Panchang calculations); New Delhi after-Bhadra window: " +
           ft.afterBhadraWindow + " (Mar 22). Times vary by city; check your local Panchang." +
-          ' <a href="#astro" style="color:var(--purple);font-size:.85rem;margin-left:8px;text-decoration:none">&rarr; Full Calculation Explained</a>'
+          ' <a href="/blog/holi-2027-march-21-or-22/" style="color:var(--purple);font-size:.85rem;margin-left:8px;text-decoration:none">&rarr; Why March 21 vs March 22? (Bhadra &amp; Panchang Guide)</a>'
         );
       },
       "city-muhurat-rows": function () {
