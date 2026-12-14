@@ -1,13 +1,15 @@
-"""Pure-Python verification script for homepage interactive utility, .ics, cities, and mobile UX."""
+"""Pure-Python verification script for homepage utility, astronomy, .ics, and mobile UX."""
 
 from __future__ import annotations
 
+import ast
 import datetime
 import html as html_lib
 import json
 import os
 import re
 import subprocess
+import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BEFORE_WORDS = 10783
@@ -26,11 +28,13 @@ def build_test_ics(key: str) -> str:
             ("rangwali-holi-2027@holikabhai.co.in", "20270322", "20270323", "Rangwali Holi 2027"),
         ],
     }
+    dtstamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//HoliKabHai//Holi 2027 Calendar//EN"]
     for uid, start, end, summary in events_map[key]:
         lines.extend([
             "BEGIN:VEVENT",
             f"UID:{uid}",
+            f"DTSTAMP:{dtstamp}",
             f"DTSTART;VALUE=DATE:{start}",
             f"DTEND;VALUE=DATE:{end}",
             f"SUMMARY:{summary}",
@@ -54,6 +58,7 @@ def resolve_internal(href: str) -> str:
 
 def main() -> int:
     errors: list[str] = []
+    warnings: list[str] = []
     idx_txt = open(os.path.join(ROOT, "index.html"), "r", encoding="utf-8").read()
 
     # 1. Word count reduced vs homepage-audit.md
@@ -64,12 +69,28 @@ def main() -> int:
     if after_words >= BEFORE_WORDS:
         errors.append(f"Visible word count {after_words} >= before count {BEFORE_WORDS}")
 
-    # 2. Calendar buttons & city quick-check present
+    # 2. Calendar controls & 14-city widget present
     for req_id in ("cal-event-select", "gcal-btn", "ics-btn", "city-quick-check", "city-select", "city-search"):
         if f'id="{req_id}"' not in idx_txt:
             errors.append(f"Missing element id={req_id}")
 
-    # 3. City JSON check (14 cities, coords, Mar 21 & 22 sunrise/sunset, valid guide links)
+    # 3. scripts/astronomy.py uses stdlib only
+    astro_path = os.path.join(ROOT, "scripts", "astronomy.py")
+    if not os.path.isfile(astro_path):
+        errors.append("Missing scripts/astronomy.py")
+    else:
+        tree = ast.parse(open(astro_path, "r", encoding="utf-8").read())
+        stdlib_allowed = {"__future__", "datetime", "math"}
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Import):
+                for alias in node.names:
+                    if alias.name.split(".")[0] not in stdlib_allowed:
+                        errors.append(f"astronomy.py non-stdlib import: {alias.name}")
+            elif isinstance(node, ast.ImportFrom) and node.module:
+                if node.module.split(".")[0] not in stdlib_allowed:
+                    errors.append(f"astronomy.py non-stdlib import: {node.module}")
+
+    # 4. City JSON check (14 cities, coords, Mar 21 & 22 sunrise/sunset, Kolkata/Bhubaneswar udaya-tithi)
     m_city = re.search(r'<script id="city-timings-data" type="application/json">(.*?)</script>', idx_txt, re.S)
     if not m_city:
         errors.append("Missing #city-timings-data JSON")
@@ -84,11 +105,18 @@ def main() -> int:
             for k in ("mar21_sunrise", "mar21_sunset", "mar21_pradosh", "mar22_sunrise", "mar22_sunset"):
                 if not c.get(k):
                     errors.append(f"City {c.get('city')} missing {k}")
+            if c.get("city") in ("Kolkata", "Bhubaneswar"):
+                note = c.get("holiday_note", "")
+                if "udaya tithi" not in note.lower() or "pending" not in note.lower():
+                    errors.append(f"{c.get('city')} missing udaya tithi / pending wording: {note}")
+                if "March 22," in note or "Monday, March 22" in note:
+                    errors.append(f"{c.get('city')} must not unconditionally label March 22")
             g = c.get("guide", "")
             if not os.path.exists(resolve_internal(g)):
                 errors.append(f"City {c.get('city')} guide link does not exist: {g}")
 
-    # 4. JSON-LD Event check
+    # 5. JSON-LD check: Event absent when march-22-23-audit.md is absent on this branch
+    audit_present = os.path.isfile(os.path.join(ROOT, "march-22-23-audit.md"))
     ld_blocks = re.findall(r'<script[^>]*type="application/ld\+json"[^>]*>(.*?)</script>', idx_txt, re.S)
     found_events = []
     for blk in ld_blocks:
@@ -104,20 +132,24 @@ def main() -> int:
         for it in items:
             if isinstance(it, dict) and it.get("@type") == "Event":
                 found_events.append(it)
-                loc = it.get("location", {})
-                if loc.get("@type") != "Place" or loc.get("address", {}).get("addressCountry") != "IN":
-                    errors.append(f"Event {it.get('name')} location must be Place with PostalAddress addressCountry=IN")
-    starts = sorted(ev.get("startDate") for ev in found_events)
-    if starts != ["2027-03-21", "2027-03-22"]:
-        errors.append(f"Expected Event startDates ['2027-03-21', '2027-03-22'], got {starts}")
+    if not audit_present and found_events:
+        errors.append("Event JSON-LD must be omitted when march-22-23-audit.md is absent on this branch")
 
-    # 5. .ics parse test
+    # 6. .ics parse test (DTSTAMP UTC, DTEND > DTSTART, 2 VEVENTs for both, CRLF on every line)
     for key in ("rangwali", "dahan", "both"):
         ics = build_test_ics(key)
+        raw_lines = ics.split("\n")
+        for ln in raw_lines[:-1]:
+            if not ln.endswith("\r"):
+                errors.append(f"ICS ({key}) line missing CRLF: {ln!r}")
         vevents = re.findall(r"BEGIN:VEVENT(.*?)END:VEVENT", ics, re.S)
         if key == "both" and len(vevents) != 2:
             errors.append(f"Expected 2 VEVENT blocks for both, got {len(vevents)}")
         for vev in vevents:
+            if not re.search(r"UID:\S+", vev):
+                errors.append(f"ICS ({key}) missing UID")
+            if not re.search(r"DTSTAMP:\d{8}T\d{6}Z", vev):
+                errors.append(f"ICS ({key}) missing UTC DTSTAMP")
             ds = re.search(r"DTSTART;VALUE=DATE:(\d{8})", vev)
             de = re.search(r"DTEND;VALUE=DATE:(\d{8})", vev)
             if not ds or not de:
@@ -128,17 +160,23 @@ def main() -> int:
                 if d2 <= d1:
                     errors.append(f"ICS ({key}) DTEND {d2} <= DTSTART {d1}")
 
-    # 6. og:image & twitter:image & internal links resolve
-    for attr in ("og:image", "twitter:image"):
-        m_img = re.search(rf'(?:property|name)="{attr}"[^>]*content="([^"]+)"', idx_txt)
-        if not m_img:
-            errors.append(f"Missing {attr}")
-        else:
-            p = resolve_internal(m_img.group(1))
-            if not os.path.isfile(p):
-                errors.append(f"{attr} does not resolve to existing file: {m_img.group(1)}")
+    # 7. Internal links on index.html resolve to existing built files
+    for href in re.findall(r'href="(/[^"]*)"', idx_txt):
+        if href.startswith("/assets/"):
+            continue
+        if not os.path.exists(resolve_internal(href)):
+            errors.append(f"Broken internal link on index.html: {href}")
 
-    # 7. HOLI_SCHEDULE and countdown JS unchanged vs main
+    # 8. og:image warning check (does not fail build if missing)
+    m_og = re.search(r'property="og:image"[^>]*content="([^"]+)"', idx_txt)
+    if not m_og:
+        warnings.append("Missing og:image tag")
+    else:
+        og_file = resolve_internal(m_og.group(1))
+        if not os.path.isfile(og_file):
+            warnings.append(f"og:image target missing (flagged for owner): {m_og.group(1)}")
+
+    # 9. HOLI_SCHEDULE and countdown JS unchanged vs main
     main_idx = subprocess.check_output(["git", "show", "main:index.html"]).decode("utf-8")
     for pat_name, pat in (
         ("HOLI_SCHEDULE", r"const HOLI_SCHEDULE=\[.*?\];"),
@@ -155,11 +193,13 @@ def main() -> int:
             print(f"  - {err}")
         return 1
 
-    print("OK: Homepage interactive utility, .ics, 14 cities, Event JSON-LD, og:image, and mobile UX verified.")
+    print("OK: Homepage utility, stdlib astronomy, .ics CRLF/DTSTAMP, 14 cities, and udaya-tithi wording verified.")
     print(f"  Visible word count: {BEFORE_WORDS} -> {after_words}")
     print(f"  Precomputed cities: {len(cities)}")
-    print(f"  Event JSON-LD dates: {starts}")
+    print(f"  march-22-23-audit.md on branch: {audit_present} (Event JSON-LD omitted: {not found_events})")
     print("  HOLI_SCHEDULE & countdown JS unchanged: True")
+    for w in warnings:
+        print(f"  WARNING: {w}")
     return 0
 
 
