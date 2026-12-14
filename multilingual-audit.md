@@ -4,8 +4,13 @@
 
 ## 1. Current Language Switcher (`index.html`)
 - **Mechanism:** Inline JS `<button class="lang-btn" data-lang="en|hi|bn|mr|gu">` (`index.html:526–532`) + `T` dictionary (`index.html:2125–2215`) + `applyLang()` (`index.html:2455–2495`).
-- **Completeness:** Partial (`~20` UI labels only per language). Body prose, tables, regional sections, safety guide, and FAQs remain English while `<html lang>` flips.
-- **Marathi (`mr`) & Gujarati (`gu`):** `0` dedicated pages or blog posts exist (`mr/index.html`: missing; `gu/index.html`: missing).
+- **Completeness:** Partial UI labels only (`T.en`: `22` strings, `T.hi`: `24` strings, `T.bn`: `22` strings, `T.mr`: `22` strings, `T.gu`: `22` strings). Body prose, tables, regional sections, safety guide, and FAQs remain English while `<html lang>` flips.
+- **Marathi (`mr`) & Gujarati (`gu`):** Only `22` UI strings each in `T` (with stale 2026 strings inside `W.hi`/`T`); `0` dedicated pages or blog posts exist (`mr/index.html`: missing; `gu/index.html`: missing).
+- **Existing `/hi/holi-kab-hai-2027/`:**
+  - `<title>`: `होली कब है 2027: 22 मार्च (सोमवार) | होलिका दहन 21 मार्च`
+  - `<h1>`: `होली कब है 2027? तारीख, दिन और होलिका दहन की पूरी जानकारी`
+  - `canonical`: `https://holikabhai.co.in/hi/holi-kab-hai-2027/`
+  - Links: `/`, `/about/`, `/contact/`, `/privacy-policy/`, `/terms-of-service/`, `/disclaimer/` (acts as the full Hindi Holi 2027 article; `/hi/index.html` serves as the Hindi hub linking to it).
 
 ## 2. Existing Translated Content Inventory
 - **Hindi (`hi`):**

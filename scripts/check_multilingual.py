@@ -87,6 +87,14 @@ def main() -> int:
             if "x-default" in alts and alts["x-default"] != f"{BASE_URL}/":
                 errors.append(f"{rel}: x-default must point to {BASE_URL}/, got {alts['x-default']}")
 
+    # Check Hinglish guide is NOT in any hreflang cluster
+    hinglish_url = f"{BASE_URL}/2027-mein-holi-kab-hai/"
+    if hinglish_url in alt_map:
+        errors.append(f"Hinglish guide {hinglish_url} must not have hreflang tags")
+    for src_url, alts in alt_map.items():
+        if hinglish_url in alts.values():
+            errors.append(f"{src_url} must not include Hinglish guide {hinglish_url} in hreflang cluster")
+
     # Check hreflang reciprocity
     for src_url, alts in alt_map.items():
         for hl, dst_url in alts.items():

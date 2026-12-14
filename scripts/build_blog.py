@@ -682,8 +682,8 @@ def render_hub_lang_bar(active_lang: str) -> str:
 
 def render_hindi_hub(hindi_posts: list, extra_hindi_posts: list) -> str:
     canonical = f"{BASE_URL}/hi/"
-    title = "होली कब है 2027? तारीखें, मुहूर्त और हिंदी गाइड | HoliKabHai.co.in"
-    desc = "होलिका दहन 21 मार्च 2027 (रविवार) और रंगवाली होली 22 मार्च 2027 (सोमवार)। फाल्गुन पूर्णिमा मुहूर्त और सभी हिंदी होली लेख।"
+    title = "होली 2027 हिंदी गाइड: सभी लेख, मुहूर्त और तारीखें | HoliKabHai.co.in"
+    desc = "होलिका दहन 21 मार्च 2027 (रविवार) और रंगवाली होली 22 मार्च 2027 (सोमवार) — सभी हिंदी होली लेख, मुहूर्त और क्षेत्रीय गाइड की सूची।"
     cards = "\n".join(
         f'<a class="rel-card" href="/blog/{p["slug"]}/"><strong>{html.escape(p["title"])}</strong><span>{html.escape(p["meta_description"])}</span></a>'
         for p in (hindi_posts + extra_hindi_posts)
@@ -711,7 +711,7 @@ def render_hindi_hub(hindi_posts: list, extra_hindi_posts: list) -> str:
 {HEADER_HTML}
   <main>
     <div class="card">
-      <h1>होली कब है 2027? तारीखें, मुहूर्त और हिंदी गाइड</h1>
+      <h1>होली 2027 हिंदी गाइड: सभी लेख, मुहूर्त और तारीखें</h1>
       <p>साल 2027 में फाल्गुन पूर्णिमा पर <strong>होलिका दहन रविवार, 21 मार्च 2027</strong> को और <strong>रंगवाली होली (धुलंडी) सोमवार, 22 मार्च 2027</strong> को मनाई जाएगी।</p>
       {render_hub_lang_bar("hi")}
       <div class="nav-cta">
