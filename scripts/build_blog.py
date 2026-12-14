@@ -8,6 +8,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONTENT_DIR = os.path.join(ROOT, "content", "blog")
 BENGALI_CONTENT_DIR = os.path.join(ROOT, "content", "bengali")
 HINDI_CONTENT_DIR = os.path.join(ROOT, "content", "hindi")
+HINGLISH_MD_PATH = os.path.join(ROOT, "content", "hinglish", "2027-mein-holi-kab-hai.md")
 BLOG_OUT_DIR = os.path.join(ROOT, "blog")
 BASE_URL = "https://holikabhai.co.in"
 
@@ -656,10 +657,178 @@ def render_blog_index(posts_by_slug: dict, bengali_posts: list, hindi_posts: lis
 """
 
 
+HUB_HREFLANG = (
+    f'  <link rel="alternate" hreflang="en" href="{BASE_URL}/">\n'
+    f'  <link rel="alternate" hreflang="hi" href="{BASE_URL}/hi/">\n'
+    f'  <link rel="alternate" hreflang="bn" href="{BASE_URL}/bn/">\n'
+    f'  <link rel="alternate" hreflang="x-default" href="{BASE_URL}/">'
+)
+
+
+def render_hub_lang_bar(active_lang: str) -> str:
+    links = [
+        ("en", "EN", "/"),
+        ("hi", "हिं", "/hi/"),
+        ("bn", "বাং", "/bn/"),
+    ]
+    items = []
+    for code, lbl, href in links:
+        cls = "btn-pill" if code != active_lang else "btn-pill"
+        style = ' style="background:var(--purple);color:#fff"' if code == active_lang else ""
+        aria = ' aria-current="page"' if code == active_lang else ""
+        items.append(f'<a class="{cls}" href="{href}" hreflang="{code}"{style}{aria}>{lbl}</a>')
+    return '<div class="nav-cta" role="group" aria-label="Language selector">' + " ".join(items) + "</div>"
+
+
+def render_hindi_hub(hindi_posts: list, extra_hindi_posts: list) -> str:
+    canonical = f"{BASE_URL}/hi/"
+    title = "होली कब है 2027? तारीखें, मुहूर्त और हिंदी गाइड | HoliKabHai.co.in"
+    desc = "होलिका दहन 21 मार्च 2027 (रविवार) और रंगवाली होली 22 मार्च 2027 (सोमवार)। फाल्गुन पूर्णिमा मुहूर्त और सभी हिंदी होली लेख।"
+    cards = "\n".join(
+        f'<a class="rel-card" href="/blog/{p["slug"]}/"><strong>{html.escape(p["title"])}</strong><span>{html.escape(p["meta_description"])}</span></a>'
+        for p in (hindi_posts + extra_hindi_posts)
+    )
+    return f"""<!DOCTYPE html>
+<html lang="hi" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{title}</title>
+  <meta name="description" content="{desc}">
+  <link rel="canonical" href="{canonical}">
+{HUB_HREFLANG}
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1C0A3A">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+{SHARED_CSS}
+  body{{font-family:'Noto Sans Devanagari',system-ui,-apple-system,Segoe UI,Roboto,sans-serif}}
+  </style>
+</head>
+<body>
+{HEADER_HTML}
+  <main>
+    <div class="card">
+      <h1>होली कब है 2027? तारीखें, मुहूर्त और हिंदी गाइड</h1>
+      <p>साल 2027 में फाल्गुन पूर्णिमा पर <strong>होलिका दहन रविवार, 21 मार्च 2027</strong> को और <strong>रंगवाली होली (धुलंडी) सोमवार, 22 मार्च 2027</strong> को मनाई जाएगी।</p>
+      {render_hub_lang_bar("hi")}
+      <div class="nav-cta">
+        <a class="btn-pill" href="/hi/holi-kab-hai-2027/">होली 2027 विस्तृत गाइड</a>
+        <a class="btn-pill" href="/2027-mein-holi-kab-hai/">2027 Mein Holi Kab Hai? (Date, Holika Dahan &amp; Muhurat)</a>
+      </div>
+    </div>
+    <section class="card" aria-label="हिंदी होली लेख">
+      <h2>सभी हिंदी होली गाइड ({len(hindi_posts) + len(extra_hindi_posts)})</h2>
+      <div class="blog-list">
+        {cards}
+      </div>
+    </section>
+  </main>
+{FOOTER_HTML}
+</body>
+</html>
+"""
+
+
+def render_bengali_hub(bengali_posts: list) -> str:
+    canonical = f"{BASE_URL}/bn/"
+    title = "হোলি কবে ২০২৭? তারিখ, দোলযাত্রা ও বাংলা গাইড | HoliKabHai.co.in"
+    desc = "হোলিকা দহন ২১ মার্চ ২০২৭ (রবিবার) এবং হোলি ২২ মার্চ ২০২৭ (সোমবার)। দোল পূর্ণিমা ও সব বাংলা হোলি গাইড।"
+    cards = "\n".join(
+        f'<a class="rel-card" href="/blog/{p["slug"]}/"><strong>{html.escape(p["title"])}</strong><span>{html.escape(p["meta_description"])}</span></a>'
+        for p in bengali_posts
+    )
+    return f"""<!DOCTYPE html>
+<html lang="bn" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{title}</title>
+  <meta name="description" content="{desc}">
+  <link rel="canonical" href="{canonical}">
+{HUB_HREFLANG}
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1C0A3A">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+{SHARED_CSS}
+  body{{font-family:'Noto Sans Bengali',system-ui,-apple-system,Segoe UI,Roboto,sans-serif}}
+  </style>
+</head>
+<body>
+{HEADER_HTML}
+  <main>
+    <div class="card">
+      <h1>হোলি কবে ২০২৭? তারিখ, দোলযাত্রা ও বাংলা গাইড</h1>
+      <p>হোলি ২০২৭ সালে <strong>সোমবার, ২২ মার্চ ২০২৭</strong> পালিত হবে। এর আগের দিন, <strong>রবিবার, ২১ মার্চ ২০২৭</strong>, সন্ধ্যায় হোলিকা দহন ও দোল পূর্ণিমা উৎসব হবে।</p>
+      {render_hub_lang_bar("bn")}
+    </div>
+    <section class="card" aria-label="বাংলা হোলি গাইড">
+      <h2>সব বাংলা হোলি গাইড ({len(bengali_posts)})</h2>
+      <div class="blog-list">
+        {cards}
+      </div>
+    </section>
+  </main>
+{FOOTER_HTML}
+</body>
+</html>
+"""
+
+
+def render_hinglish_page(post: dict) -> str:
+    canonical = f"{BASE_URL}/{post['slug']}/"
+    t_esc = html.escape(post["title"])
+    d_esc = html.escape(post["meta_description"], quote=True)
+    return f"""<!DOCTYPE html>
+<html lang="en-IN" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{t_esc}</title>
+  <meta name="description" content="{d_esc}">
+  <link rel="canonical" href="{canonical}">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1C0A3A">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="{html.escape(post['title'], quote=True)}">
+  <meta property="og:description" content="{d_esc}">
+  <meta property="og:url" content="{canonical}">
+  <style>
+{SHARED_CSS}
+  </style>
+</head>
+<body>
+{HEADER_HTML}
+  <main>
+    <article class="card">
+      <h1>{t_esc}</h1>
+      <p class="meta"><strong>Topic:</strong> Hinglish Holi 2027 Guide &nbsp;|&nbsp; <strong>Last Updated:</strong> {html.escape(post["last_updated"])}</p>
+      {post["body_html"]}
+      <div class="nav-cta">
+        <a class="btn-pill" href="/">Holi 2027 Date Guide (English)</a>
+        <a class="btn-pill" href="/hi/">होली 2027 हिंदी गाइड</a>
+        <a class="btn-pill" href="/blog/">All Holi Blog Posts</a>
+      </div>
+    </article>
+  </main>
+{FOOTER_HTML}
+</body>
+</html>
+"""
+
+
 def write_sitemap(posts: list):
     today = datetime.date.today().isoformat()
     urls = [
         (f"{BASE_URL}/", "weekly", "1.0"),
+        (f"{BASE_URL}/hi/", "weekly", "0.9"),
+        (f"{BASE_URL}/bn/", "weekly", "0.9"),
+        (f"{BASE_URL}/2027-mein-holi-kab-hai/", "weekly", "0.9"),
         (f"{BASE_URL}/hi/holi-kab-hai-2027/", "weekly", "0.9"),
         (f"{BASE_URL}/blog/", "weekly", "0.8"),
         (f"{BASE_URL}/about/", "monthly", "0.5"),
@@ -736,6 +905,24 @@ def main():
         os.makedirs(post_dir, exist_ok=True)
         with open(os.path.join(post_dir, "index.html"), "w", encoding="utf-8") as f:
             f.write(render_hindi_post_page(p, related))
+
+    hi_out_dir = os.path.join(ROOT, "hi")
+    os.makedirs(hi_out_dir, exist_ok=True)
+    extra_hi = [posts_by_slug[s] for s in sorted(HINDI_SLUGS) if s in posts_by_slug]
+    with open(os.path.join(hi_out_dir, "index.html"), "w", encoding="utf-8") as f:
+        f.write(render_hindi_hub(hindi_posts, extra_hi))
+
+    bn_out_dir = os.path.join(ROOT, "bn")
+    os.makedirs(bn_out_dir, exist_ok=True)
+    with open(os.path.join(bn_out_dir, "index.html"), "w", encoding="utf-8") as f:
+        f.write(render_bengali_hub(bengali_posts))
+
+    if os.path.exists(HINGLISH_MD_PATH):
+        hinglish_post = parse_post(HINGLISH_MD_PATH)
+        hinglish_dir = os.path.join(ROOT, hinglish_post["slug"])
+        os.makedirs(hinglish_dir, exist_ok=True)
+        with open(os.path.join(hinglish_dir, "index.html"), "w", encoding="utf-8") as f:
+            f.write(render_hinglish_page(hinglish_post))
 
     total_urls = write_sitemap(posts + bengali_posts + hindi_posts)
     print(f"Built {len(posts)} main + {len(bengali_posts)} Bengali + {len(hindi_posts)} Hindi blog posts, blog/index.html, and sitemap.xml ({total_urls} URLs).")
