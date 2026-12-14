@@ -1,9 +1,10 @@
 /**
- * Centralized Drik Ganita Methodology Constant for HoliKabHai.co.in
+ * Centralized Methodology Constant for HoliKabHai.co.in (mirrors site.config.json)
  * Hydrates [data-methodology="text"] across / and /about/#methodology.
  */
 window.holiMethodology = {
-  text: "Methodology: Timings calculated using standard Drik Ganita (Purnimanta Panchang) astronomical parameters adjusted for local city sunrise/sunset (IST).",
+  city_muhurat_verified: false,
+  text: "Timings are based on Purnimanta Panchang sunset/Bhadra calculations for IST; city-wise figures are under final Drik Ganita verification.",
   anchor: "/about/#methodology"
 };
 
