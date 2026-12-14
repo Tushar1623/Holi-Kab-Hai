@@ -34,3 +34,5 @@ Because the lunar calendar does not match the Gregorian calendar, Holi moves eac
 Several other observances fall in this month, including some regional spring festivals. Check your regional Panchang for the full list.
 
 *Reviewed on [DATE].*
+
+*Related guides:* [The Story of Holika and Prahlad](/blog/holika-dahan-story-prahlad/) · [Holika Dahan 2027 Muhurat (Hindi)](/blog/holika-dahan-2027-muhurat/)

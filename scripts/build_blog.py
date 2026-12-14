@@ -439,6 +439,7 @@ def render_post_page(post: dict, related: list) -> str:
 {HEADER_HTML}
   <main>
     <article class="card">
+      <div style="font-size:.85rem;color:var(--muted);margin-bottom:10px"><a href="/">Holi 2027 Date &amp; Overview</a> &rsaquo; <a href="/blog/">Blog</a></div>
       <h1>{t_esc}</h1>
       <p class="meta"><strong>Topic:</strong> {group_name} &nbsp;|&nbsp; <strong>Author:</strong> {a_esc} &nbsp;|&nbsp; <strong>Last Updated:</strong> {u_esc}</p>
       {post["body_html"]}
@@ -500,6 +501,7 @@ def render_bengali_post_page(post: dict, related: list) -> str:
 {HEADER_HTML}
   <main>
     <article class="card">
+      <div style="font-size:.85rem;color:var(--muted);margin-bottom:10px"><a href="/">Holi 2027 Date &amp; Overview</a> &rsaquo; <a href="/blog/">Blog</a></div>
       <h1>{t_esc}</h1>
       <p class="meta"><strong>বিষয়:</strong> {group_name} &nbsp;|&nbsp; <strong>লেখক:</strong> {a_esc} &nbsp;|&nbsp; <strong>আপডেট:</strong> {u_esc}</p>
       {post["body_html"]}
@@ -564,6 +566,7 @@ def render_hindi_post_page(post: dict, related: list) -> str:
 {HEADER_HTML}
   <main>
     <article class="card">
+      <div style="font-size:.85rem;color:var(--muted);margin-bottom:10px"><a href="/">Holi 2027 Date &amp; Overview</a> &rsaquo; <a href="/blog/">Blog</a></div>
       <h1>{t_esc}</h1>
       <p class="meta"><strong>विषय:</strong> {group_name} &nbsp;|&nbsp; <strong>लेखक:</strong> {a_esc} &nbsp;|&nbsp; <strong>अपडेट:</strong> {u_esc}</p>
       {post["body_html"]}
