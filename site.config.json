@@ -18,6 +18,7 @@
   "jurisdiction_city": "REQUIRED",
   "methodology": {
     "city_muhurat_verified": false,
-    "methodology_note": "Timings are based on Purnimanta Panchang sunset/Bhadra calculations for IST; city-wise figures are under final Drik Ganita verification."
+    "methodology_note_unverified": "Timings are based on Purnimanta Panchang sunset/Bhadra calculations for IST; city-wise figures are under final Drik Ganita verification.",
+    "methodology_note_verified": "Timings calculated using standard Drik Ganita (Purnimanta Panchang) astronomical parameters adjusted for local city sunrise/sunset (IST)."
   }
 }

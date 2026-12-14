@@ -4,7 +4,11 @@
  */
 window.holiMethodology = {
   city_muhurat_verified: false,
-  text: "Timings are based on Purnimanta Panchang sunset/Bhadra calculations for IST; city-wise figures are under final Drik Ganita verification.",
+  methodology_note_unverified: "Timings are based on Purnimanta Panchang sunset/Bhadra calculations for IST; city-wise figures are under final Drik Ganita verification.",
+  methodology_note_verified: "Timings calculated using standard Drik Ganita (Purnimanta Panchang) astronomical parameters adjusted for local city sunrise/sunset (IST).",
+  get text() {
+    return this.city_muhurat_verified ? this.methodology_note_verified : this.methodology_note_unverified;
+  },
   anchor: "/about/#methodology"
 };
 
