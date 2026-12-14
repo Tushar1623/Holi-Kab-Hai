@@ -16,12 +16,19 @@
 :root{--bg:#faf8ff;--dark:#1C0A3A;--purple:#5B21B6;--pink:#FF1E7A;--gold:#FFB300;--text:#1f1635;--muted:#5c5275;--card:#ffffff;--border:#e7e0f7}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.78}
-  header{background:linear-gradient(135deg,#160626,#250d52);color:#fff;padding:18px 24px}
-  .nav-wrap{max-width:960px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
-  .brand{color:#fff;text-decoration:none;font-weight:800;font-size:1.15rem}
-  .brand span{color:var(--gold)}
-  nav a{color:rgba(255,255,255,.88);text-decoration:none;font-size:.92rem;margin-left:16px}
-  nav a:hover{color:#fff;text-decoration:underline}
+  header{position:sticky;top:0;z-index:100;background:#1C0A3A;color:#fff;padding:0 24px;border-bottom:1px solid rgba(255,255,255,.08)}
+  header nav{max-width:960px;margin:0 auto;height:62px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .logo{color:#fff;text-decoration:none;font-weight:800;font-size:1.15rem}
+  .logo em{color:var(--gold);font-style:normal}
+  .nav-links{display:flex;align-items:center;gap:18px;list-style:none}
+  .nav-links a{color:rgba(255,255,255,.82);text-decoration:none;font-size:.88rem;font-weight:500}
+  .nav-links a:hover,.nav-links a.active{color:var(--gold)}
+  .lang-bar{display:flex;align-items:center;gap:4px}
+  .lang-btn{color:#fff;text-decoration:none;font-size:.78rem;padding:4px 8px;border-radius:20px;border:1px solid rgba(255,255,255,.2)}
+  .lang-btn.active{background:var(--gold);color:var(--dark);border-color:var(--gold);font-weight:700}
+  .menu-toggle{display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:6px}
+  .menu-toggle span{display:block;width:22px;height:2px;background:#fff;border-radius:2px}
+  @media(max-width:820px){.nav-links{display:none}.nav-links.open{display:flex;flex-direction:column;align-items:stretch;gap:0;position:absolute;top:62px;left:0;right:0;background:var(--dark);padding:12px 24px;border-bottom:1px solid rgba(255,255,255,.12)}.nav-links.open a{display:block;padding:10px 0}.menu-toggle{display:flex}}
   main{max-width:960px;margin:36px auto;padding:0 20px}
   .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:32px;box-shadow:0 8px 24px rgba(28,10,58,.05);margin-bottom:24px}
   h1{font-size:clamp(1.65rem,3.6vw,2.2rem);color:var(--dark);line-height:1.25;margin-bottom:10px}
@@ -48,23 +55,26 @@
   .group-section{margin-bottom:32px}
   .blog-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:12px}
   footer{background:#160626;color:rgba(255,255,255,.78);padding:24px;margin-top:48px;font-size:.88rem}
-  .foot-wrap{max-width:960px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
-  .foot-links a{color:rgba(255,255,255,.88);text-decoration:none;margin-right:14px}
-  .foot-links a:hover{text-decoration:underline}
+  .footer-in{max-width:960px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+  .flogo{color:#fff;font-weight:800}
+  .flogo em{color:var(--gold);font-style:normal}
+  .flinks{display:flex;flex-wrap:wrap;gap:14px}
+  .flinks a{color:rgba(255,255,255,.88);text-decoration:none}
+  .flinks a:hover{color:var(--gold);text-decoration:underline}
   </style>
 </head>
 <body>
-<header>
-    <div class="nav-wrap">
-      <a class="brand" href="/">Holi<span>KabHai</span>.co.in</a>
-      <nav aria-label="Primary navigation">
-        <a href="/">Holi 2027 Date</a>
-        <a href="/blog/">Blog</a>
-        <a href="/hi/holi-kab-hai-2027/">हिंदी</a>
-        <a href="/about/">About</a>
-        <a href="/contact/">Contact</a>
-      </nav>
-    </div>
+  <header>
+  <nav aria-label="Main navigation">
+    <a href="/" class="logo"><em>Holi</em> Kab Hai</a>
+    <ul class="nav-links" id="navLinks" role="list">
+      <li><a href="/">Holi 2027</a></li>
+      <li><a href="/blog/holika-dahan-2027-muhurat/">Muhurat</a></li>
+      <li><a href="/blog/holi-in-kolkata/">Holidays &amp; Regional</a></li>
+      <li><a href="/blog/">All Guides</a></li>
+    </ul>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+  </nav>
   </header>
   <main>
     <article class="card">
@@ -96,17 +106,18 @@
       </div>
     </section>
   </main>
-<footer>
-    <div class="foot-wrap">
-      <div>© 2026–2027 HoliKabHai.co.in · Holika Dahan: 21 March 2027 | Holi: 22 March 2027</div>
-      <div class="foot-links">
-        <a href="/about/">About</a>
-        <a href="/contact/">Contact</a>
-        <a href="/privacy-policy/">Privacy Policy</a>
-        <a href="/terms-of-service/">Terms of Service</a>
-        <a href="/disclaimer/">Disclaimer</a>
-      </div>
-    </div>
+  <footer>
+  <div class="footer-in">
+    <div class="flogo">🎨 <em>Holi</em> Kab Hai</div>
+    <nav class="flinks" aria-label="Footer site navigation">
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+      <a href="/blog/holi-faq/">FAQ</a>
+      <a href="/blog/safe-holi-colours-checklist/">Safety</a>
+    </nav>
+    <div style="text-align:right;font-size:.78rem;opacity:.6">© 2026–2027 HoliKabHai.co.in · <time datetime="2027-03-22">Holi: March 22, 2027</time></div>
+  </div>
   </footer>
+<script>(function(){var t=document.getElementById('menuToggle'),l=document.getElementById('navLinks');if(!t||!l)return;function s(o){l.classList.toggle('open',o);t.setAttribute('aria-expanded',String(o));t.setAttribute('aria-label',o?'Close menu':'Open menu');}t.addEventListener('click',function(){s(!l.classList.contains('open'));});l.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){s(false);});});document.addEventListener('keydown',function(e){if(e.key==='Escape')s(false);});})();</script>
 </body>
 </html>

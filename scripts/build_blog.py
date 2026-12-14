@@ -1,6 +1,7 @@
 import datetime
 import glob
 import html
+import json
 import os
 import re
 
@@ -9,7 +10,86 @@ CONTENT_DIR = os.path.join(ROOT, "content", "blog")
 BENGALI_CONTENT_DIR = os.path.join(ROOT, "content", "bengali")
 HINDI_CONTENT_DIR = os.path.join(ROOT, "content", "hindi")
 BLOG_OUT_DIR = os.path.join(ROOT, "blog")
+NAV_CONFIG_PATH = os.path.join(ROOT, "data", "nav.json")
 BASE_URL = "https://holikabhai.co.in"
+
+
+def load_nav_config() -> dict:
+    with open(NAV_CONFIG_PATH, "r", encoding="utf-8") as f:
+        return json.load(f)
+
+
+def render_shared_nav(current_path: str, indent: str = "  ") -> str:
+    nav = load_nav_config()
+    items = []
+    for item in nav["header"]:
+        href = item["href"]
+        label = html.escape(item["label"])
+        active = current_path == href
+        cls = ' class="active"' if active else ""
+        aria = ' aria-current="page"' if active else ""
+        items.append(f'<li><a href="{html.escape(href, quote=True)}"{cls}{aria}>{label}</a></li>')
+
+    langs = nav.get("languages", {}).get(current_path, [])
+    lang_html = ""
+    if langs:
+        links = "".join(
+            f'<a class="lang-btn{" active" if l["href"] == current_path else ""}" href="{html.escape(l["href"], quote=True)}" hreflang="{l["lang"]}">{html.escape(l["label"])}</a>'
+            for l in langs
+        )
+        lang_html = f'\n{indent}  <div class="lang-bar" role="group" aria-label="Language selector">{links}</div>'
+
+    return (
+        f'<nav aria-label="Main navigation">\n'
+        f'{indent}  <a href="/" class="logo"><em>Holi</em> Kab Hai</a>\n'
+        f'{indent}  <ul class="nav-links" id="navLinks" role="list">\n'
+        + "\n".join(f"{indent}    {li}" for li in items)
+        + f"\n{indent}  </ul>"
+        + lang_html
+        + f'\n{indent}  <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>\n'
+        f'{indent}</nav>'
+    )
+
+
+def render_shared_footer_inner(indent: str = "  ") -> str:
+    nav = load_nav_config()
+    links = "\n".join(
+        f'{indent}    <a href="{html.escape(f["href"], quote=True)}">{html.escape(f["label"])}</a>'
+        for f in nav["footer"]
+    )
+    return (
+        f'<div class="footer-in">\n'
+        f'{indent}  <div class="flogo">🎨 <em>Holi</em> Kab Hai</div>\n'
+        f'{indent}  <nav class="flinks" aria-label="Footer site navigation">\n'
+        f'{links}\n'
+        f'{indent}  </nav>\n'
+        f'{indent}  <div style="text-align:right;font-size:.78rem;opacity:.6">© 2026–2027 HoliKabHai.co.in · <time datetime="2027-03-22">Holi: March 22, 2027</time></div>\n'
+        f'{indent}</div>'
+    )
+
+
+def sync_index_nav_and_footer() -> None:
+    idx_path = os.path.join(ROOT, "index.html")
+    with open(idx_path, "r", encoding="utf-8", newline="") as f:
+        txt = f.read()
+    nl = "\r\n" if "\r\n" in txt else "\n"
+    nav_html = render_shared_nav("/", "  ").replace("\n", nl)
+    footer_html = render_shared_footer_inner("  ").replace("\n", nl)
+
+    txt, n1 = re.subn(
+        r"<!-- BEGIN:nav -->.*?<!-- END:nav -->",
+        lambda _: f"<!-- BEGIN:nav -->{nl}  {nav_html}{nl}  <!-- END:nav -->",
+        txt, count=1, flags=re.DOTALL,
+    )
+    txt, n2 = re.subn(
+        r"<!-- BEGIN:footer -->.*?<!-- END:footer -->",
+        lambda _: f"<!-- BEGIN:footer -->{nl}  {footer_html}{nl}  <!-- END:footer -->",
+        txt, count=1, flags=re.DOTALL,
+    )
+    assert n1 == 1 and n2 == 1, "BEGIN:nav or BEGIN:footer markers missing in index.html"
+    with open(idx_path, "w", encoding="utf-8", newline="") as f:
+        f.write(txt)
+    print("Injected nav and footer into index.html")
 
 HINDI_SLUGS = {
     "happy-holi-wishes-hindi",
@@ -335,12 +415,19 @@ SHARED_CSS = """
   :root{--bg:#faf8ff;--dark:#1C0A3A;--purple:#5B21B6;--pink:#FF1E7A;--gold:#FFB300;--text:#1f1635;--muted:#5c5275;--card:#ffffff;--border:#e7e0f7}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.78}
-  header{background:linear-gradient(135deg,#160626,#250d52);color:#fff;padding:18px 24px}
-  .nav-wrap{max-width:960px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
-  .brand{color:#fff;text-decoration:none;font-weight:800;font-size:1.15rem}
-  .brand span{color:var(--gold)}
-  nav a{color:rgba(255,255,255,.88);text-decoration:none;font-size:.92rem;margin-left:16px}
-  nav a:hover{color:#fff;text-decoration:underline}
+  header{position:sticky;top:0;z-index:100;background:#1C0A3A;color:#fff;padding:0 24px;border-bottom:1px solid rgba(255,255,255,.08)}
+  header nav{max-width:960px;margin:0 auto;height:62px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .logo{color:#fff;text-decoration:none;font-weight:800;font-size:1.15rem}
+  .logo em{color:var(--gold);font-style:normal}
+  .nav-links{display:flex;align-items:center;gap:18px;list-style:none}
+  .nav-links a{color:rgba(255,255,255,.82);text-decoration:none;font-size:.88rem;font-weight:500}
+  .nav-links a:hover,.nav-links a.active{color:var(--gold)}
+  .lang-bar{display:flex;align-items:center;gap:4px}
+  .lang-btn{color:#fff;text-decoration:none;font-size:.78rem;padding:4px 8px;border-radius:20px;border:1px solid rgba(255,255,255,.2)}
+  .lang-btn.active{background:var(--gold);color:var(--dark);border-color:var(--gold);font-weight:700}
+  .menu-toggle{display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:6px}
+  .menu-toggle span{display:block;width:22px;height:2px;background:#fff;border-radius:2px}
+  @media(max-width:820px){.nav-links{display:none}.nav-links.open{display:flex;flex-direction:column;align-items:stretch;gap:0;position:absolute;top:62px;left:0;right:0;background:var(--dark);padding:12px 24px;border-bottom:1px solid rgba(255,255,255,.12)}.nav-links.open a{display:block;padding:10px 0}.menu-toggle{display:flex}}
   main{max-width:960px;margin:36px auto;padding:0 20px}
   .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:32px;box-shadow:0 8px 24px rgba(28,10,58,.05);margin-bottom:24px}
   h1{font-size:clamp(1.65rem,3.6vw,2.2rem);color:var(--dark);line-height:1.25;margin-bottom:10px}
@@ -367,40 +454,23 @@ SHARED_CSS = """
   .group-section{margin-bottom:32px}
   .blog-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:12px}
   footer{background:#160626;color:rgba(255,255,255,.78);padding:24px;margin-top:48px;font-size:.88rem}
-  .foot-wrap{max-width:960px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
-  .foot-links a{color:rgba(255,255,255,.88);text-decoration:none;margin-right:14px}
-  .foot-links a:hover{text-decoration:underline}
+  .footer-in{max-width:960px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+  .flogo{color:#fff;font-weight:800}
+  .flogo em{color:var(--gold);font-style:normal}
+  .flinks{display:flex;flex-wrap:wrap;gap:14px}
+  .flinks a{color:rgba(255,255,255,.88);text-decoration:none}
+  .flinks a:hover{color:var(--gold);text-decoration:underline}
 """.strip()
 
-HEADER_HTML = """
-  <header>
-    <div class="nav-wrap">
-      <a class="brand" href="/">Holi<span>KabHai</span>.co.in</a>
-      <nav aria-label="Primary navigation">
-        <a href="/">Holi 2027 Date</a>
-        <a href="/blog/">Blog</a>
-        <a href="/hi/holi-kab-hai-2027/">हिंदी</a>
-        <a href="/about/">About</a>
-        <a href="/contact/">Contact</a>
-      </nav>
-    </div>
-  </header>
-""".strip()
+MENU_JS = """<script>(function(){var t=document.getElementById('menuToggle'),l=document.getElementById('navLinks');if(!t||!l)return;function s(o){l.classList.toggle('open',o);t.setAttribute('aria-expanded',String(o));t.setAttribute('aria-label',o?'Close menu':'Open menu');}t.addEventListener('click',function(){s(!l.classList.contains('open'));});l.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){s(false);});});document.addEventListener('keydown',function(e){if(e.key==='Escape')s(false);});})();</script>"""
 
-FOOTER_HTML = """
-  <footer>
-    <div class="foot-wrap">
-      <div>© 2026–2027 HoliKabHai.co.in · Holika Dahan: 21 March 2027 | Holi: 22 March 2027</div>
-      <div class="foot-links">
-        <a href="/about/">About</a>
-        <a href="/contact/">Contact</a>
-        <a href="/privacy-policy/">Privacy Policy</a>
-        <a href="/terms-of-service/">Terms of Service</a>
-        <a href="/disclaimer/">Disclaimer</a>
-      </div>
-    </div>
-  </footer>
-""".strip()
+
+def render_header(current_path: str) -> str:
+    return f"  <header>\n  {render_shared_nav(current_path, '  ')}\n  </header>"
+
+
+def render_footer() -> str:
+    return f"  <footer>\n  {render_shared_footer_inner('  ')}\n  </footer>\n{MENU_JS}"
 
 
 def render_post_page(post: dict, related: list) -> str:
@@ -436,7 +506,7 @@ def render_post_page(post: dict, related: list) -> str:
   </style>
 </head>
 <body>
-{HEADER_HTML}
+{render_header('/blog/' + post['slug'] + '/')}
   <main>
     <article class="card">
       <h1>{t_esc}</h1>
@@ -455,7 +525,7 @@ def render_post_page(post: dict, related: list) -> str:
       </div>
     </section>
   </main>
-{FOOTER_HTML}
+{render_footer()}
 </body>
 </html>
 """
@@ -497,7 +567,7 @@ def render_bengali_post_page(post: dict, related: list) -> str:
   </style>
 </head>
 <body>
-{HEADER_HTML}
+{render_header('/blog/' + post['slug'] + '/')}
   <main>
     <article class="card">
       <h1>{t_esc}</h1>
@@ -519,7 +589,7 @@ def render_bengali_post_page(post: dict, related: list) -> str:
       </div>
     </section>
   </main>
-{FOOTER_HTML}
+{render_footer()}
 </body>
 </html>
 """
@@ -561,7 +631,7 @@ def render_hindi_post_page(post: dict, related: list) -> str:
   </style>
 </head>
 <body>
-{HEADER_HTML}
+{render_header('/blog/' + post['slug'] + '/')}
   <main>
     <article class="card">
       <h1>{t_esc}</h1>
@@ -583,7 +653,7 @@ def render_hindi_post_page(post: dict, related: list) -> str:
       </div>
     </section>
   </main>
-{FOOTER_HTML}
+{render_footer()}
 </body>
 </html>
 """
@@ -638,7 +708,7 @@ def render_blog_index(posts_by_slug: dict, bengali_posts: list, hindi_posts: lis
   </style>
 </head>
 <body>
-{HEADER_HTML}
+{render_header('/blog/')}
   <main>
     <div class="card">
       <h1>Holi 2027 Blog &amp; Guides</h1>
@@ -650,7 +720,7 @@ def render_blog_index(posts_by_slug: dict, bengali_posts: list, hindi_posts: lis
     </div>
     {"".join(sections)}
   </main>
-{FOOTER_HTML}
+{render_footer()}
 </body>
 </html>
 """
@@ -737,6 +807,7 @@ def main():
         with open(os.path.join(post_dir, "index.html"), "w", encoding="utf-8") as f:
             f.write(render_hindi_post_page(p, related))
 
+    sync_index_nav_and_footer()
     total_urls = write_sitemap(posts + bengali_posts + hindi_posts)
     print(f"Built {len(posts)} main + {len(bengali_posts)} Bengali + {len(hindi_posts)} Hindi blog posts, blog/index.html, and sitemap.xml ({total_urls} URLs).")
 

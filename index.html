@@ -85,7 +85,7 @@ nav{max-width:1240px;margin:0 auto;padding:0 16px;height:var(--nav-h);display:fl
 .logo em{color:var(--yellow);font-style:normal}
 .nav-links{display:flex;align-items:center;gap:20px;list-style:none}
 .nav-links a{color:rgba(255,255,255,0.75);text-decoration:none;font-size:0.85rem;font-weight:500;transition:color .2s}
-.nav-links a:hover{color:var(--yellow)}
+.nav-links a:hover,.nav-links a.active{color:var(--yellow)}
 .lang-bar{display:flex;align-items:center;gap:3px;background:rgba(255,255,255,0.09);border-radius:40px;padding:3px;border:1px solid rgba(255,255,255,0.12);flex-shrink:0}
 .lang-btn{background:none;border:none;color:rgba(255,255,255,0.72);font-family:var(--fb);font-size:.78rem;font-weight:600;padding:4px 8px;border-radius:30px;cursor:pointer;transition:all .2s;white-space:nowrap;line-height:1}
 .lang-btn.active{background:var(--yellow);color:var(--dark)}
@@ -513,27 +513,19 @@ body.has-anchor .cookie-banner{bottom:56px}
 
 <!-- ═══════════ HEADER ═══════════ -->
 <header>
+  <!-- BEGIN:nav -->
   <nav aria-label="Main navigation">
     <a href="/" class="logo"><em>Holi</em> Kab Hai</a>
     <ul class="nav-links" id="navLinks" role="list">
-      <li><a href="#dates">Dates</a></li>
-      <li><a href="#astro">Muhurat</a></li>
-      <li><a href="#regional">Regional</a></li>
-      <li><a href="#health">Safety</a></li>
-      <li><a href="/blog/">Blog</a></li>
-      <li><a href="#faq">FAQ</a></li>
+      <li><a href="/" class="active" aria-current="page">Holi 2027</a></li>
+      <li><a href="/blog/holika-dahan-2027-muhurat/">Muhurat</a></li>
+      <li><a href="/blog/holi-in-kolkata/">Holidays &amp; Regional</a></li>
+      <li><a href="/blog/">All Guides</a></li>
     </ul>
-    <div class="lang-bar" role="group" aria-label="Language selector">
-      <button class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
-      <button class="lang-btn" data-lang="hi" aria-pressed="false">हिं</button>
-      <button class="lang-btn" data-lang="bn" aria-pressed="false">বাং</button>
-      <button class="lang-btn" data-lang="mr" aria-pressed="false">मर</button>
-      <button class="lang-btn" data-lang="gu" aria-pressed="false">ગુ</button>
-    </div>
-    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
-      <span></span><span></span><span></span>
-    </button>
+    <div class="lang-bar" role="group" aria-label="Language selector"><a class="lang-btn active" href="/" hreflang="en">EN</a><a class="lang-btn" href="/hi/holi-kab-hai-2027/" hreflang="hi">हिं</a></div>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
   </nav>
+  <!-- END:nav -->
 </header>
 
 <!-- ═══════════ HERO ═══════════ -->
@@ -1580,24 +1572,18 @@ body.has-anchor .cookie-banner{bottom:56px}
 
 <!-- ═══════════ FOOTER ═══════════ -->
 <footer>
-  <!-- ── Main footer row ── -->
+  <!-- BEGIN:footer -->
   <div class="footer-in">
     <div class="flogo">🎨 <em>Holi</em> Kab Hai</div>
     <nav class="flinks" aria-label="Footer site navigation">
-      <a href="#dates">Dates</a>
-      <a href="#astro">Muhurat</a>
-      <a href="#regional">Regional</a>
-      <a href="#health">Safety</a>
-      <a href="/blog/">Blog</a>
-      <a href="#faq">FAQ</a>
       <a href="/about/">About</a>
       <a href="/contact/">Contact</a>
+      <a href="/blog/holi-faq/">FAQ</a>
+      <a href="/blog/safe-holi-colours-checklist/">Safety</a>
     </nav>
-    <div style="text-align:right;font-size:.78rem;opacity:.6">
-      © 2026 HoliKabHai.co.in · होली कब है<br>
-      Holi 2027: <time datetime="2027-03-22">March 22, Monday</time>
-    </div>
+    <div style="text-align:right;font-size:.78rem;opacity:.6">© 2026–2027 HoliKabHai.co.in · <time datetime="2027-03-22">Holi: March 22, 2027</time></div>
   </div>
+  <!-- END:footer -->
 
   <!-- ── INLINE COMPLIANCE DISCLOSURE ACCORDIONS ── -->
   <div class="disclosure-strip">
