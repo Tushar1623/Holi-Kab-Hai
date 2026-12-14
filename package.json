@@ -1,0 +1,8 @@
+{
+  "name": "holikabhai",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test:holi": "node scripts/validate-holi-dates.js"
+  }
+}
