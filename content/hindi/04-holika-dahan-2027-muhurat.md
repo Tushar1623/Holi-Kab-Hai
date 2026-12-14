@@ -4,7 +4,7 @@ slug: holika-dahan-2027-muhurat
 target_keyword: होलिका दहन 2027 मुहूर्त
 english_equivalent: holika dahan 2027 date and time
 meta_description: होलिका दहन 2027 मुहूर्त: दिल्ली, मुंबई, लखनऊ और अन्य शहरों के समय कैसे जाँचें, भद्रा का नियम और पूजा का सही तरीका।
-author: HoliKabHai Editorial Team
+author: [YOUR FULL NAME]
 last_updated: 2026-12-12
 ---
 
