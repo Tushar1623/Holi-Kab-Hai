@@ -51,9 +51,7 @@ window.festivalTimings = {
   ],
 
   lastVerifiedDate: "2026-12-12",
-  lastVerifiedFormatted: "December 12, 2026",
-  methodologyNote:
-    "Methodology: Timings follow standard Indian Standard Time (IST) astronomical Panchang calculations (New Delhi reference coordinates) and may vary by a few minutes based on local sunrise and city coordinates."
+  lastVerifiedFormatted: "December 12, 2026"
 };
 
 (function hydrateFestivalTimings() {
