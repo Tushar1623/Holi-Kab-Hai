@@ -1,16 +1,90 @@
+import argparse
 import csv
 import datetime
 import glob
 import html
+import json
 import os
 import re
+import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONTENT_DIR = os.path.join(ROOT, "content", "blog")
 BENGALI_CONTENT_DIR = os.path.join(ROOT, "content", "bengali")
 HINDI_CONTENT_DIR = os.path.join(ROOT, "content", "hindi")
 BLOG_OUT_DIR = os.path.join(ROOT, "blog")
+AUTHOR_CONFIG_PATH = os.path.join(ROOT, "data", "author.json")
 BASE_URL = "https://holikabhai.co.in"
+
+
+def load_and_validate_author(path: str = AUTHOR_CONFIG_PATH) -> dict:
+    if not os.path.exists(path):
+        raise SystemExit(f"BUILD FAILED: Author config not found at {path}")
+    with open(path, "r", encoding="utf-8") as f:
+        author = json.load(f)
+
+    errors = []
+    for field in ("name", "jobTitle", "bio"):
+        val = str(author.get(field, "")).strip()
+        if not val:
+            errors.append(f"author.{field} is empty")
+        elif val.startswith("DRAFT:"):
+            errors.append(f"author.{field} still has DRAFT placeholder: {val!r}")
+        elif "[" in val or "]" in val:
+            errors.append(f"author.{field} contains bracket placeholder: {val!r}")
+
+    same_as = author.get("sameAs", [])
+    if not isinstance(same_as, list):
+        errors.append("author.sameAs must be a list")
+    else:
+        for i, url in enumerate(same_as):
+            u = str(url).strip()
+            if not u.startswith("https://") or len(u) <= len("https://"):
+                errors.append(f"author.sameAs[{i}] is not a valid https:// URL: {u!r}")
+
+    if errors:
+        msg = "BUILD FAILED: Invalid author config (" + path + "):\n  - " + "\n  - ".join(errors)
+        raise SystemExit(msg)
+    return author
+
+
+def build_article_jsonld(post: dict, author: dict, lang: str, canonical: str) -> str:
+    profile_url = str(author.get("profileUrl", "/about/")).strip()
+    if not profile_url.startswith("http"):
+        profile_url = BASE_URL.rstrip("/") + "/" + profile_url.lstrip("/")
+    person = {
+        "@type": "Person",
+        "name": author["name"],
+        "jobTitle": author["jobTitle"],
+        "url": profile_url,
+    }
+    same_as = [str(u).strip() for u in author.get("sameAs", []) if str(u).strip()]
+    if same_as:
+        person["sameAs"] = same_as
+
+    payload = {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": post["title"],
+        "description": post["meta_description"],
+        "inLanguage": lang,
+        "author": person,
+        "publisher": {"@type": "Organization", "name": "HoliKabHai"},
+        "mainEntityOfPage": canonical,
+    }
+    return json.dumps(payload, ensure_ascii=False)
+
+
+def render_author_bio_box(author: dict) -> str:
+    profile_url = html.escape(str(author.get("profileUrl", "/about/")).strip(), quote=True)
+    return (
+        '<aside class="author-bio-box" aria-label="About the author">\n'
+        f'        <strong>{html.escape(author["name"])}</strong>\n'
+        f'        <div class="author-role">{html.escape(author["jobTitle"])}</div>\n'
+        f'        <p>{html.escape(author["bio"])}</p>\n'
+        f'        <a href="{profile_url}">Editorial &amp; Panchang Verification Process &rarr;</a>\n'
+        "      </aside>"
+    )
 
 HINDI_SLUGS = {
     "happy-holi-wishes-hindi",
@@ -367,6 +441,11 @@ SHARED_CSS = """
   .rel-card span{color:var(--muted);font-size:.85rem}
   .group-section{margin-bottom:32px}
   .blog-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:12px}
+  .author-bio-box{margin-top:24px;padding:18px 20px;border:1px solid var(--border);border-left:4px solid var(--purple);border-radius:12px;background:#fcfbff}
+  .author-bio-box strong{display:block;color:var(--dark);font-size:1rem}
+  .author-bio-box .author-role{color:var(--purple);font-size:.85rem;font-weight:600;margin:2px 0 8px}
+  .author-bio-box p{font-size:.9rem;color:var(--muted);margin-bottom:8px}
+  .author-bio-box a{font-size:.88rem;font-weight:600;text-decoration:none}
   footer{background:#160626;color:rgba(255,255,255,.78);padding:24px;margin-top:48px;font-size:.88rem}
   .foot-wrap{max-width:960px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   .foot-links a{color:rgba(255,255,255,.88);text-decoration:none;margin-right:14px}
@@ -404,14 +483,16 @@ FOOTER_HTML = """
 """.strip()
 
 
-def render_post_page(post: dict, related: list) -> str:
+def render_post_page(post: dict, related: list, author: dict) -> str:
     lang = "hi" if post["slug"] in HINDI_SLUGS else "en-IN"
     canonical = f"{BASE_URL}/blog/{post['slug']}/"
     t_esc = html.escape(post["title"])
     d_esc = html.escape(post["meta_description"], quote=True)
-    a_esc = html.escape(post["author"])
+    a_esc = html.escape(author["name"])
     u_esc = html.escape(post["last_updated"])
     group_name = html.escape(SLUG_TO_GROUP.get(post["slug"], "Holi Guides"))
+    ld_json = build_article_jsonld(post, author, lang, canonical)
+    bio_box = render_author_bio_box(author)
 
     rel_cards = "\n".join(
         f'<a class="rel-card" href="/blog/{r["slug"]}/"><strong>{html.escape(r["title"])}</strong><span>{html.escape(r["meta_description"])}</span></a>'
@@ -432,6 +513,7 @@ def render_post_page(post: dict, related: list) -> str:
   <meta property="og:title" content="{html.escape(post['title'], quote=True)}">
   <meta property="og:description" content="{d_esc}">
   <meta property="og:url" content="{canonical}">
+  <script type="application/ld+json">{ld_json}</script>
   <style>
 {SHARED_CSS}
   </style>
@@ -447,6 +529,7 @@ def render_post_page(post: dict, related: list) -> str:
         <a class="btn-pill" href="/">Holi Date Guide &amp; Calendar</a>
         <a class="btn-pill" href="/blog/">All Holi Blog Posts</a>
       </div>
+      {bio_box}
     </article>
 
     <section class="card" aria-label="Related posts">
@@ -462,13 +545,15 @@ def render_post_page(post: dict, related: list) -> str:
 """
 
 
-def render_bengali_post_page(post: dict, related: list) -> str:
+def render_bengali_post_page(post: dict, related: list, author: dict) -> str:
     canonical = f"{BASE_URL}/blog/{post['slug']}/"
     t_esc = html.escape(post["title"])
     d_esc = html.escape(post["meta_description"], quote=True)
-    a_esc = html.escape(post["author"])
+    a_esc = html.escape(author["name"])
     u_esc = html.escape(post["last_updated"])
     group_name = html.escape(BENGALI_SLUG_TO_GROUP.get(post["slug"], "Bengali Holi Guides"))
+    ld_json = build_article_jsonld(post, author, "bn-IN", canonical)
+    bio_box = render_author_bio_box(author)
 
     rel_cards = "\n".join(
         f'<a class="rel-card" href="/blog/{r["slug"]}/"><strong>{html.escape(r["title"])}</strong><span>{html.escape(r["meta_description"])}</span></a>'
@@ -489,6 +574,7 @@ def render_bengali_post_page(post: dict, related: list) -> str:
   <meta property="og:title" content="{html.escape(post['title'], quote=True)}">
   <meta property="og:description" content="{d_esc}">
   <meta property="og:url" content="{canonical}">
+  <script type="application/ld+json">{ld_json}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -509,6 +595,7 @@ def render_bengali_post_page(post: dict, related: list) -> str:
         <a class="btn-pill" href="/hi/holi-kab-hai-2027/">होली 2027 (हिंदी)</a>
         <a class="btn-pill" href="/blog/">All Holi Blog Posts</a>
       </div>
+      {bio_box}
     </article>
 
     <section class="card" aria-label="Related posts">
@@ -526,13 +613,15 @@ def render_bengali_post_page(post: dict, related: list) -> str:
 """
 
 
-def render_hindi_post_page(post: dict, related: list) -> str:
+def render_hindi_post_page(post: dict, related: list, author: dict) -> str:
     canonical = f"{BASE_URL}/blog/{post['slug']}/"
     t_esc = html.escape(post["title"])
     d_esc = html.escape(post["meta_description"], quote=True)
-    a_esc = html.escape(post["author"])
+    a_esc = html.escape(author["name"])
     u_esc = html.escape(post["last_updated"])
     group_name = html.escape(HINDI_SLUG_TO_GROUP.get(post["slug"], "Hindi Holi Guides"))
+    ld_json = build_article_jsonld(post, author, "hi", canonical)
+    bio_box = render_author_bio_box(author)
 
     rel_cards = "\n".join(
         f'<a class="rel-card" href="/blog/{r["slug"]}/"><strong>{html.escape(r["title"])}</strong><span>{html.escape(r["meta_description"])}</span></a>'
@@ -553,6 +642,7 @@ def render_hindi_post_page(post: dict, related: list) -> str:
   <meta property="og:title" content="{html.escape(post['title'], quote=True)}">
   <meta property="og:description" content="{d_esc}">
   <meta property="og:url" content="{canonical}">
+  <script type="application/ld+json">{ld_json}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -573,6 +663,7 @@ def render_hindi_post_page(post: dict, related: list) -> str:
         <a class="btn-pill" href="/hi/holi-kab-hai-2027/">होली 2027 (हिंदी)</a>
         <a class="btn-pill" href="/blog/">All Holi Blog Posts</a>
       </div>
+      {bio_box}
     </article>
 
     <section class="card" aria-label="Related posts">
@@ -712,6 +803,14 @@ def write_sitemap(posts: list, pack_blogs: list):
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--author-config", default=AUTHOR_CONFIG_PATH)
+    parser.add_argument("--out-dir", default=BLOG_OUT_DIR)
+    args = parser.parse_args()
+
+    author = load_and_validate_author(args.author_config)
+    out_dir = os.path.abspath(args.out_dir)
+
     md_paths = sorted(glob.glob(os.path.join(CONTENT_DIR, "*.md")))
     posts = [parse_post(p) for p in md_paths]
     posts_by_slug = {p["slug"]: p for p in posts}
@@ -738,39 +837,42 @@ def main():
 
     pack_blogs = load_pack_blogs()
 
-    os.makedirs(BLOG_OUT_DIR, exist_ok=True)
-    with open(os.path.join(BLOG_OUT_DIR, "index.html"), "w", encoding="utf-8") as f:
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
         f.write(render_blog_index(posts_by_slug, bengali_posts, hindi_posts, pack_blogs))
 
     for p in posts:
         group = SLUG_TO_GROUP[p["slug"]]
         siblings = [s for s in TOPIC_GROUPS[group] if s != p["slug"]]
         related = [posts_by_slug[s] for s in siblings[:3]]
-        post_dir = os.path.join(BLOG_OUT_DIR, p["slug"])
+        post_dir = os.path.join(out_dir, p["slug"])
         os.makedirs(post_dir, exist_ok=True)
         with open(os.path.join(post_dir, "index.html"), "w", encoding="utf-8") as f:
-            f.write(render_post_page(p, related))
+            f.write(render_post_page(p, related, author))
 
     for p in bengali_posts:
         group = BENGALI_SLUG_TO_GROUP[p["slug"]]
         siblings = [s for s in BENGALI_GROUPS[group] if s != p["slug"]]
         related = [bn_by_slug[s] for s in siblings[:3]]
-        post_dir = os.path.join(BLOG_OUT_DIR, p["slug"])
+        post_dir = os.path.join(out_dir, p["slug"])
         os.makedirs(post_dir, exist_ok=True)
         with open(os.path.join(post_dir, "index.html"), "w", encoding="utf-8") as f:
-            f.write(render_bengali_post_page(p, related))
+            f.write(render_bengali_post_page(p, related, author))
 
     for p in hindi_posts:
         group = HINDI_SLUG_TO_GROUP[p["slug"]]
         siblings = [s for s in HINDI_GROUPS[group] if s != p["slug"]]
         related = [hi_by_slug[s] for s in siblings[:3]]
-        post_dir = os.path.join(BLOG_OUT_DIR, p["slug"])
+        post_dir = os.path.join(out_dir, p["slug"])
         os.makedirs(post_dir, exist_ok=True)
         with open(os.path.join(post_dir, "index.html"), "w", encoding="utf-8") as f:
-            f.write(render_hindi_post_page(p, related))
+            f.write(render_hindi_post_page(p, related, author))
 
-    total_urls = write_sitemap(posts + bengali_posts + hindi_posts, pack_blogs)
-    print(f"Built {len(posts)} main + {len(bengali_posts)} Bengali + {len(hindi_posts)} Hindi blog posts + {len(pack_blogs)} pack guides, blog/index.html, and sitemap.xml ({total_urls} URLs).")
+    if out_dir == os.path.abspath(BLOG_OUT_DIR):
+        total_urls = write_sitemap(posts + bengali_posts + hindi_posts, pack_blogs)
+        print(f"Built {len(posts)} main + {len(bengali_posts)} Bengali + {len(hindi_posts)} Hindi blog posts + {len(pack_blogs)} pack guides, blog/index.html, and sitemap.xml ({total_urls} URLs).")
+    else:
+        print(f"Test build OK: {len(posts)} EN + {len(bengali_posts)} BN + {len(hindi_posts)} HI posts written to {out_dir}")
 
 
 if __name__ == "__main__":
