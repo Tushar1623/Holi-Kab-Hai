@@ -29,6 +29,7 @@ TOPIC_GROUPS = {
         "basant-panchami-and-holi",
         "phalguna-month-explained",
         "origin-of-holi-legends",
+        "holi-2027-march-22-or-23",
     ],
     "Wishes, Quotes, Shayari & Music": [
         "holi-songs-and-music",
