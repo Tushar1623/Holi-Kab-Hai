@@ -532,6 +532,7 @@ def render_post_page(post: dict, related: list, nav: dict, author: dict, lang_ov
   <meta property="og:title" content="{html.escape(post['title'], quote=True)}">
   <meta property="og:description" content="{d_esc}">
   <meta property="og:url" content="{canonical}">
+  <meta property="og:image" content="{BASE_URL}/assets/og-holi-2027.jpg">
   <meta property="og:site_name" content="HoliKabHai">
   {font_link}
   {article_jsonld(post['title'], post['meta_description'], canonical, author)}
@@ -712,6 +713,7 @@ def render_blog_index(posts_by_slug: dict, bengali_posts: list, hindi_posts: lis
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#1C0A3A">
   <meta property="og:site_name" content="HoliKabHai">
+  <meta property="og:image" content="{BASE_URL}/assets/og-holi-2027.jpg">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
 {SHARED_CSS}
@@ -758,6 +760,7 @@ def render_language_hub(lang: str, title: str, desc: str, h1: str, intro: str, p
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#1C0A3A">
   <meta property="og:site_name" content="HoliKabHai">
+  <meta property="og:image" content="{BASE_URL}/assets/og-holi-2027.jpg">
   <link href="https://fonts.googleapis.com/css2?family={font_family.replace(' ', '+')}:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
 {SHARED_CSS}
