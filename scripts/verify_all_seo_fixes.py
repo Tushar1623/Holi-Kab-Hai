@@ -518,6 +518,62 @@ def main() -> int:
         if _dt.date.fromisoformat(iso_d).strftime("%A") != exp_wd:
             errors.append(f"Weekday mismatch for {iso_d}")
 
+    # 18. Solution 5: Puja Vidhi, GCC, 2027 Festival Calendar & State 2027 Notifications
+    sol5_pages = [
+        "blog/holika-dahan-puja-vidhi/index.html",
+        "blog/holi-2027-gcc-uae-saudi-kuwait-qatar-oman/index.html",
+        "blog/indian-festivals-calendar-2027-holi-diwali/index.html",
+    ] + [f"blog/{s['slug']}/index.html" for s in states]
+    for relp in sol5_pages:
+        p_txt = open(os.path.join(ROOT, relp), "r", encoding="utf-8").read()
+        mt = re.search(r"<title>(.*?)</title>", p_txt, re.S)
+        md = re.search(r'<meta\b[^>]*name=["\']description["\'][^>]*content=["\']([^"\']*)["\']', p_txt, re.I) or re.search(r'<meta\b[^>]*content=["\']([^"\']*)["\'][^>]*name=["\']description["\']', p_txt, re.I)
+        t_val = _html.unescape(mt.group(1)).strip() if mt else ""
+        d_val = _html.unescape(md.group(1)).strip() if md else ""
+        if not t_val or len(t_val) > 60:
+            errors.append(f"{relp} <title> length invalid ({len(t_val)}): {t_val}")
+        if not d_val or len(d_val) > 155:
+            errors.append(f"{relp} <meta name='description'> length invalid ({len(d_val)}): {d_val}")
+
+    if os.path.exists(os.path.join(ROOT, "blog", "holi-puja-2027-vidhi-timings")):
+        errors.append("Forbidden duplicate /blog/holi-puja-2027-vidhi-timings/ exists")
+
+    gcc_txt = open(os.path.join(ROOT, "blog", "holi-2027-gcc-uae-saudi-kuwait-qatar-oman", "index.html"), "r", encoding="utf-8").read()
+    if "4:51 PM GST" not in gcc_txt or "3:51 PM AST" not in gcc_txt or re.search(r"\bKSA\b", gcc_txt):
+        errors.append("GCC page missing 4:51 PM GST / 3:51 PM AST or uses KSA label")
+
+    cal_txt = open(os.path.join(ROOT, "blog", "indian-festivals-calendar-2027-holi-diwali", "index.html"), "r", encoding="utf-8").read()
+    gap_days = (_dt.date(2027, 10, 29) - _dt.date(2027, 3, 22)).days
+    if f"{gap_days} days" not in cal_txt or "March 22, 2027" not in cal_txt or "October 29, 2027" not in cal_txt or "November 13, 2027" not in cal_txt:
+        errors.append("Festival calendar missing 221 days or key 2027 dates")
+
+    state_notifs = {
+        "dol-jatra-2027-west-bengal": "4418-F(P2)",
+        "holi-2027-date-odisha": "44027",
+        "holi-2027-date-gujarat": "4611/Protocol",
+        "holi-2027-date-bihar": "19063",
+        "holi-2027-date-uttar-pradesh": "705/",
+        "holi-2027-date-maharashtra": "Pending",
+    }
+    for st_slug, marker in state_notifs.items():
+        st_txt = open(os.path.join(ROOT, "blog", st_slug, "index.html"), "r", encoding="utf-8").read()
+        if marker not in st_txt:
+            errors.append(f"State page {st_slug} missing notification marker {marker!r}")
+
+    for cal_iso, cal_wd in [
+        ("2027-03-06", "Saturday"), ("2027-03-21", "Sunday"), ("2027-03-22", "Monday"),
+        ("2027-04-07", "Wednesday"), ("2027-04-15", "Thursday"), ("2027-04-20", "Tuesday"),
+        ("2027-05-09", "Sunday"), ("2027-05-20", "Thursday"), ("2027-08-17", "Tuesday"),
+        ("2027-08-25", "Wednesday"), ("2027-09-04", "Saturday"), ("2027-09-14", "Tuesday"),
+        ("2027-09-30", "Thursday"), ("2027-10-07", "Thursday"), ("2027-10-08", "Friday"),
+        ("2027-10-09", "Saturday"), ("2027-10-10", "Sunday"), ("2027-10-27", "Wednesday"),
+        ("2027-10-28", "Thursday"), ("2027-10-29", "Friday"), ("2027-10-30", "Saturday"),
+        ("2027-10-31", "Sunday"), ("2027-11-04", "Thursday"), ("2027-11-13", "Saturday"),
+        ("2027-11-14", "Sunday"),
+    ]:
+        if _dt.date.fromisoformat(cal_iso).strftime("%A") != cal_wd:
+            errors.append(f"Festival calendar weekday mismatch {cal_iso}")
+
     if errors:
         print("SEO VERIFICATION FAILED:")
         for e in errors:

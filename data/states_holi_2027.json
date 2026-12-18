@@ -4,7 +4,9 @@
     "slug": "dol-jatra-2027-west-bengal",
     "link_text": "Holi 2027 Date in West Bengal",
     "anchor_city": "Kolkata",
-    "secondary_cities": ["Shantiniketan"],
+    "secondary_cities": [
+      "Shantiniketan"
+    ],
     "lat": 22.5726,
     "lon": 88.3639,
     "title": "Holi 2027 Date in West Bengal: Dol Purnima & Nera Pora Time",
@@ -17,10 +19,16 @@
       "Dol Purnima / Dol Jatra & Basanta Utsav: Monday, March 22, 2027 (7 Chaitra 1433)",
       "General Holi / Colour Play in Kolkata: Monday, March 22, 2027"
     ],
-    "holiday_status": "Subject to official state gazette confirmation for 2027",
-    "related_states": ["holi-2027-date-odisha"],
+    "holiday_status": "Doljatra Mon, Mar 22 (NI Act Public Holiday); Holi Tue, Mar 23 (Addl. State Govt Holiday) per Finance Dept No. 4418-F(P2)",
+    "related_states": [
+      "holi-2027-date-odisha"
+    ],
     "related_guides": [
-      {"slug": "basanta-utsav-shantiniketan", "title": "Basanta Utsav at Shantiniketan", "desc": "Tagore's spring tradition in Birbhum"}
+      {
+        "slug": "basanta-utsav-shantiniketan",
+        "title": "Basanta Utsav at Shantiniketan",
+        "desc": "Tagore's spring tradition in Birbhum"
+      }
     ],
     "sections": [
       {
@@ -40,18 +48,47 @@
       }
     ],
     "faqs": [
-      {"q": "When is Dol Purnima 2027 in West Bengal?", "a": "Per Drik Panchang, Phalguna Purnima Tithi spans March 21 (6:21 PM IST) to March 22 (4:13 PM IST), placing Dol Purnima 2027 on Monday, March 22, 2027 (7 Chaitra 1433), with Nera Pora on Sunday evening, March 21, 2027."},
-      {"q": "What is the difference between Dol Jatra and Holi in Kolkata?", "a": "Dol Jatra centers on swinging Radha-Krishna idols, kirtan, and dry abir at dawn, while many Kolkata neighbourhoods also play Holi colours on the national Rangwali Holi date (Monday, March 22, 2027)."},
-      {"q": "When is Basanta Utsav 2027 in Shantiniketan?", "a": "Basanta Utsav at Shantiniketan is traditionally held on Dol Purnima morning. Its 2027 date is Pending Bangla Panjika confirmation and official Visva-Bharati campus notification."}
-    ]
+      {
+        "q": "When is Dol Purnima 2027 in West Bengal?",
+        "a": "Per Drik Panchang, Phalguna Purnima Tithi spans March 21 (6:21 PM IST) to March 22 (4:13 PM IST), placing Dol Purnima 2027 on Monday, March 22, 2027 (7 Chaitra 1433), with Nera Pora on Sunday evening, March 21, 2027."
+      },
+      {
+        "q": "What is the difference between Dol Jatra and Holi in Kolkata?",
+        "a": "Dol Jatra centers on swinging Radha-Krishna idols, kirtan, and dry abir at dawn, while many Kolkata neighbourhoods also play Holi colours on the national Rangwali Holi date (Monday, March 22, 2027)."
+      },
+      {
+        "q": "When is Basanta Utsav 2027 in Shantiniketan?",
+        "a": "Basanta Utsav at Shantiniketan is traditionally held on Dol Purnima morning. Its 2027 date is Pending Bangla Panjika confirmation and official Visva-Bharati campus notification."
+      }
+    ],
+    "holiday_table": [
+      [
+        "Panchang Nera Pora / Holika Dahan",
+        "Sun, March 21, 2027 (6:21 PM IST onward)",
+        "Evening bonfire observance"
+      ],
+      [
+        "Doljatra (Official Public Holiday)",
+        "Mon, March 22, 2027",
+        "WB Finance Dept Notification No. 4418-F(P2) dated 03 Dec 2026 (NI Act Public Holiday)"
+      ],
+      [
+        "Holi (Day After Doljatra)",
+        "Tue, March 23, 2027",
+        "Additional West Bengal State Govt Holiday under No. 4418-F(P2)"
+      ]
+    ],
+    "holiday_caveat": "Notification No. 4418-F(P2) governs state government offices and NI Act bank closures in West Bengal; private offices, IT parks, and schools follow their own institutional calendars."
   },
   {
     "state": "Maharashtra",
     "slug": "holi-2027-date-maharashtra",
     "link_text": "Holi 2027 Date in Maharashtra",
     "anchor_city": "Mumbai",
-    "secondary_cities": ["Pune"],
-    "lat": 19.0760,
+    "secondary_cities": [
+      "Pune"
+    ],
+    "lat": 19.076,
     "lon": 72.8777,
     "title": "Holi 2027 Date in Maharashtra: Shimga & Rang Panchami",
     "h1": "Holi 2027 Date in Maharashtra: Shimga, Dhulivandan & Rang Panchami",
@@ -63,8 +100,10 @@
       "Dhulivandan (Main Colour Play in Mumbai & Pune): Monday, March 22, 2027",
       "Rang Panchami (Phalguna Krishna Panchami): Pending Panchang confirmation for 2027"
     ],
-    "holiday_status": "Subject to official state gazette confirmation for 2027",
-    "related_states": ["holi-2027-date-gujarat"],
+    "holiday_status": "Central Govt (CGEWCC Mumbai / DoPT 12/2/2023-JCA): Tue, Mar 23 Public; State Govt (GAD): Pending as of Dec 14, 2026",
+    "related_states": [
+      "holi-2027-date-gujarat"
+    ],
     "sections": [
       {
         "heading": "Shimga, Dhulivandan & Rang Panchami in Maharashtra",
@@ -82,17 +121,46 @@
       }
     ],
     "faqs": [
-      {"q": "When is Dhulivandan 2027 in Mumbai and Pune?", "a": "Dhulivandan (main colour play) in Mumbai and Pune falls on Monday, March 22, 2027, following Shimga / Holika Dahan on Sunday evening, March 21, 2027."},
-      {"q": "When is Rang Panchami 2027 in Maharashtra?", "a": "Rang Panchami is observed on Phalguna Krishna Panchami (five days after Holika Dahan), and its exact 2027 date is Pending Panchang confirmation for 2027."},
-      {"q": "Why is Holi called Shimga in Konkan and Maharashtra?", "a": "In Marathi, Shimga refers to the Phalguna spring festival encompassing Holika Dahan, Dhulivandan, and Konkan village palanquin (Palkhi) processions."}
-    ]
+      {
+        "q": "When is Dhulivandan 2027 in Mumbai and Pune?",
+        "a": "Dhulivandan (main colour play) in Mumbai and Pune falls on Monday, March 22, 2027, following Shimga / Holika Dahan on Sunday evening, March 21, 2027."
+      },
+      {
+        "q": "When is Rang Panchami 2027 in Maharashtra?",
+        "a": "Rang Panchami is observed on Phalguna Krishna Panchami (five days after Holika Dahan), and its exact 2027 date is Pending Panchang confirmation for 2027."
+      },
+      {
+        "q": "Why is Holi called Shimga in Konkan and Maharashtra?",
+        "a": "In Marathi, Shimga refers to the Phalguna spring festival encompassing Holika Dahan, Dhulivandan, and Konkan village palanquin (Palkhi) processions."
+      }
+    ],
+    "holiday_table": [
+      [
+        "Panchang Shimga / Holika Dahan",
+        "Sun, March 21, 2027 (Evening Pradosh)",
+        "Community bonfire observance"
+      ],
+      [
+        "Central Govt Offices in Mumbai (CGEWCC)",
+        "Tue, March 23, 2027",
+        "Holi (Dhulivandan) Public Holiday citing DoPT O.M. No. 12/2/2023-JCA (16 Jul 2026)"
+      ],
+      [
+        "Maharashtra State Govt (GAD) List",
+        "Pending (Not yet issued as of Dec 14, 2026)",
+        "Check gr.maharashtra.gov.in / gad.maharashtra.gov.in once published"
+      ]
+    ],
+    "holiday_caveat": "Central Govt CGEWCC Mumbai dates do not automatically bind Maharashtra State Govt, private companies, or schools; verify gr.maharashtra.gov.in."
   },
   {
     "state": "Gujarat",
     "slug": "holi-2027-date-gujarat",
     "link_text": "Holi 2027 Date in Gujarat",
     "anchor_city": "Ahmedabad",
-    "secondary_cities": ["Surat"],
+    "secondary_cities": [
+      "Surat"
+    ],
     "lat": 23.0225,
     "lon": 72.5714,
     "title": "Holi 2027 Date in Gujarat: Holika Dahan & Dhuleti Guide",
@@ -104,8 +172,10 @@
       "Holi / Holika Dahan (Phalguna Sud Purnima): Sunday, March 21, 2027",
       "Dhuleti (Colour Play in Ahmedabad & Surat): Monday, March 22, 2027"
     ],
-    "holiday_status": "Subject to official state gazette confirmation for 2027",
-    "related_states": ["holi-2027-date-maharashtra"],
+    "holiday_status": "Holi Mon, Mar 22 (Part II Optional) & Dhuleti Tue, Mar 23 (Part I Public Holiday) per GAD GS/34/2026/GAD/PBH/e-file/1/2026/4611/Protocol",
+    "related_states": [
+      "holi-2027-date-maharashtra"
+    ],
     "sections": [
       {
         "heading": "Holika Dahan & Dhuleti Traditions in Gujarat",
@@ -122,17 +192,46 @@
       }
     ],
     "faqs": [
-      {"q": "When is Dhuleti 2027 in Ahmedabad and Surat?", "a": "Dhuleti in Gujarat falls on Monday, March 22, 2027, the morning after Holika Dahan on Sunday evening, March 21, 2027."},
-      {"q": "What is the difference between Holi and Dhuleti in Gujarat?", "a": "In Gujarat, Holi refers specifically to the Holika Dahan bonfire ritual on Purnima evening (March 21, 2027), whereas Dhuleti is the festival of colours played the next morning (March 22, 2027)."},
-      {"q": "Is Dhuleti 2027 a public holiday in Gujarat?", "a": "Dhuleti is normally listed as a Gujarat state holiday, but 2027 closures are subject to official state gazette confirmation for 2027."}
-    ]
+      {
+        "q": "When is Dhuleti 2027 in Ahmedabad and Surat?",
+        "a": "Dhuleti in Gujarat falls on Monday, March 22, 2027, the morning after Holika Dahan on Sunday evening, March 21, 2027."
+      },
+      {
+        "q": "What is the difference between Holi and Dhuleti in Gujarat?",
+        "a": "In Gujarat, Holi refers specifically to the Holika Dahan bonfire ritual on Purnima evening (March 21, 2027), whereas Dhuleti is the festival of colours played the next morning (March 22, 2027)."
+      },
+      {
+        "q": "Is Dhuleti 2027 a public holiday in Gujarat?",
+        "a": "Dhuleti is normally listed as a Gujarat state holiday, but 2027 closures are subject to official state gazette confirmation for 2027."
+      }
+    ],
+    "holiday_table": [
+      [
+        "Panchang Holika Dahan",
+        "Sun, March 21, 2027 (Pradosh after sunset)",
+        "Evening bonfire ritual"
+      ],
+      [
+        "Holi (Part II Optional Holiday)",
+        "Mon, March 22, 2027",
+        "Gujarat GAD Notification No. GS/34/2026/GAD/PBH/e-file/1/2026/4611/Protocol (04 Nov 2026)"
+      ],
+      [
+        "Holi 2nd Day: Dhuleti (Part I Public Holiday)",
+        "Tue, March 23, 2027",
+        "State & Bank Public Holiday under 4611/Protocol"
+      ]
+    ],
+    "holiday_caveat": "Gujarat GAD Notification 4611/Protocol governs state government and NI Act bank holidays; private companies and schools issue separate circulars."
   },
   {
     "state": "Odisha",
     "slug": "holi-2027-date-odisha",
     "link_text": "Holi 2027 Date in Odisha",
     "anchor_city": "Bhubaneswar",
-    "secondary_cities": ["Puri"],
+    "secondary_cities": [
+      "Puri"
+    ],
     "lat": 20.2961,
     "lon": 85.8245,
     "title": "Holi 2027 Date in Odisha: Dola Purnima & Bhubaneswar",
@@ -145,8 +244,10 @@
       "Dola Purnima (Radha-Krishna Vimana Processions): Pending Odisha Panjika confirmation (udaya tithi across March 21–22, 2027)",
       "Holi Colour Play in Bhubaneswar & Cuttack: Monday, March 22, 2027 (national Rangwali Holi date)"
     ],
-    "holiday_status": "Subject to official state gazette confirmation for 2027",
-    "related_states": ["dol-jatra-2027-west-bengal"],
+    "holiday_status": "Dola Purnima Mon, Mar 22 & Holi Tue, Mar 23 per R&DM Notifications 44027 & 44019 (30 Oct 2026)",
+    "related_states": [
+      "dol-jatra-2027-west-bengal"
+    ],
     "sections": [
       {
         "heading": "Dola Purnima & Dola Melana Celebrations in Odisha",
@@ -164,17 +265,46 @@
       }
     ],
     "faqs": [
-      {"q": "When is Dola Purnima 2027 in Odisha?", "a": "Purnima spans across March 21 and March 22, 2027, and Dola Purnima depends on local udaya tithi. The exact 2027 date is Pending Odisha Panjika confirmation."},
-      {"q": "How is Dola Jatra in Odisha different from North Indian Holi?", "a": "Odisha's Dola Jatra centers on carrying Radha-Krishna vimanas in village processions and Dola Melana congregations with dry abir, alongside Holi colour play."},
-      {"q": "Is Dola Purnima 2027 a holiday in Odisha?", "a": "Odisha traditionally includes Dola Purnima / Holi in its state holiday list, but 2027 dates are subject to official state gazette confirmation for 2027."}
-    ]
+      {
+        "q": "When is Dola Purnima 2027 in Odisha?",
+        "a": "Purnima spans across March 21 and March 22, 2027, and Dola Purnima depends on local udaya tithi. The exact 2027 date is Pending Odisha Panjika confirmation."
+      },
+      {
+        "q": "How is Dola Jatra in Odisha different from North Indian Holi?",
+        "a": "Odisha's Dola Jatra centers on carrying Radha-Krishna vimanas in village processions and Dola Melana congregations with dry abir, alongside Holi colour play."
+      },
+      {
+        "q": "Is Dola Purnima 2027 a holiday in Odisha?",
+        "a": "Odisha traditionally includes Dola Purnima / Holi in its state holiday list, but 2027 dates are subject to official state gazette confirmation for 2027."
+      }
+    ],
+    "holiday_table": [
+      [
+        "Panchang Holika Dahan / Agni Utsav",
+        "Sun, March 21, 2027 (6:21 PM IST onward)",
+        "Evening ritual observance"
+      ],
+      [
+        "Dola Purnima (Official State Holiday)",
+        "Mon, March 22, 2027",
+        "Odisha R&DM Notifications 44027 & 44019 dated 30 Oct 2026"
+      ],
+      [
+        "Holi (Official State Holiday)",
+        "Tue, March 23, 2027",
+        "Odisha R&DM Notifications 44027 & 44019 dated 30 Oct 2026"
+      ]
+    ],
+    "holiday_caveat": "R&DM Notifications 44027 & 44019 apply to Odisha state government offices and notified institutions; private employers and schools follow their respective calendars."
   },
   {
     "state": "Bihar",
     "slug": "holi-2027-date-bihar",
     "link_text": "Holi 2027 Date in Bihar",
     "anchor_city": "Patna",
-    "secondary_cities": ["Gaya"],
+    "secondary_cities": [
+      "Gaya"
+    ],
     "lat": 25.5941,
     "lon": 85.1376,
     "title": "Holi 2027 Date in Bihar: Phaguwa, Sammat & Patna Guide",
@@ -186,8 +316,10 @@
       "Sammat Jalana / Holika Dahan (Bonfire Evening): Sunday, March 21, 2027",
       "Phaguwa / Holi (Patna, Gaya & Mithila): Monday, March 22, 2027"
     ],
-    "holiday_status": "Subject to official state gazette confirmation for 2027",
-    "related_states": ["holi-2027-date-uttar-pradesh"],
+    "holiday_status": "Bihar Diwas Mon, Mar 22 (Sch. 3 Public), Holika Dahan Mon, Mar 22 (Sch. 2 Optional), Holi Tue Mar 23 & Wed Mar 24 (Sch. 3 Public) per GAD 19063",
+    "related_states": [
+      "holi-2027-date-uttar-pradesh"
+    ],
     "sections": [
       {
         "heading": "Phaguwa & Sammat Jalana in Bihar",
@@ -204,22 +336,66 @@
       }
     ],
     "faqs": [
-      {"q": "When is Phaguwa 2027 in Bihar?", "a": "Phaguwa (main Holi) in Bihar falls on Monday, March 22, 2027, following Sammat Jalana (Holika Dahan) on Sunday evening, March 21, 2027."},
-      {"q": "What is Sammat Jalana in Bihar?", "a": "Sammat Jalana is Bihar's local term for the Holika Dahan bonfire ritual on Phalguna Purnima evening (March 21, 2027)."},
-      {"q": "Is Holi 2027 a two-day holiday in Bihar?", "a": "Bihar often declares holidays for both Holika Dahan and Phaguwa, but exact 2027 closures are subject to official state gazette confirmation for 2027."}
-    ]
+      {
+        "q": "When is Phaguwa 2027 in Bihar?",
+        "a": "Phaguwa (main Holi) in Bihar falls on Monday, March 22, 2027, following Sammat Jalana (Holika Dahan) on Sunday evening, March 21, 2027."
+      },
+      {
+        "q": "What is Sammat Jalana in Bihar?",
+        "a": "Sammat Jalana is Bihar's local term for the Holika Dahan bonfire ritual on Phalguna Purnima evening (March 21, 2027)."
+      },
+      {
+        "q": "Is Holi 2027 a two-day holiday in Bihar?",
+        "a": "Bihar often declares holidays for both Holika Dahan and Phaguwa, but exact 2027 closures are subject to official state gazette confirmation for 2027."
+      }
+    ],
+    "holiday_table": [
+      [
+        "Bihar Diwas (Schedule 3 Public Holiday)",
+        "Mon, March 22, 2027",
+        "Bihar Gazette (Extraordinary), GAD Notification No. 19063 (15 Oct 2026)"
+      ],
+      [
+        "Holika Dahan (Schedule 2 Optional Holiday)",
+        "Mon, March 22, 2027",
+        "Optional holiday under Bihar GAD Notification No. 19063"
+      ],
+      [
+        "Holi Day 1 (Schedule 3 Public Holiday)",
+        "Tue, March 23, 2027",
+        "State & Bank Public Holiday under GAD Notification No. 19063"
+      ],
+      [
+        "Holi Day 2 (Schedule 3 Public Holiday)",
+        "Wed, March 24, 2027",
+        "Second-day Public Holiday under GAD Notification No. 19063"
+      ]
+    ],
+    "holiday_caveat": "Bihar GAD Notification No. 19063 applies to state government and notified offices; private workplaces and schools follow their own notices."
   },
   {
     "state": "Uttar Pradesh",
     "slug": "holi-2027-date-uttar-pradesh",
     "link_text": "Holi 2027 Date in Uttar Pradesh",
     "anchor_city": "Lucknow",
-    "secondary_cities": ["Varanasi", "Mathura", "Vrindavan"],
+    "secondary_cities": [
+      "Varanasi",
+      "Mathura",
+      "Vrindavan"
+    ],
     "lat": 26.8467,
     "lon": 80.9462,
     "extra_astronomy_cities": [
-      {"name": "Varanasi", "lat": 25.3176, "lon": 82.9739},
-      {"name": "Mathura", "lat": 27.4924, "lon": 77.6737}
+      {
+        "name": "Varanasi",
+        "lat": 25.3176,
+        "lon": 82.9739
+      },
+      {
+        "name": "Mathura",
+        "lat": 27.4924,
+        "lon": 77.6737
+      }
     ],
     "title": "Holi 2027 Date in Uttar Pradesh: Lucknow & UP Guide",
     "h1": "Holi 2027 Date in Uttar Pradesh: Lucknow, Varanasi & Mathura",
@@ -231,11 +407,21 @@
       "Rangwali Holi / Dhulandi (Lucknow, Varanasi, Kanpur & Prayagraj): Monday, March 22, 2027",
       "Braj Multi-Day Celebrations (Barsana Lathmar Holi, Vrindavan Phoolon Wali Holi): Pending Panchang confirmation for 2027"
     ],
-    "holiday_status": "Subject to official state gazette confirmation for 2027",
-    "related_states": ["holi-2027-date-bihar"],
+    "holiday_status": "Holika Dahan Mon, Mar 22 (Public), Holi Tue, Mar 23 (Public), Holi 2nd Day Wed, Mar 24 (Restricted) per GAD 705/तीन-2026-39(2)/2016",
+    "related_states": [
+      "holi-2027-date-bihar"
+    ],
     "related_guides": [
-      {"slug": "braj-holi-guide", "title": "Braj Holi Guide: Mathura, Vrindavan & Nandgaon", "desc": "Full multi-day Braj itinerary and temple customs"},
-      {"slug": "lathmar-holi-barsana", "title": "Lathmar Holi in Barsana & Nandgaon", "desc": "Traditions, etiquette, and travel notes"}
+      {
+        "slug": "braj-holi-guide",
+        "title": "Braj Holi Guide: Mathura, Vrindavan & Nandgaon",
+        "desc": "Full multi-day Braj itinerary and temple customs"
+      },
+      {
+        "slug": "lathmar-holi-barsana",
+        "title": "Lathmar Holi in Barsana & Nandgaon",
+        "desc": "Traditions, etiquette, and travel notes"
+      }
     ],
     "sections": [
       {
@@ -254,9 +440,41 @@
       }
     ],
     "faqs": [
-      {"q": "When is Holi 2027 in Lucknow and Varanasi?", "a": "Holika Dahan in Uttar Pradesh is on Sunday evening, March 21, 2027, and Rangwali Holi (Dhulandi) is on Monday, March 22, 2027."},
-      {"q": "When are Barsana Lathmar Holi and Vrindavan Braj Holi in 2027?", "a": "Braj multi-day observances occur in Phalguna before Rangwali Holi, and their exact 2027 dates are Pending Panchang confirmation for 2027. See our Braj Holi Guide for the full regional overview."},
-      {"q": "Why do sunrise and sunset times differ between Varanasi and Mathura?", "a": "Varanasi (82.97° E) lies over 5 degrees east of Mathura (77.67° E), so the sun rises and sets about 21 minutes earlier in Varanasi."}
-    ]
+      {
+        "q": "When is Holi 2027 in Lucknow and Varanasi?",
+        "a": "Holika Dahan in Uttar Pradesh is on Sunday evening, March 21, 2027, and Rangwali Holi (Dhulandi) is on Monday, March 22, 2027."
+      },
+      {
+        "q": "When are Barsana Lathmar Holi and Vrindavan Braj Holi in 2027?",
+        "a": "Braj multi-day observances occur in Phalguna before Rangwali Holi, and their exact 2027 dates are Pending Panchang confirmation for 2027. See our Braj Holi Guide for the full regional overview."
+      },
+      {
+        "q": "Why do sunrise and sunset times differ between Varanasi and Mathura?",
+        "a": "Varanasi (82.97° E) lies over 5 degrees east of Mathura (77.67° E), so the sun rises and sets about 21 minutes earlier in Varanasi."
+      }
+    ],
+    "holiday_table": [
+      [
+        "Panchang Holika Dahan",
+        "Sun, March 21, 2027 (Evening Pradosh)",
+        "Astronomical Purnima evening observance"
+      ],
+      [
+        "Holika Dahan (UP Public Holiday)",
+        "Mon, March 22, 2027",
+        "UP GAD Notification No. 705/तीन-2026-39(2)/2016 (17 Nov 2026, signed copy published by Amar Ujala)"
+      ],
+      [
+        "Holi (UP Public Holiday)",
+        "Tue, March 23, 2027",
+        "UP GAD Notification No. 705/तीन-2026-39(2)/2016"
+      ],
+      [
+        "Holi Second Day (Restricted Holiday)",
+        "Wed, March 24, 2027",
+        "Restricted holiday under UP GAD 705/तीन-2026-39(2)/2016 — confirm against official UP Extraordinary Gazette PDF once hosted online"
+      ]
+    ],
+    "holiday_caveat": "Confirm against the official UP Extraordinary Gazette PDF once hosted online; private offices and schools follow their own schedules."
   }
 ]
