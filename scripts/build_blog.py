@@ -1198,6 +1198,14 @@ def main():
     os.makedirs(os.path.join(ROOT, "embed"), exist_ok=True)
     with open(os.path.join(ROOT, "embed", "holi-2027-widget.html"), "w", encoding="utf-8") as f:
         f.write(render_embed_widget(dataset))
+    with open(os.path.join(ROOT, "embed", ".htaccess"), "w", encoding="utf-8", newline="\n") as f:
+        f.write(
+            "<IfModule mod_headers.c>\n"
+            "  Header always unset X-Frame-Options\n"
+            "  Header unset X-Frame-Options\n"
+            '  Header always set Content-Security-Policy "frame-ancestors *"\n'
+            "</IfModule>\n"
+        )
 
     os.makedirs(os.path.join(ROOT, "data"), exist_ok=True)
     with open(os.path.join(ROOT, "data", "holi-2027.json"), "w", encoding="utf-8") as f:
