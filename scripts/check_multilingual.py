@@ -140,6 +140,23 @@ def main() -> int:
             if c.get("city") == "Kolkata" and not pr.startswith("6:21 PM IST"):
                 errors.append(f"Kolkata mar21_pradosh must start at 6:21 PM IST, got {pr!r}")
 
+    # 7b. Verify data/holi-2027.json has no stale 5:47 PM or pre-18:21 city start
+    h27_path = ROOT / "data" / "holi-2027.json"
+    if not h27_path.is_file():
+        errors.append("Missing data/holi-2027.json")
+    else:
+        h27_txt = h27_path.read_text(encoding="utf-8")
+        h27 = json.loads(h27_txt)
+        if "5:47 PM" in h27_txt:
+            errors.append("data/holi-2027.json contains stale 5:47 PM time")
+        for c in h27.get("cities", []):
+            pr = c.get("mar21_pradosh", "")
+            m_st = re.match(r"(\d{1,2}:\d{2}\s+[AP]M)\s+IST", pr)
+            if m_st:
+                dt_st = datetime.datetime.strptime(m_st.group(1), "%I:%M %p")
+                if (dt_st.hour, dt_st.minute) < (18, 21):
+                    errors.append(f"data/holi-2027.json {c.get('city')} starts before 18:21 IST: {pr}")
+
     # 8. Sitemap URLs exist on disk & include Hinglish guide
     sm = ET.parse(ROOT / "sitemap.xml")
     ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}

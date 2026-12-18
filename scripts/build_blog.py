@@ -801,7 +801,8 @@ def render_language_hub(lang: str, title: str, desc: str, h1: str, intro: str, p
     for ex_href, ex_t, ex_d in (extra_links or []):
         cards.append(f'<a class="rel-card" href="{ex_href}"><strong>{html.escape(ex_t)}</strong><span>{html.escape(ex_d)}</span></a>')
     for p in posts:
-        cards.append(f'<a class="rel-card" href="/blog/{p["slug"]}/"><strong>{html.escape(p["title"])}</strong><span>{html.escape(p["meta_description"])}</span></a>')
+        t_label = f"{p['title']} [Hinglish / हिंग्लिश]" if p["slug"] == "2027-mein-holi-kab-hai" else p["title"]
+        cards.append(f'<a class="rel-card" href="/blog/{p["slug"]}/"><strong>{html.escape(t_label)}</strong><span>{html.escape(p["meta_description"])}</span></a>')
     font_family = "Noto Sans Devanagari" if lang == "hi" else "Noto Sans Bengali"
     img_alt = (
         "होली 2027: 21 मार्च होलिका दहन और 22 मार्च रंगवाली होली हिंदी गाइड"
@@ -814,7 +815,7 @@ def render_language_hub(lang: str, title: str, desc: str, h1: str, intro: str, p
             '<thead><tr><th scope="col">पर्व</th><th scope="col">तिथि (2027)</th><th scope="col">दिन</th><th scope="col">मुख्य समय</th></tr></thead>'
             '<tbody>'
             '<tr><td><strong>होलिका दहन</strong></td><td>21 मार्च 2027</td><td>रविवार</td><td>दिल्ली प्रदोष 6:33–8:55 PM IST; भद्रा समाप्ति 5:14 AM</td></tr>'
-            '<tr><td><strong>रंगवाली होली (धुलंडी)</strong></td><td>22 मार्च 2027</td><td>सोमवार</td><td>मुख्य रंगोत्सव; कुछ उदया-तिथि पंचांग 23 मार्च (मंगलवार) दिखाते हैं (<a href="/blog/why-some-calendars-say-holi-23-march-2027/">22 बनाम 23 मार्च?</a>)</td></tr>'
+            '<tr><td><strong>रंगवाली होली (धुलंडी)</strong></td><td>22 मार्च 2027</td><td>सोमवार</td><td>मुख्य रंगोत्सव; कुछ उदयातिथि आधारित पंचांग 23 मार्च (मंगलवार) दिखाते हैं (<a href="/blog/why-some-calendars-say-holi-23-march-2027/">22 बनाम 23 मार्च?</a> (अंग्रेज़ी))</td></tr>'
             '</tbody></table></div>'
         )
     else:
