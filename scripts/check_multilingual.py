@@ -9,6 +9,7 @@ import html as html_lib
 import json
 import re
 import sys
+import unicodedata
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -202,6 +203,30 @@ def main() -> int:
             errors.append(f"{en_p}: missing 'हिंदी में पढ़ें' link to {hi_p}")
         if f'href="{en_p}"' not in hi_m["txt"] or "Read in English" not in hi_m["txt"]:
             errors.append(f"{hi_p}: missing 'Read in English' link to {en_p}")
+        hi_nfc = unicodedata.normalize("NFC", hi_m["title"])
+        if len(hi_nfc) > 60:
+            errors.append(f"{hi_p}: NFC title exceeds 60 chars ({len(hi_nfc)}): {hi_nfc}")
+        for ph in ("[तारीख]", "[DATE]", "[VERIFY", "DRAFT:"):
+            if ph in hi_m["txt"]:
+                errors.append(f"{hi_p}: leftover placeholder {ph}")
+
+    # 10. Language-only hreflang & zero garbled Devanagari across all built HTML
+    garbled_dev = ("होिलका", "मुहूत", "भ ा", "छु ी", "िह ी")
+    for loc in locs:
+        fp = url_to_file(loc)
+        if not fp.is_file():
+            continue
+        btxt = fp.read_text(encoding="utf-8", errors="ignore")
+        for hl_val in re.findall(r'<link[^>]*rel="alternate"[^>]*hreflang="([^"]+)"', btxt, re.I):
+            if hl_val in ("en-IN", "hi-IN", "hi-Latn"):
+                errors.append(f"{loc}: forbidden hreflang={hl_val!r} (must be language-only)")
+        for g in garbled_dev:
+            if g in btxt:
+                errors.append(f"{loc}: PDF-garbled Devanagari substring {g!r}")
+
+    chhuti_txt = url_to_file("/blog/holi-2027-chhuti/").read_text(encoding="utf-8")
+    if "12/2/2023-JCA" not in chhuti_txt or "23 मार्च" not in chhuti_txt or "3 दिन" in chhuti_txt:
+        errors.append("/blog/holi-2027-chhuti/ failed DoPT 12/2/2023-JCA / 23 मार्च accuracy check")
 
     if errors:
         print("MULTILINGUAL CHECK FAILED:")
