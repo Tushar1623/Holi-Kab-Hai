@@ -119,9 +119,9 @@ def compute_cities_2027(march_22_23_verified: bool = False) -> list[dict]:
         rh = compute_city_day_timings(RANGWALI_HOLI_DATE, c["lat"], c["lon"])
         if c["city"] == "Kolkata":
             holiday_note = (
-                "Dol Purnima follows Purnima udaya tithi across March 21–22, 2027, "
-                "pending Bangla Panjika confirmation; state bank and school schedules are "
-                "subject to official gazette notification."
+                "Phalguna Purnima Tithi spans March 21 (6:21 PM IST) to March 22 (4:13 PM IST) per Drik Panchang, "
+                "placing Dol Purnima 2027 on Monday, March 22, 2027 (7 Chaitra 1433); "
+                "state bank and school schedules are subject to official gazette notification."
             )
         elif c["city"] == "Bhubaneswar":
             holiday_note = (

@@ -55,12 +55,12 @@
   },
   {
     "year": 2032,
-    "holika_dahan": "2032-02-25",
-    "holika_dahan_weekday": "Wednesday",
-    "rangwali_holi": "2032-02-26",
-    "rangwali_holi_weekday": "Thursday",
-    "status": "projected",
-    "review_flag": true
+    "holika_dahan": "2032-03-26",
+    "holika_dahan_weekday": "Friday",
+    "rangwali_holi": "2032-03-27",
+    "rangwali_holi_weekday": "Saturday",
+    "status": "verified",
+    "review_flag": false
   },
   {
     "year": 2033,
@@ -109,12 +109,12 @@
   },
   {
     "year": 2038,
-    "holika_dahan": "2038-02-19",
-    "holika_dahan_weekday": "Friday",
-    "rangwali_holi": "2038-02-20",
-    "rangwali_holi_weekday": "Saturday",
-    "status": "projected",
-    "review_flag": true
+    "holika_dahan": "2038-03-20",
+    "holika_dahan_weekday": "Saturday",
+    "rangwali_holi": "2038-03-21",
+    "rangwali_holi_weekday": "Sunday",
+    "status": "verified",
+    "review_flag": false
   },
   {
     "year": 2039,
@@ -154,12 +154,12 @@
   },
   {
     "year": 2043,
-    "holika_dahan": "2043-02-26",
-    "holika_dahan_weekday": "Thursday",
-    "rangwali_holi": "2043-02-27",
-    "rangwali_holi_weekday": "Friday",
-    "status": "projected",
-    "review_flag": true
+    "holika_dahan": "2043-03-25",
+    "holika_dahan_weekday": "Wednesday",
+    "rangwali_holi": "2043-03-26",
+    "rangwali_holi_weekday": "Thursday",
+    "status": "verified",
+    "review_flag": false
   },
   {
     "year": 2044,

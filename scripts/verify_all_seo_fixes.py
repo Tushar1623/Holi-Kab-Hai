@@ -70,6 +70,8 @@ def main() -> int:
     dates_by_y = {e["year"]: e for e in holi_dates}
     if dates_by_y[2028]["rangwali_holi"] != "2028-03-11" or dates_by_y[2030]["rangwali_holi"] != "2030-03-20":
         errors.append("2028/2030 dates mismatch in data/holi_dates.json")
+    if dates_by_y[2032]["rangwali_holi"] != "2032-03-27" or dates_by_y[2038]["rangwali_holi"] != "2038-03-21" or dates_by_y[2043]["rangwali_holi"] != "2043-03-26":
+        errors.append("2032/2038/2043 Adhika Maas dates mismatch in data/holi_dates.json")
     for e in holi_dates:
         dh = datetime.date.fromisoformat(e["holika_dahan"])
         dr = datetime.date.fromisoformat(e["rangwali_holi"])
@@ -134,8 +136,10 @@ def main() -> int:
     if len(cities) != 14:
         errors.append(f"Expected 14 cities in index.html, got {len(cities)}")
     for c in cities:
-        if c["city"] in ("Kolkata", "Bhubaneswar") and "udaya tithi" not in c["holiday_note"].lower():
-            errors.append(f"{c['city']} missing udaya tithi wording")
+        if c["city"] == "Kolkata" and "7 Chaitra 1433" not in c["holiday_note"]:
+            errors.append("Kolkata missing Dol Purnima 7 Chaitra 1433 wording")
+        if c["city"] == "Bhubaneswar" and "udaya tithi" not in c["holiday_note"].lower():
+            errors.append("Bhubaneswar missing udaya tithi wording")
 
     # 7. Check 6 state pages
     for s in states:
@@ -143,7 +147,12 @@ def main() -> int:
         if not os.path.isfile(sp):
             errors.append(f"Missing state page {sp}")
 
-    # 8. Check reciprocal hreflang on /, /hi/, /bn/
+    # 8. Check reciprocal hreflang on /, /hi/, /bn/ & zero title cannibalization between /hi/ and /hi/holi-kab-hai-2027/
+    hi_idx_t = html_lib.unescape(re.search(r"<title>(.*?)</title>", open(os.path.join(ROOT, "hi", "index.html"), "r", encoding="utf-8").read(), re.S).group(1)).strip()
+    if hi_idx_t == hi_t:
+        errors.append("/hi/index.html and /hi/holi-kab-hai-2027/index.html have identical titles")
+    if not os.path.isfile(os.path.join(ROOT, "blog", "2027-mein-holi-kab-hai", "index.html")):
+        errors.append("Missing Hinglish guide /blog/2027-mein-holi-kab-hai/index.html")
     for p_rel, req_hrefs in (
         ("index.html", [f"{BASE_URL}/", f"{BASE_URL}/hi/", f"{BASE_URL}/bn/"]),
         (os.path.join("hi", "index.html"), [f"{BASE_URL}/", f"{BASE_URL}/hi/", f"{BASE_URL}/bn/"]),
