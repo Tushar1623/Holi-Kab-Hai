@@ -7,9 +7,9 @@ RewriteCond %{HTTPS} !=on [OR]
 RewriteCond %{HTTP_HOST} ^www\.holikabhai\.co\.in$ [NC]
 RewriteRule ^ https://holikabhai.co.in%{REQUEST_URI} [L,R=301]
 
-# Allow public /data/holi-2027.json; block /data/ directory and build-only JSON files
+# Allow public /data/holi-2027.json & /data/cities-2027.json; block /data/ directory and build-only JSON files
 RewriteRule ^data/?$ - [F,L]
-RewriteCond %{REQUEST_URI} !^/data/holi-2027\.json$ [NC]
+RewriteCond %{REQUEST_URI} !^/data/(holi-2027|cities-2027)\.json$ [NC]
 RewriteRule ^data/ - [F,L]
 
 # Consolidated thin/duplicate blog redirects (301)

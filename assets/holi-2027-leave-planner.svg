@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 360" role="img" aria-label="Holi 2027 Multi-Track Leave Planner (Mar 20 to Mar 28)">
+  <rect width="840" height="360" rx="14" fill="#1C0A3A"/>
+  <text x="28" y="38" fill="#FFB300" font-family="system-ui,sans-serif" font-size="20" font-weight="800">Holi 2027 Leave Planner (Sat Mar 20 – Sun Mar 28 · Good Friday Mar 26)</text>
+  <text x="28" y="60" fill="#E9D5FF" font-family="system-ui,sans-serif" font-size="13">Official 2027 Govt Notifications vs. Private Office Tracks · HoliKabHai.co.in</text>
+  <g font-family="system-ui,sans-serif" font-size="12.5" fill="#FFFFFF">
+    <rect x="24" y="78" width="792" height="36" rx="8" fill="#2A1558"/>
+    <text x="36" y="101" font-weight="700" fill="#FFD54F">1. Private / Panchang (Mon 22 Off):</text>
+    <text x="320" y="101">Mon 22 (Holi) + Fri 26 (Good Friday) → 3 leaves (Tue 23, Wed 24, Thu 25)</text>
+
+    <rect x="24" y="122" width="792" height="36" rx="8" fill="#2A1558"/>
+    <text x="36" y="145" font-weight="700" fill="#FFD54F">2. Central Govt Delhi (DoPT 12/2/2023-JCA):</text>
+    <text x="320" y="145">Tue 23 (Gazetted) + Fri 26 (GF) · Mon 22 RH → 2 leaves (24, 25) + 1 RH</text>
+
+    <rect x="24" y="166" width="792" height="36" rx="8" fill="#2A1558"/>
+    <text x="36" y="189" font-weight="700" fill="#FFD54F">3. Gujarat (GAD 4611/Protocol):</text>
+    <text x="320" y="189">Tue 23 (Dhuleti Public) + Fri 26 (GF) · Mon 22 Opt. → 2 leaves (24, 25) + 1 Opt.</text>
+
+    <rect x="24" y="210" width="792" height="36" rx="8" fill="#2A1558"/>
+    <text x="36" y="233" font-weight="700" fill="#FFD54F">4. West Bengal (4418-F) &amp; Odisha (44027):</text>
+    <text x="320" y="233">Mon 22 + Tue 23 + Fri 26 (Public) → 2 leaves (Wed 24, Thu 25)</text>
+
+    <rect x="24" y="254" width="792" height="36" rx="8" fill="#2A1558"/>
+    <text x="36" y="277" font-weight="700" fill="#FFD54F">5. Uttar Pradesh (GAD 705/2026):</text>
+    <text x="320" y="277">Mon 22 + Tue 23 + Fri 26 (Public) · Wed 24 RH → 1 leave (25) + 1 RH</text>
+
+    <rect x="24" y="298" width="792" height="36" rx="8" fill="#2A1558"/>
+    <text x="36" y="321" font-weight="700" fill="#FFD54F">6. Bihar (GAD 19063 / Gazette 1280):</text>
+    <text x="320" y="321">Mon 22 (Bihar Diwas) + Tue 23 + Wed 24 + Fri 26 → 1 leave (Thu 25)</text>
+  </g>
+</svg>
