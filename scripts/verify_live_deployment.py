@@ -255,7 +255,7 @@ def main() -> int:
             root_xml = ET.fromstring(sitemap_txt)
             ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
             sitemap_locs = {el.text.strip() for el in root_xml.findall(".//sm:loc", ns) if el.text}
-            record(len(sitemap_locs) == 124, "SITEMAP", "/sitemap.xml", f"urls={len(sitemap_locs)} (expected 124)")
+            record(len(sitemap_locs) == 127, "SITEMAP", "/sitemap.xml", f"urls={len(sitemap_locs)} (expected 127)")
         except Exception as exc:
             record(False, "SITEMAP", "/sitemap.xml", f"XML parse error: {exc}")
 
