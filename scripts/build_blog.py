@@ -538,7 +538,7 @@ def render_post_page(post: dict, related: list, nav: dict, author: dict, lang_ov
   <title>{t_esc}</title>
   <meta name="description" content="{d_esc}">
   <link rel="canonical" href="{canonical}">
-  <meta name="robots" content="index, follow">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <meta name="theme-color" content="#1C0A3A">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/logo.png">
@@ -651,7 +651,7 @@ def render_state_page(state_obj: dict, states_by_slug: dict, nav: dict, author: 
   <title>{html.escape(state_obj['title'])}</title>
   <meta name="description" content="{html.escape(state_obj['meta_description'], quote=True)}">
   <link rel="canonical" href="{canonical}">
-  <meta name="robots" content="index, follow">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <meta name="theme-color" content="#1C0A3A">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/logo.png">
@@ -726,7 +726,7 @@ def render_blog_index(posts_by_slug: dict, bengali_posts: list, hindi_posts: lis
   <title>Holi 2027 Blog: Stories, Recipes, Safety &amp; Regional Guides</title>
   <meta name="description" content="Explore {total_count} Holi guides covering Holika Dahan 21 March 2027, Holi 22 March 2027, state calendars, Bengali &amp; Hindi guides, recipes, and safety.">
   <link rel="canonical" href="{BASE_URL}/blog/">
-  <meta name="robots" content="index, follow">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <meta name="theme-color" content="#1C0A3A">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/logo.png">
@@ -775,7 +775,7 @@ def render_language_hub(lang: str, title: str, desc: str, h1: str, intro: str, p
   <link rel="alternate" hreflang="hi" href="{BASE_URL}/hi/" />
   <link rel="alternate" hreflang="bn" href="{BASE_URL}/bn/" />
   <link rel="alternate" hreflang="x-default" href="{BASE_URL}/" />
-  <meta name="robots" content="index, follow">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <meta name="theme-color" content="#1C0A3A">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/logo.png">
@@ -896,7 +896,7 @@ def render_press_page(data: dict, nav: dict) -> str:
   <title>Holi 2027 Press Kit &amp; Embeddable Countdown Widget — HoliKabHai</title>
   <meta name="description" content="Holi 2027 fact sheet, 2027-only JSON date endpoint, and free embeddable Holi 2027 countdown widget for journalists, schools, and community portals.">
   <link rel="canonical" href="{BASE_URL}/press/">
-  <meta name="robots" content="index, follow">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <meta name="theme-color" content="#1C0A3A">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/logo.png">
@@ -958,6 +958,11 @@ def clean_pack_pages(generated_slugs: set[str], author: dict) -> int:
         txt2 = txt2.replace("hindutone.com", "holikabhai.co.in")
         if '<meta property="og:site_name"' not in txt2:
             txt2 = txt2.replace("</head>", '  <meta property="og:site_name" content="HoliKabHai">\n</head>', 1)
+        robots_tag = '<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">'
+        if re.search(r'<meta\s+name=["\']robots["\']', txt2, re.I):
+            txt2 = re.sub(r'<meta\s+name=["\']robots["\'][^>]*>', robots_tag, txt2, count=1, flags=re.I)
+        else:
+            txt2 = txt2.replace("</head>", f"  {robots_tag}\n</head>", 1)
 
         def _fix_pack_ld(m):
             try:

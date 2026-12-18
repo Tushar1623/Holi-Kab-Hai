@@ -235,6 +235,19 @@ def main() -> int:
         lt = open(os.path.join(ROOT, noindex_legal, "index.html"), "r", encoding="utf-8").read()
         if "noindex, follow" not in lt:
             errors.append(f"{noindex_legal}/index.html missing noindex, follow")
+    embed_txt = open(os.path.join(ROOT, "embed", "holi-2027-widget.html"), "r", encoding="utf-8").read()
+    if "noindex, follow" not in embed_txt:
+        errors.append("embed/holi-2027-widget.html missing noindex, follow")
+
+    # 10b. Verify every sitemap URL has exactly one robots meta tag with max-image-preview:large
+    for loc in locs:
+        fp = resolve_internal(loc[len("https://holikabhai.co.in"):] or "/")
+        if not os.path.isfile(fp):
+            continue
+        ptxt = open(fp, "r", encoding="utf-8", errors="ignore").read()
+        rtags = re.findall(r'<meta\s+name=["\']robots["\'][^>]*>', ptxt, re.I)
+        if len(rtags) != 1 or "max-image-preview:large" not in rtags[0]:
+            errors.append(f"{os.path.relpath(fp, ROOT)} robots meta check failed (found {len(rtags)}: {rtags})")
 
     # 11. Rich Results required fields on Event (index.html) & Article (blog posts)
     for sid, body in schema_tags:
