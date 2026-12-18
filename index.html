@@ -78,7 +78,6 @@
 }
 html{scroll-behavior:smooth}
 body{font-family:var(--fb);background:var(--bg);color:var(--text);font-size:16px;line-height:1.7;overflow-x:hidden}
-body.has-anchor{padding-bottom:56px}
 img{max-width:100%;height:auto}
 a{color:inherit}
 
@@ -162,7 +161,6 @@ h1.htitle .gtext{background:linear-gradient(90deg,#FF4E8C,#FFB300,#00D4FF,#B44FF
   overflow:hidden
 }
 /* In-feed ad row inside table */
-.infeed-ad-row td{padding:0!important;border-bottom:1px solid rgba(0,0,0,.05)}
 .infeed-ad-cell{background:rgba(255,179,0,.04);text-align:center;padding:14px!important}
 .ad-slot-infeed{
   display:block;width:100%;max-width:728px;min-height:90px;margin:0 auto;
@@ -192,7 +190,7 @@ table.htbl{width:100%;border-collapse:collapse;background:#fff;font-size:.87rem}
 table.htbl thead th{padding:14px 17px;text-align:left;font-family:var(--fh);font-size:.92rem;font-weight:700;white-space:nowrap;position:sticky;top:var(--nav-h);z-index:10;background:var(--dark);color:#fff}
 table.htbl tbody tr:nth-child(odd){background:#faf7ff}
 table.htbl tbody tr:nth-child(even){background:#fff}
-table.htbl tbody tr:hover:not(.infeed-ad-row){background:#f0e8ff}
+table.htbl tbody tr:hover{background:#f0e8ff}
 table.htbl tbody tr.hl{background:#fff8e1!important}
 table.htbl tbody tr.hl td:first-child{border-left:4px solid var(--yellow)}
 table.htbl tbody td{padding:12px 17px;vertical-align:middle;border-bottom:1px solid rgba(0,0,0,.045)}
@@ -410,7 +408,6 @@ details[open] .disc-summary{color:var(--yellow)}
 .cookie-banner{position:fixed;bottom:0;left:0;right:0;z-index:9997;background:#1a0938;border-top:1px solid rgba(255,255,255,.12);padding:14px 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;transform:translateY(100%);transition:transform .4s ease;box-shadow:0 -4px 24px rgba(0,0,0,.35)}
 .cookie-banner.visible{transform:translateY(0)}
 /* push cookie banner above anchor ad when both present */
-body.has-anchor .cookie-banner{bottom:56px}
 .cookie-banner p{font-size:.8rem;color:rgba(255,255,255,.7);line-height:1.55;flex:1;min-width:240px;margin:0}
 .cookie-banner p a{color:var(--yellow);text-decoration:underline;text-underline-offset:2px}
 .cookie-actions{display:flex;gap:8px;flex-shrink:0}
@@ -1393,7 +1390,7 @@ body.has-anchor .cookie-banner{bottom:56px}
     <div class="info-grid">
       <div class="icard">
         <h3>Our Mission</h3>
-        <p>HoliKabHai.co.in is an independent reference guide for Holi festival dates, Holika Dahan muhurat timings, and regional celebration traditions across India, available in 5 Indian languages and updated annually against published Panchangs.</p>
+        <p>HoliKabHai.co.in is an independent reference guide for Holi festival dates, Holika Dahan muhurat timings, and regional celebration traditions across India, available in English, Hindi, and Bengali and updated annually against published Panchangs.</p>
       </div>
       <div class="icard">
         <h3>How We Calculate Dates</h3>
@@ -2081,7 +2078,7 @@ function populateCards(){
   }
 
   /* Highlight correct table row */
-  document.querySelectorAll('.htbl tbody tr:not(.infeed-ad-row)').forEach(tr=>{
+  document.querySelectorAll('.htbl tbody tr').forEach(tr=>{
     tr.classList.remove('hl');
     const badge=tr.querySelector('.ybadge');
     if(badge&&parseInt(badge.textContent)===next.y)tr.classList.add('hl');
