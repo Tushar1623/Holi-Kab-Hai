@@ -567,7 +567,7 @@ def render_post_page(post: dict, related: list, nav: dict, author: dict, lang_ov
       <nav aria-label="Breadcrumb" style="font-size:.86rem;color:var(--muted);margin-bottom:12px"><a href="/">Home</a> &rsaquo; <a href="/blog/">Blog</a> &rsaquo; <span>{group_name}</span></nav>
       <h1>{t_esc}</h1>
       <p class="meta"><strong>Topic:</strong> {group_name} &nbsp;|&nbsp; <strong>By:</strong> {html.escape(author["_display_name"])}</p>
-      <figure style="margin:14px 0 18px"><img src="/assets/og-holi-2027.jpg" width="1672" height="941" alt="{html.escape(post['title'], quote=True)}" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:12px;display:block"></figure>
+      <figure style="margin:14px 0 18px"><img src="/assets/og-holi-2027.jpg" width="1672" height="941" alt="{html.escape(post['title'], quote=True)}" loading="eager" fetchpriority="high" decoding="async" style="width:100%;height:auto;border-radius:12px;display:block"></figure>
       {post["body_html"]}
       {author_bio_html(author)}
       <div class="nav-cta">
@@ -678,7 +678,7 @@ def render_state_page(state_obj: dict, states_by_slug: dict, nav: dict, author: 
       <h1>{html.escape(state_obj['h1'])}</h1>
       <div class="meta">State: <strong>{html.escape(state_obj['state'])}</strong> · Anchor City: <strong>{html.escape(state_obj['anchor_city'])}</strong> ({coords_label}) · Local Name: <strong>{html.escape(state_obj['local_festival_name'])}</strong></div>
       <div class="status-box">{dates_summary}<br><strong>Public Holiday Status:</strong> {html.escape(state_obj['holiday_status'])}.</div>
-      <figure style="margin:14px 0 18px"><img src="/assets/og-holi-2027.jpg" width="1672" height="941" alt="{html.escape(state_obj['h1'], quote=True)}" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:12px;display:block"></figure>
+      <figure style="margin:14px 0 18px"><img src="/assets/og-holi-2027.jpg" width="1672" height="941" alt="{html.escape(state_obj['h1'], quote=True)}" loading="eager" fetchpriority="high" decoding="async" style="width:100%;height:auto;border-radius:12px;display:block"></figure>
       <h2>Key 2027 Observances in {html.escape(state_obj['state'])}</h2>
       <ul>{observances_html}</ul>
       <p>{html.escape(state_obj['calendar_note'])}</p>
@@ -1045,8 +1045,20 @@ def clean_pack_pages(generated_slugs: set[str], author: dict) -> int:
         if 'src="/assets/og-holi-2027.jpg"' not in txt2:
             m_h1 = re.search(r"<h1[^>]*>(.*?)</h1>", txt2, re.S | re.I)
             pack_alt = html.escape(re.sub(r"<[^>]+>", "", m_h1.group(1)).strip() if m_h1 else "Holi 2027 Guide", quote=True)
-            fig_html = f'<figure style="margin:14px 0 18px"><img src="/assets/og-holi-2027.jpg" width="1672" height="941" alt="{pack_alt}" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:12px;display:block"></figure>'
+            fig_html = f'<figure style="margin:14px 0 18px"><img src="/assets/og-holi-2027.jpg" width="1672" height="941" alt="{pack_alt}" loading="eager" fetchpriority="high" decoding="async" style="width:100%;height:auto;border-radius:12px;display:block"></figure>'
             txt2 = re.sub(r"(</h1>)", rf"\1\n      {fig_html}", txt2, count=1, flags=re.I)
+        else:
+            txt2 = txt2.replace(
+                'src="/assets/og-holi-2027.jpg" width="1672" height="941"',
+                'src="/assets/og-holi-2027.jpg" width="1672" height="941"',
+            )
+            txt2 = re.sub(
+                r'(<img\b[^>]*src="/assets/og-holi-2027\.jpg"[^>]*?)loading="lazy"([^>]*?>)',
+                r'\1loading="eager" fetchpriority="high"\2',
+                txt2,
+                count=1,
+                flags=re.I,
+            )
 
         if txt2 != txt:
             open(p, "w", encoding="utf-8").write(txt2)
