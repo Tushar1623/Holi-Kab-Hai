@@ -70,7 +70,7 @@ def main() -> int:
     ]
     for hf in html_files:
         txt = open(hf, "r", encoding="utf-8", errors="ignore").read()
-        for bad in forbidden_tokens:
+        for bad in forbidden_tokens + ["og-holi-2026"]:
             if bad.lower() in txt.lower():
                 errors.append(f"{os.path.relpath(hf, ROOT)} contains forbidden string {bad!r}")
         if 'class="topic-tag"' in txt:
@@ -192,8 +192,12 @@ def main() -> int:
     if any("/embed/" in l or "/data/" in l for l in locs) or f"{BASE_URL}/press/" not in locs:
         errors.append("sitemap.xml /embed/, /data/, or /press/ check failed")
     for l in locs:
-        if l.startswith(BASE_URL) and not os.path.exists(resolve_internal(l[len(BASE_URL):])):
-            errors.append(f"sitemap.xml broken URL: {l}")
+        if l.startswith(BASE_URL):
+            target = resolve_internal(l[len(BASE_URL):])
+            if not os.path.exists(target):
+                errors.append(f"sitemap.xml broken URL: {l}")
+            elif os.path.isfile(target) and "noindex" in open(target, "r", encoding="utf-8", errors="ignore").read().lower():
+                errors.append(f"sitemap.xml includes noindex URL: {l}")
 
     # 10. Check HOLI_SCHEDULE & tick() preserved + Point 2 factual & snippet regression guards
     if "function tick()" not in idx_txt or "const HOLI_SCHEDULE=" not in idx_txt:
@@ -231,6 +235,37 @@ def main() -> int:
         lt = open(os.path.join(ROOT, noindex_legal, "index.html"), "r", encoding="utf-8").read()
         if "noindex, follow" not in lt:
             errors.append(f"{noindex_legal}/index.html missing noindex, follow")
+
+    # 11. Rich Results required fields on Event (index.html) & Article (blog posts)
+    for sid, body in schema_tags:
+        parsed = json.loads(body)
+        items = parsed if isinstance(parsed, list) else [parsed]
+        for it in items:
+            if it.get("@type") == "Event":
+                for req_k in ("name", "description", "startDate", "endDate", "eventStatus", "eventAttendanceMode", "location", "image", "organizer"):
+                    if not it.get(req_k):
+                        errors.append(f"index.html #{sid} Event missing {req_k}")
+            elif it.get("@type") == "Organization":
+                if not it.get("logo") or not it.get("url"):
+                    errors.append(f"index.html #{sid} Organization missing logo or url")
+
+    sample_post_txt = open(os.path.join(ROOT, "blog", "holi-faq", "index.html"), "r", encoding="utf-8").read()
+    m_art = re.search(r'<script type="application/ld\+json">(.*?)</script>', sample_post_txt, re.S)
+    if not m_art:
+        errors.append("blog/holi-faq/index.html missing Article JSON-LD")
+    else:
+        art_obj = json.loads(m_art.group(1))
+        for req_k in ("headline", "datePublished", "dateModified", "image", "author", "publisher"):
+            if not art_obj.get(req_k):
+                errors.append(f"Article JSON-LD missing {req_k}")
+
+    # 12. Check zero stale 2026 hero/countdown/wish strings in T.* JS on index.html
+    m_tblock = re.search(r"const T=\{.*?\n\};", idx_txt, re.S)
+    if m_tblock:
+        tb = m_tblock.group(0)
+        for stale_t in ("होली कब है 2026", "হোলি ২০২৬ তারিখ", "होळी कधी आहे 2026", "હોળી ક્યારે છે 2026", "होली 2026 की", "होळी 2026 च्या"):
+            if stale_t in tb:
+                errors.append(f"index.html T.* JS still contains stale 2026 string: {stale_t}")
 
     m_og = re.search(r'property="og:image"[^>]*content="([^"]+)"', idx_txt)
     if m_og and not os.path.isfile(resolve_internal(m_og.group(1))):

@@ -49,24 +49,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://holikabhai.co.in/privacy-policy/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://holikabhai.co.in/terms-of-service/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://holikabhai.co.in/disclaimer/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
     <loc>https://holikabhai.co.in/blog/2027-mein-holi-kab-hai/</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>

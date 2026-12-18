@@ -1,9 +1,9 @@
 ---
-title: 2027 में होली कब है? पूरे साल का आसान गाइड
+title: "2027 Mein Holi Kab Hai? March 21 or 22 & Muhurat Guide"
 slug: 2027-mein-holi-kab-hai
 target_keyword: 2027 में होली कब है
 english_equivalent: when is holi in 2027
-meta_description: 2027 में होली कब है? होली की तारीख, होलिका दहन का दिन और तारीख हर साल क्यों बदलती है, इसका आसान और सटीक गाइड।
+meta_description: "2027 Mein Holi Kab Hai? Holika Dahan is Sunday, March 21 and Rangwali Holi is Monday, March 22, 2027. Check Bhadra Kaal, city timings & Hindi guide."
 author: [लेखक का नाम]
 last_updated: [तारीख]
 ---

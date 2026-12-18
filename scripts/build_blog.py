@@ -511,6 +511,9 @@ def article_jsonld(title: str, desc: str, url: str, author: dict) -> str:
         "@type": "Article",
         "headline": title,
         "description": desc,
+        "datePublished": "2026-12-18",
+        "dateModified": "2026-12-18",
+        "image": BASE_URL + "/assets/og-holi-2027.jpg",
         "mainEntityOfPage": url,
         "author": author_obj,
         "publisher": publisher_obj,
@@ -990,25 +993,33 @@ def inject_into_index(nav: dict, cities: list[dict]) -> None:
 
 def write_sitemap(all_blog_slugs: list[str]):
     today = datetime.date.today().isoformat()
-    urls = [
-        (f"{BASE_URL}/", "weekly", "1.0"),
-        (f"{BASE_URL}/hi/", "weekly", "0.9"),
-        (f"{BASE_URL}/bn/", "weekly", "0.9"),
-        (f"{BASE_URL}/hi/holi-kab-hai-2027/", "weekly", "0.9"),
-        (f"{BASE_URL}/blog/", "weekly", "0.8"),
-        (f"{BASE_URL}/press/", "monthly", "0.7"),
-        (f"{BASE_URL}/about/", "monthly", "0.5"),
-        (f"{BASE_URL}/contact/", "monthly", "0.5"),
-        (f"{BASE_URL}/privacy-policy/", "yearly", "0.3"),
-        (f"{BASE_URL}/terms-of-service/", "yearly", "0.3"),
-        (f"{BASE_URL}/disclaimer/", "yearly", "0.3"),
+    candidates = [
+        (f"{BASE_URL}/", os.path.join(ROOT, "index.html"), "weekly", "1.0"),
+        (f"{BASE_URL}/hi/", os.path.join(ROOT, "hi", "index.html"), "weekly", "0.9"),
+        (f"{BASE_URL}/bn/", os.path.join(ROOT, "bn", "index.html"), "weekly", "0.9"),
+        (f"{BASE_URL}/hi/holi-kab-hai-2027/", os.path.join(ROOT, "hi", "holi-kab-hai-2027", "index.html"), "weekly", "0.9"),
+        (f"{BASE_URL}/blog/", os.path.join(ROOT, "blog", "index.html"), "weekly", "0.8"),
+        (f"{BASE_URL}/press/", os.path.join(ROOT, "press", "index.html"), "monthly", "0.7"),
+        (f"{BASE_URL}/about/", os.path.join(ROOT, "about", "index.html"), "monthly", "0.5"),
+        (f"{BASE_URL}/contact/", os.path.join(ROOT, "contact", "index.html"), "monthly", "0.5"),
+        (f"{BASE_URL}/privacy-policy/", os.path.join(ROOT, "privacy-policy", "index.html"), "yearly", "0.3"),
+        (f"{BASE_URL}/terms-of-service/", os.path.join(ROOT, "terms-of-service", "index.html"), "yearly", "0.3"),
+        (f"{BASE_URL}/disclaimer/", os.path.join(ROOT, "disclaimer", "index.html"), "yearly", "0.3"),
     ]
-    seen = {u[0] for u in urls}
     for slug in sorted(set(all_blog_slugs)):
-        loc = f"{BASE_URL}/blog/{slug}/"
-        if loc not in seen:
-            seen.add(loc)
-            urls.append((loc, "monthly", "0.7"))
+        candidates.append((f"{BASE_URL}/blog/{slug}/", os.path.join(BLOG_OUT_DIR, slug, "index.html"), "monthly", "0.7"))
+
+    urls = []
+    seen = set()
+    for loc, file_path, freq, prio in candidates:
+        if loc in seen or not os.path.isfile(file_path):
+            continue
+        html_txt = open(file_path, "r", encoding="utf-8", errors="ignore").read()
+        if "noindex" in html_txt.lower():
+            continue
+        seen.add(loc)
+        urls.append((loc, freq, prio))
+
     items = "\n".join(
         f"  <url>\n    <loc>{loc}</loc>\n    <lastmod>{today}</lastmod>\n    <changefreq>{freq}</changefreq>\n    <priority>{prio}</priority>\n  </url>"
         for loc, freq, prio in urls
@@ -1092,8 +1103,8 @@ def main():
     with open(os.path.join(ROOT, "hi", "index.html"), "w", encoding="utf-8") as f:
         f.write(render_language_hub(
             "hi",
-            "होली 2027 हिंदी ब्लॉग और सभी गाइड — HoliKabHai",
-            "होली 2027 की सही तारीख, होलिका दहन मुहूर्त, भद्रा काल और सभी 20 हिंदी होली गाइड एक स्थान पर।",
+            "होली 2027 हिंदी ब्लॉग, मुहूर्त और सभी गाइड — HoliKabHai",
+            "होली 2027 की सही तारीख, होलिका दहन भद्रा काल, शहर-वार शुभ मुहूर्त, पूजा विधि और सभी 20 हिंदी होली गाइड एक स्थान पर पढ़ें।",
             "होली 2027: सभी हिंदी लेख और गाइड",
             "होलिका दहन रविवार 21 मार्च 2027 और रंगवाली होली सोमवार 22 मार्च 2027 को है। मुख्य हिंदी गाइड और सभी 20 हिंदी लेख नीचे पढ़ें।",
             hindi_posts,
@@ -1106,7 +1117,7 @@ def main():
         f.write(render_language_hub(
             "bn",
             "হোলি ও দোল ২০২৭: ২১ না ২২ মার্চ? বাংলা পঞ্জিকা ও মুহূর্ত",
-            "হোলি ২০২৭ এবং দোল পূর্ণিমার বাংলা পঞ্জিকা তথ্য, ভদ্রা কাল ও সমস্ত বাংলা গাইড।",
+            "হোলি ২০২৭ ও দোল পূর্ণিমার বাংলা পঞ্জিকা তারিখ, কলকাতা সূর্যোদয়-সূর্যাস্ত, ভদ্রা কাল, শুভ মুহূর্ত এবং ২০টি বাংলা হোলি গাইড পড়ুন।",
             "হোলি ও দোল পূর্ণিমা ২০২৭ (বাংলা গাইড)",
             "বাংলা পঞ্জিকার উদয়া তিথি অনুযায়ী দোল পূর্ণিমা ২১–২২ মার্চ ২০২৭-এর মধ্যে পড়ে; নীচে সমস্ত বাংলা গাইড দেখুন।",
             bengali_posts,
