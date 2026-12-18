@@ -410,6 +410,60 @@ def main() -> int:
             if ph in stxt:
                 errors.append(f"blog/{slug}/index.html contains placeholder {ph}")
 
+    # 16. Homepage factual, weekday, freshness & footer data-nosnippet guard
+    import datetime as _dt
+    idx_txt = open(os.path.join(ROOT, "index.html"), "r", encoding="utf-8").read()
+    for bad_pat, bad_lbl in [
+        (r"~4:00\s*PM", "~4:00 PM"),
+        (r"~6:00\s*PM", "~6:00 PM"),
+        (r"~6:30\s*PM", "~6:30 PM"),
+        (r"February\s+12[–-]13|Feb\s*12|Feb\s*13", "Feb 12/13"),
+        (r"Thu,\s*Mar(?:ch)?\s*9,\s*2028", "Thu, Mar(ch) 9, 2028"),
+        (r"Sat,\s*Mar\s*8,\s*202[678]", "Sat, Mar 8 (2026-2028)"),
+    ]:
+        if re.search(bad_pat, idx_txt, re.I):
+            errors.append(f"index.html contains stale/wrong date or timing: {bad_lbl}")
+    for req_pat in [
+        r"6:21\s*PM", r"4:13\s*PM", r"6:33\s*PM", r"8:55\s*PM",
+        r"1:26\s*AM", r"2:31\s*AM", r"4:20\s*AM", r"5:14\s*AM",
+        r"Mar(?:ch)?\s*15", r"Mar(?:ch)?\s*16", r"Mar(?:ch)?\s*17",
+        r"Mar(?:ch)?\s*4,\s*2026", r"Mar(?:ch)?\s*10,\s*2028", r"Mar(?:ch)?\s*11,\s*2028",
+        r"Drik Ganita", r"Dec 18, 2026", r'href="/about/"',
+    ]:
+        if not re.search(req_pat, idx_txt):
+            errors.append(f"index.html missing required verified fact/badge pattern: {req_pat}")
+
+    # Check data-nosnippet on div/span/section (never <footer>) on index.html and sampled blog page
+    sample_blog = os.path.join(ROOT, "blog", "braj-holi-guide", "index.html")
+    for p_check, lbl_check in [(idx_txt, "index.html"), (open(sample_blog, "r", encoding="utf-8").read(), "blog/braj-holi-guide/index.html")]:
+        if not re.search(r"<(?:div|span|section)\b[^>]*\bdata-nosnippet\b", p_check, re.I):
+            errors.append(f"{lbl_check} missing data-nosnippet on a div, span, or section")
+        if re.search(r"<footer\b[^>]*\bdata-nosnippet\b", p_check, re.I):
+            errors.append(f"{lbl_check} puts data-nosnippet directly on <footer> (unsupported by Google)")
+
+    # Validate HOLI_SCHEDULE and HTML table rows against Python datetime weekdays
+    sched_rows = re.findall(r"y:(\d{4}),rangwali:'(\d{4}-\d{2}-\d{2})',hd:'([^']+)',hdISO:'(\d{4}-\d{2}-\d{2})',label:'([^']+)'", idx_txt)
+    if len(sched_rows) < 21:
+        errors.append(f"HOLI_SCHEDULE has only {len(sched_rows)} rows (expected >= 21)")
+    for y, r_iso, hd_txt, hd_iso, lbl in sched_rows:
+        hd_dt, r_dt = _dt.date.fromisoformat(hd_iso), _dt.date.fromisoformat(r_iso)
+        if not hd_txt.startswith(hd_dt.strftime("%a")) or not lbl.endswith(r_dt.strftime("%a")):
+            errors.append(f"HOLI_SCHEDULE weekday mismatch {y}: {hd_iso}/{hd_txt} vs {r_iso}/{lbl}")
+    tbl_rows = re.findall(r'<tr>\s*<td><span class="ybadge">(\d{4})</span></td>\s*<td class="hdahan"><time datetime="(\d{4}-\d{2}-\d{2})">([^<]+)</time></td>\s*<td class="hrangwali"><time datetime="(\d{4}-\d{2}-\d{2})"><strong>([^<]+)</strong></time></td>\s*<td>([^<]+)</td>', idx_txt)
+    for y, d_iso, d_txt, h_iso, h_txt, wd_txt in tbl_rows:
+        d_dt, h_dt = _dt.date.fromisoformat(d_iso), _dt.date.fromisoformat(h_iso)
+        if not d_txt.startswith(d_dt.strftime("%a")) or not h_txt.startswith(h_dt.strftime("%a")) or wd_txt.strip() != h_dt.strftime("%A"):
+            errors.append(f"index.html table weekday mismatch {y}: {d_iso}/{d_txt} vs {h_iso}/{h_txt}/{wd_txt}")
+
+    # Legal noindex + robots.txt check
+    rob_txt = open(os.path.join(ROOT, "robots.txt"), "r", encoding="utf-8").read()
+    for lp in ("terms-of-service", "privacy-policy", "disclaimer"):
+        if re.search(rf"Disallow:\s*/{lp}", rob_txt, re.I):
+            errors.append(f"robots.txt must not disallow /{lp}/")
+        l_html = open(os.path.join(ROOT, lp, "index.html"), "r", encoding="utf-8").read()
+        if not re.search(r'<meta\s+name="robots"\s+content="noindex,\s*follow"', l_html, re.I):
+            errors.append(f"/{lp}/index.html missing noindex, follow")
+
     if errors:
         print("SEO VERIFICATION FAILED:")
         for e in errors:

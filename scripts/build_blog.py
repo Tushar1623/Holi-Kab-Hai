@@ -390,8 +390,8 @@ def render_footer_html(nav: dict) -> str:
     links = "\n".join(f'        <a href="{f["href"]}">{html.escape(f["label"])}</a>' for f in nav["footer"])
     return f"""  <footer>
     <div class="foot-wrap">
-      <div>© 2026–2027 HoliKabHai.co.in · Holika Dahan: 21 March 2027 | Holi: 22 March 2027</div>
-      <div class="foot-links">
+      <div data-nosnippet>© 2026–2027 HoliKabHai.co.in · Holika Dahan: 21 March 2027 | Holi: 22 March 2027</div>
+      <div class="foot-links" data-nosnippet>
 {links}
       </div>
     </div>
