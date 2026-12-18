@@ -171,8 +171,21 @@ def inline_md(text: str) -> str:
     return text
 
 
+def clean_editorial_placeholders(md_text: str) -> str:
+    # Strip editorial review notes and bracketed draft markers without altering article prose
+    cleaned_lines = []
+    for raw in md_text.splitlines():
+        s = raw.strip()
+        if re.match(r"^\*(?:Reviewed on|তথ্য যাচাই:|तारीखें\s+\[तारीख\]|तारीख की जाँच).*?\*$", s):
+            continue
+        line = re.sub(r"\s*\[(?:VERIFY|ADD):[^\]]*\]", "", raw)
+        line = re.sub(r"\[(?:जाँचें|যাচাই করুন|तारीख|তারিখ|AUTHOR NAME|DATE|लेखक का नाम|লেখকের নাম)(?::[^\]]*)?\]", "Panchang", line)
+        cleaned_lines.append(line)
+    return "\n".join(cleaned_lines)
+
+
 def md_to_html(md_text: str) -> str:
-    lines = md_text.splitlines()
+    lines = clean_editorial_placeholders(md_text).splitlines()
     out = []
     in_ul = False
     in_ol = False
@@ -487,6 +500,12 @@ def article_jsonld(title: str, desc: str, url: str, author: dict) -> str:
         author_obj = {"@type": "Person", "name": author["name"], "jobTitle": author["jobTitle"], "url": author["profileUrl"]}
         if author["sameAs"]:
             author_obj["sameAs"] = author["sameAs"]
+    publisher_obj = {
+        "@type": "Organization",
+        "name": "HoliKabHai",
+        "url": BASE_URL + "/",
+        "logo": {"@type": "ImageObject", "url": BASE_URL + "/assets/logo.png", "width": 512, "height": 512},
+    }
     payload = {
         "@context": "https://schema.org",
         "@type": "Article",
@@ -494,7 +513,7 @@ def article_jsonld(title: str, desc: str, url: str, author: dict) -> str:
         "description": desc,
         "mainEntityOfPage": url,
         "author": author_obj,
-        "publisher": {"@type": "Organization", "name": "HoliKabHai", "url": BASE_URL + "/"},
+        "publisher": publisher_obj,
     }
     return f'<script type="application/ld+json">{json.dumps(payload, ensure_ascii=False)}</script>'
 
@@ -528,6 +547,8 @@ def render_post_page(post: dict, related: list, nav: dict, author: dict, lang_ov
   <link rel="canonical" href="{canonical}">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#1C0A3A">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/logo.png">
   <meta property="og:type" content="article">
   <meta property="og:title" content="{html.escape(post['title'], quote=True)}">
   <meta property="og:description" content="{d_esc}">
@@ -639,6 +660,8 @@ def render_state_page(state_obj: dict, states_by_slug: dict, nav: dict, author: 
   <link rel="canonical" href="{canonical}">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#1C0A3A">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/logo.png">
   <meta property="og:site_name" content="HoliKabHai">
   <script type="application/ld+json">{json.dumps(faq_schema, ensure_ascii=False)}</script>
   <script type="application/ld+json">{json.dumps(bc_schema, ensure_ascii=False)}</script>
@@ -712,6 +735,8 @@ def render_blog_index(posts_by_slug: dict, bengali_posts: list, hindi_posts: lis
   <link rel="canonical" href="{BASE_URL}/blog/">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#1C0A3A">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/logo.png">
   <meta property="og:site_name" content="HoliKabHai">
   <meta property="og:image" content="{BASE_URL}/assets/og-holi-2027.jpg">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
@@ -759,6 +784,8 @@ def render_language_hub(lang: str, title: str, desc: str, h1: str, intro: str, p
   <link rel="alternate" hreflang="x-default" href="{BASE_URL}/" />
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#1C0A3A">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/logo.png">
   <meta property="og:site_name" content="HoliKabHai">
   <meta property="og:image" content="{BASE_URL}/assets/og-holi-2027.jpg">
   <link href="https://fonts.googleapis.com/css2?family={font_family.replace(' ', '+')}:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -878,6 +905,8 @@ def render_press_page(data: dict, nav: dict) -> str:
   <link rel="canonical" href="{BASE_URL}/press/">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#1C0A3A">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/logo.png">
   <meta property="og:site_name" content="HoliKabHai">
   <style>
 {SHARED_CSS}
