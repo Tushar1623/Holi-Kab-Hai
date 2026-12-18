@@ -97,7 +97,7 @@ def main() -> int:
         os.path.join(ROOT, "index.html"),
         os.path.join(ROOT, "blog", "index.html"),
         os.path.join(ROOT, "blog", "holi-faq", "index.html"),
-        os.path.join(ROOT, "blog", "holi-2027-kab-hai", "index.html"),
+        os.path.join(ROOT, "hi", "holi-kab-hai-2027", "index.html"),
         os.path.join(ROOT, "blog", "holi-kobe-2027", "index.html"),
     ):
         txt = open(hf, "r", encoding="utf-8").read()

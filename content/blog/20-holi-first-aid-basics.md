@@ -1,10 +1,10 @@
 ---
-title: Holi First Aid Basics: What to Do for Common Holi Injuries
+title: "Holi First Aid Basics: Quick Care for Common Mishaps"
 slug: holi-first-aid-basics
 target_keyword: holi first aid
-meta_description: Holi first aid basics for common problems: eye irritation, skin reactions, cuts, heat tiredness, and when to call for emergency help.
-author: [AUTHOR NAME]
-last_updated: [DATE]
+meta_description: "Be prepared on Holi 2027 with essential first-aid steps for eye irritation, skin rashes, slips on wet floors, minor burns from Holika Dahan, and dehydration."
+author: "Tushar Shaw"
+last_updated: "2026-12-18"
 ---
 
 # Holi First Aid Basics: What to Do for Common Holi Injuries
@@ -48,3 +48,35 @@ If someone has swelling of the face, lips or throat, trouble breathing or wheezi
 In India, call 112 for emergency services. Check your local emergency number before the day.
 
 *Reviewed on [DATE].*
+
+## Quick Holi 2027 First-Aid Reference Table
+
+Keeping a small first-aid pouch near your courtyard on **21–22 March 2027** turns minor accidents into quick fixes:
+
+| Situation | Immediate First Aid | When to Seek Medical Help |
+| :--- | :--- | :--- |
+| **Colour in eyes** | Flush gently with clean drinking water or sterile saline for 10–15 minutes; do not rub | Persistent redness, pain, or blurred vision after 30 minutes |
+| **Skin itching / rash** | Wash gently with cool water + mild soap; apply plain calamine or cold compress | Spreading hives, blistering, or facial swelling |
+| **Slip or sprain on wet floor** | Rest, elevate the limb, apply an ice pack wrapped in cloth for 15 minutes | Inability to bear weight or visible joint swelling |
+| **Minor *Holika Dahan* spark burn** | Hold under cool (not ice-cold) running water for 10–15 minutes; cover loosely | Blisters larger than a coin, or burns on face/hands |
+| **Sun fatigue / dehydration** | Move to shade, loosen tight clothes, sip ORS or salted lemon water slowly | Dizziness, confusion, or fainting |
+
+## 6 Items for Your Home Holi First-Aid Kit
+
+1. **Sterile saline eye-wash pods** (or sealed bottles of clean drinking water)
+2. **Antiseptic liquid & waterproof bandages** for minor scrapes
+3. **Instant cold pack or ice bag** for sprains and bumps
+4. **Oral Rehydration Salts (ORS)** packets for warm afternoon play
+5. **Calamine lotion or pure aloe gel** for mild sun or colour irritation
+6. **Non-stick sterile gauze pads** for accidental bonfire sparks
+
+## Frequently Asked Questions
+
+### Should I apply butter or toothpaste to a minor Holika Dahan burn?
+No—butter and toothpaste trap heat and bacteria. Cool the burn under clean running tap water for 10–15 minutes instead.
+
+### What should I do if someone swallows a small amount of herbal *gulal*?
+Rinse the mouth thoroughly with clean water and drink plain water; if symptoms like nausea, throat pain, or vomiting occur, seek medical care with the colour packet on hand.
+
+### How can we prevent slips during wet Holi play?
+Lay coir mats on smooth marble steps, wear grippy rubber sandals, and keep indoor hallways dry.

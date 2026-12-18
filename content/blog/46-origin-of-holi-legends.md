@@ -1,10 +1,10 @@
 ---
-title: The Origin of Holi: Legends, Stories and How the Festival Began
+title: "Origin of Holi: Legends, History & Ancient Roots"
 slug: origin-of-holi-legends
 target_keyword: origin of holi
-meta_description: The origin of Holi explained through its main legends: Prahlad and Holika, Kamadeva, Putana and Radha Krishna, with a note on how stories vary.
-author: [AUTHOR NAME]
-last_updated: [DATE]
+meta_description: "Explore all major legends behind Holi—Prahlad and Holika, Radha-Krishna in Braj, Shiva and Kamadeva, Dhundhi, plus ancient Vedic Holaka references."
+author: "Tushar Shaw"
+last_updated: "2026-12-18"
 ---
 
 # The Origin of Holi: Legends, Stories and How the Festival Began
@@ -40,3 +40,31 @@ Holi has been celebrated for many centuries, and its stories were shared orally 
 Whichever story you prefer, the festival today combines bonfires, colour play, music and sweets. It is a time to celebrate spring, forgive and enjoy friendship.
 
 *Reviewed on [DATE].*
+
+## Comparing the Four Main Legends Behind Holi
+
+Holi's richness comes from the way multiple regional stories and ancient seasonal rites converged onto a single full-moon festival:
+
+| Legend / Tradition | Key Figures | Region Most Prominent | Core Lesson |
+| :--- | :--- | :--- | :--- |
+| **Holika Dahan** | Prahlad, Hiranyakashipu, Holika, Narasimha | Pan-India (especially North & West) | Steadfast devotion and truth outlast tyranny |
+| **Braj *Leela*** | Radha, Krishna, *Gopis* of Barsana | Mathura, Vrindavan, Barsana | Playful love dissolves social distance |
+| **Kama Dahanam** | Lord Shiva, Parvati, Kamadeva | Tamil Nadu, Karnataka, parts of Andhra | Self-discipline balanced with devotion |
+| **Dhundhi Legend** | King Raghu & village children | Local folk traditions in North India | Community noise and unity drive away fear |
+
+## Historical & Literary Evidence
+
+1. **Ancient Sanskrit texts:** Early references to *Holaka* appear in the *Jaiminiya Purva Mimamsa Sutras* and *Kathaka Grihya Sutra* as a spring grain-offering rite.
+2. **Classical Sanskrit drama:** King Harsha's 7th-century play *Ratnavali* vividly describes citizens sprinkling coloured water from bamboo *pichkaris* during the spring festival (*Vasantotsava*).
+3. **Temple & court art:** Medieval sculptures at Hampi and Pahari/Mughal miniature paintings depict royals and villagers alike celebrating with *abir* and *gulal*.
+
+## Frequently Asked Questions
+
+### Which legend is celebrated on the night before Rangwali Holi?
+The **Prahlad and Holika** legend is observed on **Holika Dahan** (**Sunday, 21 March 2027**), while South Indian *Kama Dahanam* also recalls Shiva and Kamadeva on Phalguna Purnima.
+
+### Was Holi always called "Holi" in ancient India?
+In early Sanskrit works it was often grouped under **Vasantotsava** (Spring Festival) or **Holaka** before "Holi" became standard in medieval Hindi and regional poetry.
+
+### Why do Braj temples celebrate Holi for weeks instead of one day?
+Braj traditions connect the entire 40-day period from *Basant Panchami* to *Phalguna Purnima* with Krishna's childhood stories across Mathura, Vrindavan, Barsana, and Gokul.

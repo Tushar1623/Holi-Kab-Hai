@@ -25,7 +25,7 @@ RANGWALI_HOLI_DATE = datetime.date(2027, 3, 22)
 CITIES_2027 = [
     {"city": "Delhi", "lat": 28.6139, "lon": 77.2090, "festival": "Rangwali Holi", "guide": "/blog/holi-faq/"},
     {"city": "Mumbai", "lat": 19.0760, "lon": 72.8777, "festival": "Rangwali Holi (Dhulivandan)", "guide": "/blog/holi-2027-date-maharashtra/"},
-    {"city": "Kolkata", "lat": 22.5726, "lon": 88.3639, "festival": "Dol Purnima / Dol Jatra", "guide": "/blog/holi-in-kolkata/"},
+    {"city": "Kolkata", "lat": 22.5726, "lon": 88.3639, "festival": "Dol Purnima / Dol Jatra", "guide": "/blog/dol-jatra-2027-west-bengal/"},
     {"city": "Bengaluru", "lat": 12.9716, "lon": 77.5946, "festival": "Rangwali Holi", "guide": "/blog/holi-faq/"},
     {"city": "Chennai", "lat": 13.0827, "lon": 80.2707, "festival": "Rangwali Holi / Kaman Pandigai", "guide": "/blog/holi-faq/"},
     {"city": "Hyderabad", "lat": 17.3850, "lon": 78.4867, "festival": "Rangwali Holi", "guide": "/blog/holi-faq/"},

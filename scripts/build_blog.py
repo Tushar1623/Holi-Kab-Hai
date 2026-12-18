@@ -82,7 +82,6 @@ TOPIC_GROUPS = {
         "yaoshang-manipur",
         "holi-in-punjab",
         "holi-in-rajasthan",
-        "holi-in-kolkata",
         "holi-in-bengal-vs-north-india",
     ],
     "Student Essays, Speeches & Creative": [
@@ -101,22 +100,17 @@ BENGALI_GROUPS = {
         "holi-kobe-2027",
         "2027-saale-holi-kobe",
         "holi-calendar-2027",
-        "holi-2027-din-tarikh",
-        "holi-kobe-hobe-2027",
         "holi-kokhon-hoy",
     ],
     "Holika Dahan, Purnima & Tithi": [
         "holika-dahan-2027",
         "holika-dahan-2027-shubho-muhurto",
         "holi-tithi-2027",
-        "purnima-tithi-2027",
         "dol-purnima-2027",
     ],
     "Bengal Traditions & Holidays": [
         "dol-jatra-2027",
         "basanta-utsav-2027",
-        "holi-2027-paschimbanga",
-        "kolkata-holi-2027",
         "holi-chhuti-2027",
     ],
     "Culture, Skin Care & Safety": [
@@ -131,20 +125,16 @@ BENGALI_SLUG_TO_GROUP = {slug: grp for grp, slugs in BENGALI_GROUPS.items() for 
 
 HINDI_GROUPS = {
     "Date & Calendar": [
-        "holi-2027-kab-hai",
         "2027-mein-holi-kab-hai",
         "holi-2027-calendar",
         "march-2027-holi",
-        "holi-2027-din-aur-tarikh",
         "holi-kab-hoti-hai",
         "holi-tarikh-kaise-tay-hoti-hai",
     ],
     "Holika Dahan, Purnima & Tithi": [
         "holika-dahan-2027-kab-hai",
         "holika-dahan-2027-muhurat",
-        "holika-dahan-2027-samay",
         "holi-2027-tithi",
-        "holi-purnima-2027",
     ],
     "States, Holidays & Traditions": [
         "holi-2027-chhuti",
