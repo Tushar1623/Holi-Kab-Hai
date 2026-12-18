@@ -6,6 +6,7 @@ Pure Python stdlib only.
 """
 import datetime
 import html as html_lib
+import json
 import re
 import sys
 import xml.etree.ElementTree as ET
@@ -118,7 +119,28 @@ def main() -> int:
         if hi_hub["h1"] == hi_spoke["h1"]:
             errors.append("/hi/index.html and /hi/holi-kab-hai-2027/ share identical <h1>")
 
-    # 7. Sitemap URLs exist on disk & include Hinglish guide
+    # 7. Muhurat regression guard: all 14 cities >= 18:21 IST on 2027-03-21 (Kolkata starts 6:21 PM IST)
+    idx_txt = pages["index.html"]["txt"]
+    m_cd = re.search(r'<script[^>]*id="city-timings-data"[^>]*>(.*?)</script>', idx_txt, re.S | re.I)
+    if not m_cd:
+        errors.append("index.html missing #city-timings-data JSON")
+    else:
+        cities = json.loads(m_cd.group(1))
+        if len(cities) != 14:
+            errors.append(f"Expected 14 cities in #city-timings-data, got {len(cities)}")
+        for c in cities:
+            pr = c.get("mar21_pradosh", "")
+            m_st = re.match(r"(\d{1,2}:\d{2}\s+[AP]M)\s+IST", pr)
+            if not m_st:
+                errors.append(f"City {c.get('city')} unparseable mar21_pradosh: {pr!r}")
+                continue
+            dt_st = datetime.datetime.strptime(m_st.group(1), "%I:%M %p")
+            if (dt_st.hour, dt_st.minute) < (18, 21):
+                errors.append(f"City {c.get('city')} mar21_pradosh starts before 6:21 PM IST: {pr}")
+            if c.get("city") == "Kolkata" and not pr.startswith("6:21 PM IST"):
+                errors.append(f"Kolkata mar21_pradosh must start at 6:21 PM IST, got {pr!r}")
+
+    # 8. Sitemap URLs exist on disk & include Hinglish guide
     sm = ET.parse(ROOT / "sitemap.xml")
     ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     locs = [el.text.strip() for el in sm.findall(".//sm:loc", ns) if el.text]

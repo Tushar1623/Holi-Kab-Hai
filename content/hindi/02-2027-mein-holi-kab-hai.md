@@ -33,7 +33,7 @@ Kuch traditional sunrise-based (Pratipada Udaya Tithi) calendars **Tuesday, Marc
 - **Bhadra Mukha (Strictly Avoid):** Raat **2:31 AM se 4:20 AM IST** (March 22) — is samay Holika Dahan bilkul nahi kiya jata.
 - **Bhadra Punchha & After-Bhadra:** Bhadra Punchha **1:26 AM – 2:31 AM IST** aur New Delhi after-Bhadra window **5:14 AM – 6:23 AM IST** (March 22) hai.
 
-Har shahar mein sunset aur sunrise thoda alag hota hai, isliye apne shahar ke exact timing ke liye hamara [City-Wise Holika Dahan 2027 Muhurat Guide](/blog/holika-dahan-2027-muhurat-timings/) ya [English Homepage (/)](/) par 14-city Quick-Check widget zaroor dekhein.
+Har shahar mein sunset aur sunrise thoda alag hota hai—eastern cities jaise Kolkata (sunset 5:47 PM IST) mein bhi Holika Dahan Muhurat **6:21 PM IST** par Purnima shuru hone ke baad hi start hota hai (`6:21 PM – 8:10/8:11 PM IST`). Apne shahar ke exact timing ke liye hamara [City-Wise Holika Dahan 2027 Muhurat Guide](/blog/holika-dahan-2027-muhurat-timings/) ya [English Homepage (/)](/) par 14-city Quick-Check widget zaroor dekhein.
 
 ## Bank, School & Office Holiday Status (March 22, 2027)
 
