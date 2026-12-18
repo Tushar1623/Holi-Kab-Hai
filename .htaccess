@@ -4,21 +4,21 @@ RewriteEngine On
 RewriteCond %{HTTPS} !=on [OR]
 RewriteCond %{HTTP_HOST} ^www\.holikabhai\.co\.in$ [NC]
 RewriteRule ^ https://holikabhai.co.in%{REQUEST_URI} [L,R=301]
+
+# Consolidated thin/duplicate blog redirects (301)
+RewriteRule ^blog/holi-2027-kab-hai/?$ https://holikabhai.co.in/hi/holi-kab-hai-2027/ [R=301,L]
+RewriteRule ^blog/holika-dahan-2027-samay/?$ https://holikabhai.co.in/blog/holika-dahan-2027-muhurat/ [R=301,L]
+RewriteRule ^blog/holi-2027-din-aur-tarikh/?$ https://holikabhai.co.in/blog/holi-2027-calendar/ [R=301,L]
+RewriteRule ^blog/holi-purnima-2027/?$ https://holikabhai.co.in/blog/holi-2027-tithi/ [R=301,L]
+RewriteRule ^blog/holi-kobe-hobe-2027/?$ https://holikabhai.co.in/blog/holi-kobe-2027/ [R=301,L]
+RewriteRule ^blog/holi-2027-din-tarikh/?$ https://holikabhai.co.in/blog/holi-calendar-2027/ [R=301,L]
+RewriteRule ^blog/purnima-tithi-2027/?$ https://holikabhai.co.in/blog/holi-tithi-2027/ [R=301,L]
+RewriteRule ^blog/holi-2027-paschimbanga/?$ https://holikabhai.co.in/blog/dol-jatra-2027/ [R=301,L]
+RewriteRule ^blog/kolkata-holi-2027/?$ https://holikabhai.co.in/blog/dol-jatra-2027/ [R=301,L]
+RewriteRule ^blog/holi-in-kolkata/?$ https://holikabhai.co.in/blog/dol-jatra-2027-west-bengal/ [R=301,L]
 </IfModule>
 
 ErrorDocument 404 /404.html
-
-# Consolidated thin/duplicate blog redirects (301)
-Redirect 301 /blog/holi-2027-kab-hai/ https://holikabhai.co.in/hi/holi-kab-hai-2027/
-Redirect 301 /blog/holika-dahan-2027-samay/ https://holikabhai.co.in/blog/holika-dahan-2027-muhurat/
-Redirect 301 /blog/holi-2027-din-aur-tarikh/ https://holikabhai.co.in/blog/holi-2027-calendar/
-Redirect 301 /blog/holi-purnima-2027/ https://holikabhai.co.in/blog/holi-2027-tithi/
-Redirect 301 /blog/holi-kobe-hobe-2027/ https://holikabhai.co.in/blog/holi-kobe-2027/
-Redirect 301 /blog/holi-2027-din-tarikh/ https://holikabhai.co.in/blog/holi-calendar-2027/
-Redirect 301 /blog/purnima-tithi-2027/ https://holikabhai.co.in/blog/holi-tithi-2027/
-Redirect 301 /blog/holi-2027-paschimbanga/ https://holikabhai.co.in/blog/dol-jatra-2027/
-Redirect 301 /blog/kolkata-holi-2027/ https://holikabhai.co.in/blog/dol-jatra-2027/
-Redirect 301 /blog/holi-in-kolkata/ https://holikabhai.co.in/blog/dol-jatra-2027-west-bengal/
 
 <IfModule mod_headers.c>
   Header always set X-Content-Type-Options "nosniff"

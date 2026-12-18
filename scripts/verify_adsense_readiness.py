@@ -145,15 +145,20 @@ def main() -> int:
     ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     urls = [el.text.strip() for el in tree.findall(".//sm:loc", ns) if el.text]
 
-    # Parse .htaccess Redirect 301
+    # Parse .htaccess Redirect 301 and mod_rewrite 301 RewriteRule
     redirects = {}
     if HTACCESS.exists():
         for line in HTACCESS.read_text(encoding="utf-8").splitlines():
             m = re.match(r"^\s*Redirect\s+301\s+(\S+)\s+(\S+)", line)
             if m:
-                src = m.group(1)
-                dst = m.group(2)
-                redirects[src] = dst
+                redirects[m.group(1)] = m.group(2)
+                continue
+            mr = re.match(r"^\s*RewriteRule\s+\^([^?\s]+?)(?:/\?)?\$\s+(https://\S+)\s+\[[^\]]*R=301", line)
+            if mr:
+                src = "/" + mr.group(1).lstrip("/")
+                if not src.endswith("/"):
+                    src += "/"
+                redirects[src] = mr.group(2)
 
     # Check 301 targets & chains
     for src, dst in redirects.items():
