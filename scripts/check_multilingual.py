@@ -168,6 +168,41 @@ def main() -> int:
         if not fp.is_file():
             errors.append(f"Sitemap URL missing on disk: {loc} -> {fp}")
 
+    # 9. Solution 3: Reciprocal EN<->HI pairs, nav pills & <=60 char HI titles
+    en_hi_pairs = {
+        "/blog/holika-dahan-2027-muhurat-timings/": "/blog/holika-dahan-2027-muhurat/",
+        "/blog/holika-dahan-puja-vidhi/": "/blog/holika-dahan-2027-kab-hai/",
+        "/blog/holashtak-2027-dates-rules/": "/blog/holashtak-2027-hindi/",
+        "/blog/holi-2027-holiday-list/": "/blog/holi-2027-chhuti/",
+    }
+    if 'href="/hi/"' not in idx_txt or "हिंदी में पढ़ें" not in idx_txt:
+        errors.append("index.html missing 'हिंदी में पढ़ें' nav link to /hi/")
+    for en_p, hi_p in en_hi_pairs.items():
+        en_f, hi_f = url_to_file(en_p), url_to_file(hi_p)
+        if not en_f.is_file() or not hi_f.is_file():
+            errors.append(f"Missing paired file for {en_p} <-> {hi_p}")
+            continue
+        en_m, hi_m = parse_meta(en_f), parse_meta(hi_f)
+        if en_m["lang"] != "en-IN":
+            errors.append(f"{en_p}: expected lang='en-IN', got {en_m['lang']!r}")
+        if hi_m["lang"] != "hi":
+            errors.append(f"{hi_p}: expected lang='hi', got {hi_m['lang']!r}")
+        if len(hi_m["title"]) > 60:
+            errors.append(f"{hi_p}: HI <title> exceeds 60 chars ({len(hi_m['title'])}): {hi_m['title']}")
+        exp_pair_hl = {
+            "en": f"{BASE_URL}{en_p}",
+            "hi": f"{BASE_URL}{hi_p}",
+            "x-default": f"{BASE_URL}{en_p}",
+        }
+        if en_m["hreflangs"] != exp_pair_hl:
+            errors.append(f"{en_p}: hreflang mismatch {en_m['hreflangs']} != {exp_pair_hl}")
+        if hi_m["hreflangs"] != exp_pair_hl:
+            errors.append(f"{hi_p}: hreflang mismatch {hi_m['hreflangs']} != {exp_pair_hl}")
+        if f'href="{hi_p}"' not in en_m["txt"] or "हिंदी में पढ़ें" not in en_m["txt"]:
+            errors.append(f"{en_p}: missing 'हिंदी में पढ़ें' link to {hi_p}")
+        if f'href="{en_p}"' not in hi_m["txt"] or "Read in English" not in hi_m["txt"]:
+            errors.append(f"{hi_p}: missing 'Read in English' link to {en_p}")
+
     if errors:
         print("MULTILINGUAL CHECK FAILED:")
         for e in errors:
