@@ -503,7 +503,12 @@ def article_jsonld(title: str, desc: str, url: str, author: dict) -> str:
         "description": desc,
         "datePublished": "2026-12-18",
         "dateModified": "2026-12-18",
-        "image": BASE_URL + "/assets/og-holi-2027.jpg",
+        "image": {
+            "@type": "ImageObject",
+            "url": BASE_URL + "/assets/og-holi-2027.jpg",
+            "width": 1672,
+            "height": 941,
+        },
         "mainEntityOfPage": url,
         "author": author_obj,
         "publisher": publisher_obj,
@@ -562,6 +567,7 @@ def render_post_page(post: dict, related: list, nav: dict, author: dict, lang_ov
       <nav aria-label="Breadcrumb" style="font-size:.86rem;color:var(--muted);margin-bottom:12px"><a href="/">Home</a> &rsaquo; <a href="/blog/">Blog</a> &rsaquo; <span>{group_name}</span></nav>
       <h1>{t_esc}</h1>
       <p class="meta"><strong>Topic:</strong> {group_name} &nbsp;|&nbsp; <strong>By:</strong> {html.escape(author["_display_name"])}</p>
+      <figure style="margin:14px 0 18px"><img src="/assets/og-holi-2027.jpg" width="1672" height="941" alt="{html.escape(post['title'], quote=True)}" loading="eager" fetchpriority="high" decoding="async" style="width:100%;height:auto;border-radius:12px;display:block"></figure>
       {post["body_html"]}
       {author_bio_html(author)}
       <div class="nav-cta">
@@ -672,6 +678,7 @@ def render_state_page(state_obj: dict, states_by_slug: dict, nav: dict, author: 
       <h1>{html.escape(state_obj['h1'])}</h1>
       <div class="meta">State: <strong>{html.escape(state_obj['state'])}</strong> · Anchor City: <strong>{html.escape(state_obj['anchor_city'])}</strong> ({coords_label}) · Local Name: <strong>{html.escape(state_obj['local_festival_name'])}</strong></div>
       <div class="status-box">{dates_summary}<br><strong>Public Holiday Status:</strong> {html.escape(state_obj['holiday_status'])}.</div>
+      <figure style="margin:14px 0 18px"><img src="/assets/og-holi-2027.jpg" width="1672" height="941" alt="{html.escape(state_obj['h1'], quote=True)}" loading="eager" fetchpriority="high" decoding="async" style="width:100%;height:auto;border-radius:12px;display:block"></figure>
       <h2>Key 2027 Observances in {html.escape(state_obj['state'])}</h2>
       <ul>{observances_html}</ul>
       <p>{html.escape(state_obj['calendar_note'])}</p>
@@ -763,6 +770,38 @@ def render_language_hub(lang: str, title: str, desc: str, h1: str, intro: str, p
     for p in posts:
         cards.append(f'<a class="rel-card" href="/blog/{p["slug"]}/"><strong>{html.escape(p["title"])}</strong><span>{html.escape(p["meta_description"])}</span></a>')
     font_family = "Noto Sans Devanagari" if lang == "hi" else "Noto Sans Bengali"
+    img_alt = (
+        "होली 2027: 21 मार्च होलिका दहन और 22 मार्च रंगवाली होली हिंदी गाइड"
+        if lang == "hi"
+        else "দোল পূর্ণিমা ও হোলি ২০২৭: ২১ মার্চ ন্যাড়াপোড়া ও ২২ মার্চ দোলযাত্রা গাইড"
+    )
+    if lang == "hi":
+        summary_tbl = (
+            '<div class="tbl-scroll" style="margin:14px 0 16px"><table aria-label="होली 2027 मुख्य तिथियाँ">'
+            '<thead><tr><th scope="col">पर्व</th><th scope="col">तिथि (2027)</th><th scope="col">दिन</th><th scope="col">मुख्य समय</th></tr></thead>'
+            '<tbody>'
+            '<tr><td><strong>होलिका दहन</strong></td><td>21 मार्च 2027</td><td>रविवार</td><td>दिल्ली प्रदोष 6:33–8:55 PM IST; भद्रा समाप्ति 5:14 AM</td></tr>'
+            '<tr><td><strong>रंगवाली होली (धुलंडी)</strong></td><td>22 मार्च 2027</td><td>सोमवार</td><td>मुख्य रंगोत्सव (<a href="/blog/why-some-calendars-say-holi-23-march-2027/">22 बनाम 23 मार्च?</a>)</td></tr>'
+            '</tbody></table></div>'
+        )
+    else:
+        summary_tbl = (
+            '<div class="tbl-scroll" style="margin:14px 0 16px"><table aria-label="দোল ও হোলি ২০২৭ মূল তারিখ">'
+            '<thead><tr><th scope="col">উৎসব</th><th scope="col">তারিখ (২০২৭)</th><th scope="col">বার</th><th scope="col">মূল তথ্য</th></tr></thead>'
+            '<tbody>'
+            '<tr><td><strong>হোলিকা দহন / ন্যাড়াপোড়া</strong></td><td>২১ মার্চ ২০২৭</td><td>রবিবার</td><td>সন্ধ্যায় প্রদোষ কাল; ভদ্রা শেষ ভোর ৫:১৪ AM</td></tr>'
+            '<tr><td><strong>দোল পূর্ণিমা / দোলযাত্রা</strong></td><td>২২ মার্চ ২০২৭</td><td>সোমবার</td><td>৭ চৈত্র ১৪৩৩ (<a href="/blog/dol-jatra-2027-west-bengal/">পশ্চিমবঙ্গ গাইড</a>)</td></tr>'
+            '</tbody></table></div>'
+        )
+    webpage_ld = json.dumps({
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "@id": canonical + "#webpage",
+        "url": canonical,
+        "name": title,
+        "primaryImageOfPage": {"@type": "ImageObject", "url": BASE_URL + "/assets/og-holi-2027.jpg", "width": 1672, "height": 941},
+        "image": {"@type": "ImageObject", "url": BASE_URL + "/assets/og-holi-2027.jpg", "width": 1672, "height": 941},
+    }, ensure_ascii=False)
     return f"""<!DOCTYPE html>
 <html lang="{lang}" dir="ltr">
 <head>
@@ -781,6 +820,7 @@ def render_language_hub(lang: str, title: str, desc: str, h1: str, intro: str, p
   <link rel="apple-touch-icon" href="/assets/logo.png">
   <meta property="og:site_name" content="HoliKabHai">
   <meta property="og:image" content="{BASE_URL}/assets/og-holi-2027.jpg">
+  <script type="application/ld+json">{webpage_ld}</script>
   <link href="https://fonts.googleapis.com/css2?family={font_family.replace(' ', '+')}:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
 {SHARED_CSS}
@@ -797,6 +837,8 @@ def render_language_hub(lang: str, title: str, desc: str, h1: str, intro: str, p
         <a class="btn-pill" href="/">English Holi 2027 Guide</a>
         <a class="btn-pill" href="/blog/2027-mein-holi-kab-hai/">2027 Mein Holi Kab Hai? (Hinglish)</a>
       </div>
+      {summary_tbl}
+      <figure style="margin:14px 0 0"><img src="/assets/og-holi-2027.jpg" width="1672" height="941" alt="{html.escape(img_alt, quote=True)}" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:12px;display:block"></figure>
     </div>
     <section class="card">
       <div class="blog-list">{"".join(cards)}</div>
@@ -986,11 +1028,37 @@ def clean_pack_pages(generated_slugs: set[str], author: dict) -> int:
                             "height": 512,
                         }
                         changed = True
+                    img_obj = it.get("image")
+                    if not isinstance(img_obj, dict) or img_obj.get("width") != 1672 or img_obj.get("height") != 941:
+                        it["image"] = {
+                            "@type": "ImageObject",
+                            "url": f"{BASE_URL}/assets/og-holi-2027.jpg",
+                            "width": 1672,
+                            "height": 941,
+                        }
+                        changed = True
             if not changed:
                 return m.group(0)
             return f'<script type="application/ld+json">{json.dumps(obj, ensure_ascii=False)}</script>'
 
         txt2 = re.sub(r'<script type="application/ld\+json">(.*?)</script>', _fix_pack_ld, txt2, flags=re.S)
+        if 'src="/assets/og-holi-2027.jpg"' not in txt2:
+            m_h1 = re.search(r"<h1[^>]*>(.*?)</h1>", txt2, re.S | re.I)
+            pack_alt = html.escape(re.sub(r"<[^>]+>", "", m_h1.group(1)).strip() if m_h1 else "Holi 2027 Guide", quote=True)
+            fig_html = f'<figure style="margin:14px 0 18px"><img src="/assets/og-holi-2027.jpg" width="1672" height="941" alt="{pack_alt}" loading="eager" fetchpriority="high" decoding="async" style="width:100%;height:auto;border-radius:12px;display:block"></figure>'
+            txt2 = re.sub(r"(</h1>)", rf"\1\n      {fig_html}", txt2, count=1, flags=re.I)
+        else:
+            txt2 = txt2.replace(
+                'src="/assets/og-holi-2027.jpg" width="1672" height="941"',
+                'src="/assets/og-holi-2027.jpg" width="1672" height="941"',
+            )
+            txt2 = re.sub(
+                r'(<img\b[^>]*src="/assets/og-holi-2027\.jpg"[^>]*?)loading="lazy"([^>]*?>)',
+                r'\1loading="eager" fetchpriority="high"\2',
+                txt2,
+                count=1,
+                flags=re.I,
+            )
 
         if txt2 != txt:
             open(p, "w", encoding="utf-8").write(txt2)

@@ -201,9 +201,9 @@ def check_js_dom_safety(html_text: str, all_ids: set[str]) -> list[str]:
 
 
 def check_fragment_links(html_text: str, all_ids: set[str]) -> tuple[int, list[str]]:
-    # Strip <script> and <style> before scanning href="#..."
+    # Strip <script> and <style> before scanning href="#..." and href="/#..."
     cleaned = re.sub(r"<(?:script|style)\b[^>]*>.*?</(?:script|style)>", " ", html_text, flags=re.S | re.I)
-    frags = re.findall(r'\bhref\s*=\s*["\']#([^"\']+)["\']', cleaned, re.I)
+    frags = re.findall(r'\bhref\s*=\s*["\']/?#([^"\']+)["\']', cleaned, re.I)
     broken = sorted({f for f in frags if f not in all_ids})
     return len(frags), broken
 
