@@ -1131,6 +1131,19 @@ def clean_pack_pages(generated_slugs: set[str], author: dict) -> int:
             txt2 = re.sub(r'<meta\s+property="og:title"\s+content="[^"]*"\s*/?>', f'<meta property="og:title" content="{new_t}" />', txt2, count=1)
             txt2 = re.sub(r'<meta\s+name="description"\s+content="[^"]*"\s*/?>', f'<meta name="description" content="{new_d}" />', txt2, count=1)
             txt2 = re.sub(r'<meta\s+property="og:description"\s+content="[^"]*"\s*/?>', f'<meta property="og:description" content="{new_d}" />', txt2, count=1)
+        elif d == "rang-panchami-2027":
+            new_t = "Rang Panchami 2027: Mar 27 Date, Tithi &amp; Indore Gair"
+            new_d = "Rang Panchami 2027 is Saturday, March 27 (5 days after Holi). Check Chaitra Panchami Tithi timings, Indore Rajwada Gair, and Maharashtra Shimga finale."
+            txt2 = re.sub(r"<title>.*?</title>", f"<title>{new_t}</title>", txt2, count=1, flags=re.S)
+            txt2 = re.sub(r'<meta\s+property="og:title"\s+content="[^"]*"\s*/?>', f'<meta property="og:title" content="{new_t}" />', txt2, count=1)
+            txt2 = re.sub(r'<meta\s+name="description"\s+content="[^"]*"\s*/?>', f'<meta name="description" content="{new_d}" />', txt2, count=1)
+            txt2 = re.sub(r'<meta\s+property="og:description"\s+content="[^"]*"\s*/?>', f'<meta property="og:description" content="{new_d}" />', txt2, count=1)
+            if "Rangpanchami" not in txt2:
+                txt2 = txt2.replace(
+                    "Observed on Chaitra Krishna Panchami, Rang Panchami 2027 lands on a convenient Saturday",
+                    "Observed on Chaitra Krishna Panchami, Rang Panchami (also spelled Rangpanchami) 2027 lands on a convenient Saturday",
+                    1,
+                )
         if 'src="/assets/og-holi-2027.jpg"' not in txt2:
             m_h1 = re.search(r"<h1[^>]*>(.*?)</h1>", txt2, re.S | re.I)
             pack_alt = html.escape(re.sub(r"<[^>]+>", "", m_h1.group(1)).strip() if m_h1 else "Holi 2027 Guide", quote=True)
