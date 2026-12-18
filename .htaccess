@@ -23,6 +23,11 @@ RewriteRule ^blog/purnima-tithi-2027/?$ https://holikabhai.co.in/blog/holi-tithi
 RewriteRule ^blog/holi-2027-paschimbanga/?$ https://holikabhai.co.in/blog/dol-jatra-2027/ [R=301,L]
 RewriteRule ^blog/kolkata-holi-2027/?$ https://holikabhai.co.in/blog/dol-jatra-2027/ [R=301,L]
 RewriteRule ^blog/holi-in-kolkata/?$ https://holikabhai.co.in/blog/dol-jatra-2027-west-bengal/ [R=301,L]
+
+# Block internal repo/build directories and source files if deployed via Git
+RewriteRule ^(\.git|\.private|scripts|content|docs|__pycache__)(/|$) - [F,L]
+RewriteRule \.(py|md)$ - [F,L,NC]
+RewriteRule ^site\.config\.json$ - [F,L,NC]
 </IfModule>
 
 ErrorDocument 404 /404.html
