@@ -1102,6 +1102,21 @@ def clean_pack_pages(generated_slugs: set[str], author: dict) -> int:
                     count=1,
                     flags=re.S,
                 )
+        elif d == "holashtak-2027-dates-rules":
+            new_t = "Holashtak 2027: Mar 16–21 Start &amp; End Date, What to Avoid"
+            new_d = "Holashtak 2027 start date is Tuesday, March 16 and end date is Sunday, March 21 (Holika Dahan). Check North Indian rules and what auspicious tasks to pause."
+            txt2 = re.sub(r"<title>.*?</title>", f"<title>{new_t}</title>", txt2, count=1, flags=re.S)
+            txt2 = re.sub(r'<meta\s+property="og:title"\s+content="[^"]*"\s*/?>', f'<meta property="og:title" content="{new_t}" />', txt2, count=1)
+            txt2 = re.sub(r'<meta\s+name="description"\s+content="[^"]*"\s*/?>', f'<meta name="description" content="{new_d}" />', txt2, count=1)
+            txt2 = re.sub(r'<meta\s+property="og:description"\s+content="[^"]*"\s*/?>', f'<meta property="og:description" content="{new_d}" />', txt2, count=1)
+            if "Start Date (Tuesday, March 16, 2027)" not in txt2:
+                txt2 = txt2.replace(
+                    "<p>In North Indian Hindu tradition, the eight days leading up to Holika Dahan",
+                    "<p><strong>Holashtak 2027 Start Date is Tuesday, March 16, 2027, and End Date is Sunday, March 21, 2027 (Holika Dahan).</strong> In North Indian Hindu tradition, these eight days leading up to Holika Dahan",
+                    1,
+                )
+                txt2 = txt2.replace("<td>Holashtak Begins (Ashtami)</td>", "<td>Start Date (Phalguna Shukla Ashtami)</td>", 1)
+                txt2 = txt2.replace("<td>Holashtak Ends (Holika Dahan)</td>", "<td>End Date (Holika Dahan)</td>", 1)
         if 'src="/assets/og-holi-2027.jpg"' not in txt2:
             m_h1 = re.search(r"<h1[^>]*>(.*?)</h1>", txt2, re.S | re.I)
             pack_alt = html.escape(re.sub(r"<[^>]+>", "", m_h1.group(1)).strip() if m_h1 else "Holi 2027 Guide", quote=True)
