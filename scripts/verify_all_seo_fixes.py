@@ -464,6 +464,60 @@ def main() -> int:
         if not re.search(r'<meta\s+name="robots"\s+content="noindex,\s*follow"', l_html, re.I):
             errors.append(f"/{lp}/index.html missing noindex, follow")
 
+    # 17. Solution 2 title/meta length, DoPT 2027 accuracy, city-count parity & NRI AST guard
+    sol2_pages = [
+        ("", "index.html"),
+        ("holika-dahan-2027-muhurat-timings", "blog/holika-dahan-2027-muhurat-timings/index.html"),
+        ("holashtak-2027-dates-rules", "blog/holashtak-2027-dates-rules/index.html"),
+        ("dol-jatra-2027-west-bengal", "blog/dol-jatra-2027-west-bengal/index.html"),
+        ("holi-2027-holiday-list", "blog/holi-2027-holiday-list/index.html"),
+        ("rang-panchami-2027", "blog/rang-panchami-2027/index.html"),
+        ("holi-2027-date-usa-uk-canada-australia", "blog/holi-2027-date-usa-uk-canada-australia/index.html"),
+    ]
+    for slug, relp in sol2_pages:
+        p_txt = open(os.path.join(ROOT, relp), "r", encoding="utf-8").read()
+        mt = re.search(r"<title>(.*?)</title>", p_txt, re.S)
+        md = re.search(r'<meta\b[^>]*name=["\']description["\'][^>]*content=["\']([^"\']*)["\']', p_txt, re.I) or re.search(r'<meta\b[^>]*content=["\']([^"\']*)["\'][^>]*name=["\']description["\']', p_txt, re.I)
+        t_val = _html.unescape(mt.group(1)).strip() if mt else ""
+        d_val = _html.unescape(md.group(1)).strip() if md else ""
+        if not t_val or len(t_val) > 60:
+            errors.append(f"{relp} <title> length invalid ({len(t_val)}): {t_val}")
+        if not d_val or len(d_val) > 155:
+            errors.append(f"{relp} <meta name='description'> length invalid ({len(d_val)}): {d_val}")
+
+    hol_txt = open(os.path.join(ROOT, "blog", "holi-2027-holiday-list", "index.html"), "r", encoding="utf-8").read()
+    if "3-day working week" in hol_txt:
+        errors.append("blog/holi-2027-holiday-list/index.html still contains '3-day working week'")
+    if re.search(r"Central Govt\.?\s+Offices\s*\(India\)</td><td>Monday,\s*March 22", hol_txt, re.I):
+        errors.append("blog/holi-2027-holiday-list/index.html still lists Central Govt Holi on Monday, March 22")
+    for req_hol in ("F. No. 12/2/2023-JCA", "March 23", "Good Friday", "Tentative"):
+        if req_hol not in hol_txt:
+            errors.append(f"blog/holi-2027-holiday-list/index.html missing '{req_hol}'")
+
+    muh_txt = open(os.path.join(ROOT, "blog", "holika-dahan-2027-muhurat-timings", "index.html"), "r", encoding="utf-8").read()
+    m_tbl1 = re.search(r"<table\b[^>]*>(.*?)</table>", muh_txt, re.S)
+    m_tbody1 = re.search(r"<tbody>(.*?)</tbody>", m_tbl1.group(1), re.S) if m_tbl1 else None
+    muh_rows = len(re.findall(r"<tr\b", m_tbody1.group(1))) if m_tbody1 else 0
+    if "8 cities" in muh_txt and muh_rows != 11:
+        errors.append(f"holika-dahan-2027-muhurat-timings meta says 'Delhi, Mumbai, Kolkata & 8 cities' (11) but table has {muh_rows} rows")
+
+    rp_txt = open(os.path.join(ROOT, "blog", "rang-panchami-2027", "index.html"), "r", encoding="utf-8").read()
+    rp_mt = re.search(r"<title>(.*?)</title>", rp_txt, re.S)
+    rp_md = re.search(r'<meta\b[^>]*name=["\']description["\'][^>]*content=["\']([^"\']*)["\']', rp_txt, re.I)
+    rp_meta_str = ((rp_mt.group(1) if rp_mt else "") + " " + (rp_md.group(1) if rp_md else "")).lower()
+    if "puja vidhi" in rp_meta_str and not re.search(r"<h[23][^>]*>[^<]*puja vidhi", rp_txt, re.I):
+        errors.append("blog/rang-panchami-2027/index.html title/meta promises puja vidhi without heading")
+    if "Rangpanchami" not in rp_txt:
+        errors.append("blog/rang-panchami-2027/index.html missing 'Rangpanchami' variant")
+
+    nri_txt = open(os.path.join(ROOT, "blog", "holi-2027-date-usa-uk-canada-australia", "index.html"), "r", encoding="utf-8").read()
+    if "3:51 PM AST" not in nri_txt:
+        errors.append("blog/holi-2027-date-usa-uk-canada-australia/index.html missing Saudi/Kuwait '3:51 PM AST' row")
+
+    for iso_d, exp_wd in [("2027-01-21", "Thursday"), ("2027-03-22", "Monday"), ("2027-03-23", "Tuesday"), ("2027-03-26", "Friday"), ("2027-03-27", "Saturday")]:
+        if _dt.date.fromisoformat(iso_d).strftime("%A") != exp_wd:
+            errors.append(f"Weekday mismatch for {iso_d}")
+
     if errors:
         print("SEO VERIFICATION FAILED:")
         for e in errors:

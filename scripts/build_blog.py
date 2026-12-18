@@ -1078,8 +1078,8 @@ def clean_pack_pages(generated_slugs: set[str], author: dict) -> int:
         txt2 = re.sub(r'<script type="application/ld\+json">(.*?)</script>', _fix_pack_ld, txt2, flags=re.S)
 
         if d == "holika-dahan-2027-muhurat-timings":
-            new_t = "Holika Dahan 2027: Mar 21 Muhurat, City Times &amp; Bhadra"
-            new_d = "Holika Dahan 2027 is Sunday, March 21 after 6:21 PM IST Purnima onset. Check Delhi &amp; Kolkata Pradosh Muhurat, Bhadra Punchha vs Mukha, and Mar 22 timing."
+            new_t = "Holika Dahan 2027 Muhurat: City Timings &amp; Bhadra Alert"
+            new_d = "Don&#x27;t light the bonfire in Bhadra Mukha. Get exact Holika Dahan 2027 Shubh Muhurat for Delhi, Mumbai, Kolkata &amp; 8 cities + early morning alt time."
             txt2 = re.sub(r"<title>.*?</title>", f"<title>{new_t}</title>", txt2, count=1, flags=re.S)
             txt2 = re.sub(r'<meta\s+property="og:title"\s+content="[^"]*">', f'<meta property="og:title" content="{new_t}">', txt2, count=1)
             txt2 = re.sub(r'<meta\s+name="description"\s+content="[^"]*">', f'<meta name="description" content="{new_d}">', txt2, count=1)
@@ -1103,8 +1103,8 @@ def clean_pack_pages(generated_slugs: set[str], author: dict) -> int:
                     flags=re.S,
                 )
         elif d == "holashtak-2027-dates-rules":
-            new_t = "Holashtak 2027: Mar 16–21 Start &amp; End Date, What to Avoid"
-            new_d = "Holashtak 2027 start date is Tuesday, March 16 and end date is Sunday, March 21 (Holika Dahan). Check North Indian rules and what auspicious tasks to pause."
+            new_t = "Holashtak 2027 Start &amp; End Date: 8-Day Rules &amp; Avoid List"
+            new_d = "When does Holashtak 2027 start and end? Check exact Ashtami-to-Purnima dates, 16 Samskaras to avoid, and which states don&#x27;t observe restrictions."
             txt2 = re.sub(r"<title>.*?</title>", f"<title>{new_t}</title>", txt2, count=1, flags=re.S)
             txt2 = re.sub(r'<meta\s+property="og:title"\s+content="[^"]*"\s*/?>', f'<meta property="og:title" content="{new_t}" />', txt2, count=1)
             txt2 = re.sub(r'<meta\s+name="description"\s+content="[^"]*"\s*/?>', f'<meta name="description" content="{new_d}" />', txt2, count=1)
@@ -1132,8 +1132,8 @@ def clean_pack_pages(generated_slugs: set[str], author: dict) -> int:
             txt2 = re.sub(r'<meta\s+name="description"\s+content="[^"]*"\s*/?>', f'<meta name="description" content="{new_d}" />', txt2, count=1)
             txt2 = re.sub(r'<meta\s+property="og:description"\s+content="[^"]*"\s*/?>', f'<meta property="og:description" content="{new_d}" />', txt2, count=1)
         elif d == "rang-panchami-2027":
-            new_t = "Rang Panchami 2027: Mar 27 Date, Tithi &amp; Indore Gair"
-            new_d = "Rang Panchami 2027 is Saturday, March 27 (5 days after Holi). Check Chaitra Panchami Tithi timings, Indore Rajwada Gair, and Maharashtra Shimga finale."
+            new_t = "Rang Panchami 2027 Date &amp; Tithi: Indore Gair &amp; Shimga"
+            new_d = "When is Rang Panchami (Rangpanchami) 2027? Check Chaitra Krishna Panchami Tithi, Indore Rajwada Gair timings &amp; Maharashtra Shimga finale tips."
             txt2 = re.sub(r"<title>.*?</title>", f"<title>{new_t}</title>", txt2, count=1, flags=re.S)
             txt2 = re.sub(r'<meta\s+property="og:title"\s+content="[^"]*"\s*/?>', f'<meta property="og:title" content="{new_t}" />', txt2, count=1)
             txt2 = re.sub(r'<meta\s+name="description"\s+content="[^"]*"\s*/?>', f'<meta name="description" content="{new_d}" />', txt2, count=1)
@@ -1142,6 +1142,50 @@ def clean_pack_pages(generated_slugs: set[str], author: dict) -> int:
                 txt2 = txt2.replace(
                     "Observed on Chaitra Krishna Panchami, Rang Panchami 2027 lands on a convenient Saturday",
                     "Observed on Chaitra Krishna Panchami, Rang Panchami (also spelled Rangpanchami) 2027 lands on a convenient Saturday",
+                    1,
+                )
+        elif d == "holi-2027-holiday-list":
+            new_t = "Holi 2027 Holiday List: Bank, School &amp; NSE/BSE Closures"
+            new_d = "Is March 22 or 23 a holiday? DoPT Central Govt lists Tue Mar 23 (Good Friday Mar 26). Check state RBI bank, school &amp; tentative NSE/BSE holiday dates."
+            txt2 = re.sub(r"<title>.*?</title>", f"<title>{new_t}</title>", txt2, count=1, flags=re.S)
+            txt2 = re.sub(r'<meta\s+property="og:title"\s+content="[^"]*"\s*/?>', f'<meta property="og:title" content="{new_t}" />', txt2, count=1)
+            txt2 = re.sub(r'<meta\s+name="description"\s+content="[^"]*"\s*/?>', f'<meta name="description" content="{new_d}" />', txt2, count=1)
+            txt2 = re.sub(r'<meta\s+property="og:description"\s+content="[^"]*"\s*/?>', f'<meta property="og:description" content="{new_d}" />', txt2, count=1)
+            txt2 = txt2.replace(
+                "<tr><td>Central Govt. Offices (India)</td><td>Monday, March 22, 2027</td><td>Gazetted Holiday (Holika Dahan on Sun, Mar 21 is a Restricted Holiday)</td></tr>",
+                "<tr><td>Central Govt. Offices (Delhi / New Delhi — DoPT OM F. No. 12/2/2023-JCA)</td><td>Tuesday, March 23, 2027</td><td>Gazetted Holiday (17 holidays); Holika Dahan / Dolyatra on Mon, Mar 22 is a Restricted Holiday (pick any 2); outside Delhi CGEWCC picks 3 of 12 optional holidays</td></tr>",
+                1,
+            )
+            txt2 = txt2.replace(
+                "<tr><td>NSE &amp; BSE Stock Exchanges</td><td>Monday, March 22, 2027 (Tentative)</td><td>Subject to official 2027 NSE/BSE trading holiday circular</td></tr>",
+                "<tr><td>NSE &amp; BSE Stock Exchanges</td><td>Monday, March 22, 2027 (Tentative)</td><td>Official 2027 circular not yet issued as of Dec 18, 2026; exchanges usually align with Maharashtra (may differ from Delhi DoPT)</td></tr>",
+                1,
+            )
+            txt2 = txt2.replace(
+                "<h2>Central &amp; State Government Office Calendar</h2>\n      <p>Holi (Rangwali) is a mandatory Gazetted Holiday across Central Government departments, public sector undertakings (PSUs), and post offices on Monday, March 22, 2027. Note that because Good Friday falls just four days later on Friday, March 26, 2027, government offices have a rare 3-day working week between March 23 and March 25.</p>",
+                "<h2>Central &amp; State Government Office Calendar (DoPT F. No. 12/2/2023-JCA)</h2>\n      <p>Per DoPT Office Memorandum F. No. 12/2/2023-JCA dated 16 July 2026, Central Government offices in Delhi / New Delhi observe <strong>Holi as a Gazetted Holiday on Tuesday, March 23, 2027</strong> (among 17 gazetted holidays), while <strong>Holika Dahan / Dolyatra on Monday, March 22, 2027</strong> is a Restricted Holiday (employees may pick any 2). Outside Delhi / New Delhi, offices observe 14 compulsory holidays plus 3 selected from 12 optional occasions (including Holi) by the state capital CGEWCC. Because Good Friday falls on Friday, March 26, 2027, Delhi Central Govt offices have a <strong>2-day working gap (Wednesday, March 24 &amp; Thursday, March 25)</strong> after March 23. Note: DoPT binds Central Govt offices only; RBI state bank holidays, state government offices, schools, and private firms follow their own state notifications.</p>",
+                1,
+            )
+            txt2 = txt2.replace(
+                "Note that because Good Friday falls just four days later on Friday, March 26, 2027, government offices have a rare 3-day working week between March 23 and March 25.",
+                "Because Good Friday falls on Friday, March 26, 2027, Delhi Central Govt offices have a 2-day working gap (Wednesday, March 24 and Thursday, March 25) after Tuesday, March 23.",
+            )
+        elif d == "holi-2027-date-usa-uk-canada-australia":
+            new_t = "Holi 2027 Date: UAE, USA, UK, Canada &amp; Australia Times"
+            new_d = "Celebrating Holi 2027 abroad? Exact local Purnima Tithi &amp; Holika Dahan dates for Dubai/UAE, Saudi, Kuwait, USA, UK, Canada &amp; Australia."
+            txt2 = re.sub(r"<title>.*?</title>", f"<title>{new_t}</title>", txt2, count=1, flags=re.S)
+            txt2 = re.sub(r'<meta\s+property="og:title"\s+content="[^"]*"\s*/?>', f'<meta property="og:title" content="{new_t}" />', txt2, count=1)
+            txt2 = re.sub(r'<meta\s+name="description"\s+content="[^"]*"\s*/?>', f'<meta name="description" content="{new_d}" />', txt2, count=1)
+            txt2 = re.sub(r'<meta\s+property="og:description"\s+content="[^"]*"\s*/?>', f'<meta property="og:description" content="{new_d}" />', txt2, count=1)
+            if "3:51 PM AST" not in txt2:
+                txt2 = txt2.replace(
+                    "<tr><td>Dubai / UAE (GST, UTC+4)</td><td>Sun, Mar 21 at 4:51 PM GST</td><td>Sunday, March 21, 2027</td><td>Monday, March 22, 2027</td></tr>",
+                    "<tr><td>Dubai / UAE (GST, UTC+4)</td><td>Sun, Mar 21 at 4:51 PM GST</td><td>Sunday, March 21, 2027</td><td>Monday, March 22, 2027</td></tr>\n          <tr><td>Riyadh / Kuwait (AST, UTC+3)</td><td>Sun, Mar 21 at 3:51 PM AST</td><td>Sunday, March 21, 2027</td><td>Monday, March 22, 2027</td></tr>",
+                    1,
+                )
+                txt2 = txt2.replace(
+                    "matching India.</p>",
+                    "matching India. In Gulf countries (UAE at 4:51 PM GST; Saudi Arabia and Kuwait at 3:51 PM AST, before 6:00–6:05 PM AST sunset), Purnima is also active before Sunday sunset—confirm local community/temple timings since Holi is not a public holiday in the Gulf.</p>",
                     1,
                 )
         if 'src="/assets/og-holi-2027.jpg"' not in txt2:
