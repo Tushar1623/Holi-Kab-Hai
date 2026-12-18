@@ -12,6 +12,7 @@ import html as html_lib
 import json
 import re
 import sys
+import time
 import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -69,20 +70,32 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="Verify live deployment of HoliKabHai.co.in")
     ap.add_argument("--base-url", default="https://holikabhai.co.in", help="Live base URL (default: https://holikabhai.co.in)")
     ap.add_argument("--timeout", type=int, default=15, help="HTTP request timeout in seconds (default: 15)")
+    ap.add_argument("--bust-cache", action="store_true", help="Append ?_cb=<unix_timestamp> to GET page checks (excludes 301 redirect checks)")
     args = ap.parse_args()
 
     base = args.base_url.rstrip("/")
     timeout = args.timeout
+    cb_qs = f"?_cb={int(time.time())}" if args.bust_cache else ""
     results = []  # (status_ok: bool, category: str, target: str, detail: str)
 
     def record(ok: bool, cat: str, target: str, detail: str):
         results.append((ok, cat, target, detail))
 
-    # 0. Probe root Server header
+    # 0. Probe root Server and Hostinger/CDN cache headers
     server_hdr = "(unknown)"
+    cache_headers = {}
+    cache_hit_detected = False
     try:
-        _, rhdrs, _ = http_request(base + "/", timeout, method="HEAD", follow=True)
+        _, rhdrs, _ = http_request(base + "/" + cb_qs, timeout, method="HEAD", follow=True)
         server_hdr = get_header(rhdrs, "Server") or "(unset)"
+        for ch_name in ("X-LiteSpeed-Cache", "X-HCDN-Cache-Status", "CF-Cache-Status", "Age", "Cache-Control"):
+            val = get_header(rhdrs, ch_name)
+            if val:
+                cache_headers[ch_name] = val
+                if ch_name in ("X-LiteSpeed-Cache", "X-HCDN-Cache-Status", "CF-Cache-Status") and "hit" in val.lower():
+                    cache_hit_detected = True
+                elif ch_name == "Age" and val.isdigit() and int(val) > 0:
+                    cache_hit_detected = True
     except Exception as exc:
         server_hdr = f"(probe failed: {exc})"
     # 1. 10 Consolidated 301 Redirect Checks (No Auto-Follow)
@@ -146,7 +159,7 @@ def main() -> int:
     bodies = {}
     for route in core_routes:
         try:
-            code, _hdrs, body = http_request(base + route, timeout, method="GET", follow=True)
+            code, _hdrs, body = http_request(base + route + cb_qs, timeout, method="GET", follow=True)
             bodies[route] = body.decode("utf-8", errors="replace")
             record(code == 200, "200", route, f"HTTP {code}")
         except Exception as exc:
@@ -220,7 +233,7 @@ def main() -> int:
 
     for legal in ("/privacy-policy/", "/terms-of-service/", "/disclaimer/"):
         try:
-            code, _hdrs, body = http_request(base + legal, timeout, method="GET", follow=True)
+            code, _hdrs, body = http_request(base + legal + cb_qs, timeout, method="GET", follow=True)
             txt = body.decode("utf-8", errors="replace")
             has_noindex = bool(re.search(r'<meta[^>]*name="robots"[^>]*content="[^"]*noindex', txt, re.I))
             in_sitemap = any(loc.endswith(legal) for loc in sitemap_locs)
@@ -232,10 +245,15 @@ def main() -> int:
     # Print summary table
     passed = sum(1 for r in results if r[0])
     failed = len(results) - passed
+    cache_str = " | ".join(f"{k}: {v}" for k, v in cache_headers.items()) if cache_headers else "(none returned)"
     print(f"\n=== Live Deployment Verification ({base} | Server: {server_hdr}) ===")
+    print(f"Cache Headers: {cache_str}")
     for ok, cat, target, detail in results:
         tag = "PASS" if ok else "FAIL"
         print(f"[{tag}] {cat:<7} | {target:<46} | {detail}")
+    home_seo_failed = any((not ok) and cat in ("SEO", "JSON-LD") and tgt == "/" for ok, cat, tgt, _ in results)
+    if home_seo_failed and cache_hit_detected:
+        print("\nHINT: Cached response detected — purge Hostinger CDN / LiteSpeed cache in hPanel and re-run with --bust-cache.")
     print(f"\nSummary: {passed}/{len(results)} passed, {failed} failed.")
     return 0 if failed == 0 else 1
 

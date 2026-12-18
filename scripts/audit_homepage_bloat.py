@@ -200,6 +200,14 @@ def check_js_dom_safety(html_text: str, all_ids: set[str]) -> list[str]:
     return sorted(set(missing_unguarded))
 
 
+def check_fragment_links(html_text: str, all_ids: set[str]) -> tuple[int, list[str]]:
+    # Strip <script> and <style> before scanning href="#..."
+    cleaned = re.sub(r"<(?:script|style)\b[^>]*>.*?</(?:script|style)>", " ", html_text, flags=re.S | re.I)
+    frags = re.findall(r'\bhref\s*=\s*["\']#([^"\']+)["\']', cleaned, re.I)
+    broken = sorted({f for f in frags if f not in all_ids})
+    return len(frags), broken
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--guard", action="store_true", help="Enforce hub word-count (800-2500), FAQ parity, and JS DOM safety")
@@ -259,9 +267,13 @@ def main() -> int:
             print(f"  {bsz/1024:6.2f} KB ({bsz} bytes) | {name}")
 
     js_issues = check_js_dom_safety(raw_text, p.all_ids)
+    frag_total, frag_broken = check_fragment_links(raw_text, p.all_ids)
     print(f"\nJS DOM unguarded missing-ID accesses: {len(js_issues)}")
     for iss in js_issues:
         print(f"  ERR: {iss}")
+    print(f"In-page #fragment links checked: {frag_total} | Broken: {len(frag_broken)}")
+    for bf in frag_broken:
+        print(f"  ERR: Missing target id='{bf}' for href='#{bf}'")
 
     if args.guard:
         errs = []
@@ -270,6 +282,7 @@ def main() -> int:
         if faq_vis != faq_ld_count:
             errs.append(f"FAQ parity mismatch: visible={faq_vis} vs #schema-faq={faq_ld_count}")
         errs.extend(js_issues)
+        errs.extend(f"Broken in-page anchor href='#{bf}'" for bf in frag_broken)
         if errs:
             print("\nGUARD FAILED:")
             for e in errs:
