@@ -517,7 +517,10 @@ def article_jsonld(title: str, desc: str, url: str, author: dict) -> str:
 
 
 def render_post_page(post: dict, related: list, nav: dict, author: dict, lang_override: str | None = None) -> str:
-    lang = lang_override or ("hi" if post["slug"] in HINDI_SLUGS else "en-IN")
+    if post["slug"] == "2027-mein-holi-kab-hai":
+        lang = "en-IN"
+    else:
+        lang = lang_override or ("hi" if post["slug"] in HINDI_SLUGS else "en-IN")
     canonical = f"{BASE_URL}/blog/{post['slug']}/"
     t_esc = html.escape(post["title"])
     d_esc = html.escape(post["meta_description"], quote=True)
@@ -534,6 +537,36 @@ def render_post_page(post: dict, related: list, nav: dict, author: dict, lang_ov
     elif lang == "hi":
         font_link = '<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">'
         font_css = "body{font-family:'Noto Sans Devanagari',system-ui,-apple-system,Segoe UI,Roboto,sans-serif}"
+
+    extra_ld = ""
+    if post["slug"] == "2027-mein-holi-kab-hai":
+        bc_ld = {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{BASE_URL}/"},
+                {"@type": "ListItem", "position": 2, "name": "Blog", "item": f"{BASE_URL}/blog/"},
+                {"@type": "ListItem", "position": 3, "name": post["title"], "item": canonical},
+            ],
+        }
+        faq_pairs = re.findall(r"<h3>(.*?)</h3>\s*<p>(.*?)</p>", post["body_html"], re.S | re.I)
+        if faq_pairs:
+            faq_ld = {
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": html.unescape(re.sub(r"<[^>]+>", "", q)).strip(),
+                        "acceptedAnswer": {"@type": "Answer", "text": html.unescape(re.sub(r"<[^>]+>", "", a)).strip()},
+                    }
+                    for q, a in faq_pairs
+                ],
+            }
+            extra_ld = (
+                f'\n  <script type="application/ld+json">{json.dumps(bc_ld, ensure_ascii=False)}</script>'
+                f'\n  <script type="application/ld+json">{json.dumps(faq_ld, ensure_ascii=False)}</script>'
+            )
 
     return f"""<!DOCTYPE html>
 <html lang="{lang}" dir="ltr">
@@ -554,7 +587,7 @@ def render_post_page(post: dict, related: list, nav: dict, author: dict, lang_ov
   <meta property="og:image" content="{BASE_URL}/assets/og-holi-2027.jpg">
   <meta property="og:site_name" content="HoliKabHai">
   {font_link}
-  {article_jsonld(post['title'], post['meta_description'], canonical, author)}
+  {article_jsonld(post['title'], post['meta_description'], canonical, author)}{extra_ld}
   <style>
 {SHARED_CSS}
   {font_css}
@@ -781,7 +814,7 @@ def render_language_hub(lang: str, title: str, desc: str, h1: str, intro: str, p
             '<thead><tr><th scope="col">पर्व</th><th scope="col">तिथि (2027)</th><th scope="col">दिन</th><th scope="col">मुख्य समय</th></tr></thead>'
             '<tbody>'
             '<tr><td><strong>होलिका दहन</strong></td><td>21 मार्च 2027</td><td>रविवार</td><td>दिल्ली प्रदोष 6:33–8:55 PM IST; भद्रा समाप्ति 5:14 AM</td></tr>'
-            '<tr><td><strong>रंगवाली होली (धुलंडी)</strong></td><td>22 मार्च 2027</td><td>सोमवार</td><td>मुख्य रंगोत्सव (<a href="/blog/why-some-calendars-say-holi-23-march-2027/">22 बनाम 23 मार्च?</a>)</td></tr>'
+            '<tr><td><strong>रंगवाली होली (धुलंडी)</strong></td><td>22 मार्च 2027</td><td>सोमवार</td><td>मुख्य रंगोत्सव; कुछ उदया-तिथि पंचांग 23 मार्च (मंगलवार) दिखाते हैं (<a href="/blog/why-some-calendars-say-holi-23-march-2027/">22 बनाम 23 मार्च?</a>)</td></tr>'
             '</tbody></table></div>'
         )
     else:
