@@ -40,6 +40,7 @@ TOPIC_GROUPS = {
         "basant-panchami-and-holi",
         "phalguna-month-explained",
         "origin-of-holi-legends",
+        "indian-festivals-calendar-2027-holi-diwali",
     ],
     "Wishes, Quotes, Shayari & Music": [
         "holi-songs-and-music",
@@ -83,6 +84,7 @@ TOPIC_GROUPS = {
         "holi-in-punjab",
         "holi-in-rajasthan",
         "holi-in-bengal-vs-north-india",
+        "holi-2027-gcc-uae-saudi-kuwait-qatar-oman",
     ],
     "Student Essays, Speeches & Creative": [
         "essay-on-holi-english",
@@ -750,6 +752,7 @@ def render_state_page(state_obj: dict, states_by_slug: dict, nav: dict, author: 
       <h2>{html.escape(state_obj['anchor_city'])} Sunrise, Sunset, Rahu Kaal &amp; Pradosh (2027)</h2>
       <p>Calculated deterministically in IST (UTC+05:30) for <strong>{html.escape(state_obj['anchor_city'])}</strong> ({coords_label}{f"; also relevant for {html.escape(secondary)}" if secondary else ""}). Rahu Kaal uses the fixed weekday-specific 1/8th daytime segment (Sunday = Segment 8/8, Monday = Segment 2/8). Pradosh Kaal is shown using the standard convention of sunset to sunset + 2 hours 24 minutes.</p>
       <div class="tbl-scroll"><table><thead><tr><th>City (Coordinates)</th><th>Date &amp; Day</th><th>Sunrise</th><th>Sunset</th><th>Rahu Kaal (Segment)</th><th>Pradosh Kaal (Convention)</th></tr></thead><tbody>{astro_tbody}</tbody></table></div>
+      {"".join([f'<h2>Panchang Date vs. Official 2027 Govt Holiday</h2><div class="tbl-scroll"><table><thead><tr><th>Observance / Order</th><th>2027 Date</th><th>Source &amp; Status</th></tr></thead><tbody>' + "".join(f'<tr><td>{html.escape(r[0])}</td><td><strong>{html.escape(r[1])}</strong></td><td>{html.escape(r[2])}</td></tr>' for r in state_obj["holiday_table"]) + f'</tbody></table></div><p style="font-size:.9rem;color:var(--muted)">{html.escape(state_obj.get("holiday_caveat", ""))} See the <a href="/blog/holi-2027-holiday-list/">All-India Holi 2027 Holiday List</a> or return to the <a href="/">Holi 2027 Main Guide</a>.</p>']) if state_obj.get("holiday_table") else ""}
       {"".join(sections_html)}
       <h2>Frequently Asked Questions: Holi 2027 in {html.escape(state_obj['state'])}</h2>
       {"".join(faq_html)}
@@ -1217,9 +1220,21 @@ def clean_pack_pages(generated_slugs: set[str], author: dict) -> int:
                 )
                 txt2 = txt2.replace(
                     "matching India.</p>",
-                    "matching India. In Gulf countries (UAE at 4:51 PM GST; Saudi Arabia and Kuwait at 3:51 PM AST, before 6:00–6:05 PM AST sunset), Purnima is also active before Sunday sunset—confirm local community/temple timings since Holi is not a public holiday in the Gulf.</p>",
+                    "matching India. In Gulf countries (UAE at 4:51 PM GST; Saudi Arabia and Kuwait at 3:51 PM AST, before 6:00–6:05 PM AST sunset), Purnima is also active before Sunday sunset—confirm local community/temple timings since Holi is not a public holiday in the Gulf. For full city sunset tables across Dubai, Abu Dhabi, Muscat, Riyadh, Kuwait City, and Doha, see our <a href=\"/blog/holi-2027-gcc-uae-saudi-kuwait-qatar-oman/\">GCC Holi 2027 Local-Time Guide</a>.</p>",
                     1,
                 )
+        elif d == "holika-dahan-puja-vidhi":
+            new_t = "Holi Puja 2027 Vidhi: Muhurat, Samagri List &amp; Mantras"
+            new_d = "Holika Dahan Puja Vidhi (Sun, Mar 21, 2027): Delhi 6:33–8:55 PM IST Muhurat, Bhadra Mukha avoid (2:31–4:20 AM), printable samagri checklist &amp; mantras."
+            txt2 = re.sub(r"<title>.*?</title>", f"<title>{new_t}</title>", txt2, count=1, flags=re.S)
+            txt2 = re.sub(r'<meta\s+property="og:title"\s+content="[^"]*"\s*/?>', f'<meta property="og:title" content="{new_t}" />', txt2, count=1)
+            txt2 = re.sub(r'<meta\s+name="description"\s+content="[^"]*"\s*/?>', f'<meta name="description" content="{new_d}" />', txt2, count=1)
+            txt2 = re.sub(r'<meta\s+property="og:description"\s+content="[^"]*"\s*/?>', f'<meta property="og:description" content="{new_d}" />', txt2, count=1)
+            if "Print Samagri Checklist" not in txt2:
+                print_css = '<style>@media print{.site-header,.site-footer,.breadcrumb,.category-badge,.meta-row,.disclaimer-box,.author-box,.related-box,.no-print,figure{display:none!important}.article-card{box-shadow:none;border:0;padding:0}}</style>\n</head>'
+                txt2 = txt2.replace("</head>", print_css, 1)
+                btn_html = '<div class="no-print" style="margin:12px 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center"><button type="button" onclick="window.print()" style="background:#5B21B6;color:#fff;border:0;padding:8px 14px;border-radius:8px;font-weight:700;cursor:pointer">Print Samagri Checklist</button><span style="font-size:.88rem;color:#5c5275">Check <a href="/blog/holika-dahan-2027-muhurat-timings/">City Muhurat &amp; Bhadra (avoid 2:31–4:20 AM)</a> &middot; <a href="/blog/holi-aarti-mantras-braj-songs/">Holi Aarti &amp; Mantras</a></span></div>\n      <div class="table-wrap">'
+                txt2 = txt2.replace('<div class="table-wrap">', btn_html, 1)
         if 'src="/assets/og-holi-2027.jpg"' not in txt2:
             m_h1 = re.search(r"<h1[^>]*>(.*?)</h1>", txt2, re.S | re.I)
             pack_alt = html.escape(re.sub(r"<[^>]+>", "", m_h1.group(1)).strip() if m_h1 else "Holi 2027 Guide", quote=True)
