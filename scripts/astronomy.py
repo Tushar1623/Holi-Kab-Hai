@@ -21,6 +21,8 @@ RAHU_KAAL_SEGMENT_BY_WEEKDAY = {
 
 HOLIKA_DAHAN_DATE = datetime.date(2027, 3, 21)
 RANGWALI_HOLI_DATE = datetime.date(2027, 3, 22)
+PURNIMA_BEGIN_IST = datetime.datetime(2027, 3, 21, 18, 21, tzinfo=IST_TZ)
+PURNIMA_END_IST = datetime.datetime(2027, 3, 22, 16, 13, tzinfo=IST_TZ)
 
 CITIES_2027 = [
     {"city": "Delhi", "lat": 28.6139, "lon": 77.2090, "festival": "Rangwali Holi", "guide": "/blog/holi-faq/"},
@@ -92,6 +94,15 @@ def compute_city_day_timings(target_date: datetime.date, lat: float, lon: float)
     rk_start = _minutes_to_dt(target_date, sr_min + (seg_idx - 1) * seg_min)
     rk_end = _minutes_to_dt(target_date, sr_min + seg_idx * seg_min)
     pr_end = ss_dt + datetime.timedelta(hours=2, minutes=24)
+    if target_date == HOLIKA_DAHAN_DATE:
+        m_start = max(ss_dt, PURNIMA_BEGIN_IST)
+        m_end = min(pr_end, PURNIMA_END_IST)
+        if ss_dt < PURNIMA_BEGIN_IST:
+            pradosh_str = f"{format_ist(m_start)} – {format_ist(m_end)} (begins at Purnima onset 6:21 PM IST)"
+        else:
+            pradosh_str = f"{format_ist(m_start)} – {format_ist(m_end)} (approx.)"
+    else:
+        pradosh_str = f"{format_ist(ss_dt)} – {format_ist(pr_end)}"
     return {
         "date": target_date.isoformat(),
         "weekday": target_date.strftime("%A"),
@@ -99,7 +110,7 @@ def compute_city_day_timings(target_date: datetime.date, lat: float, lon: float)
         "sunset": format_ist(ss_dt),
         "rahu_kaal": f"{format_ist(rk_start)} – {format_ist(rk_end)}",
         "rahu_kaal_label": f"Segment {seg_idx}/8",
-        "pradosh_kaal": f"{format_ist(ss_dt)} – {format_ist(pr_end)}",
+        "pradosh_kaal": pradosh_str,
     }
 
 
@@ -147,7 +158,7 @@ def compute_cities_2027(march_22_23_verified: bool = False) -> list[dict]:
             "guide": c["guide"],
             "mar21_sunrise": hd["sunrise"],
             "mar21_sunset": hd["sunset"],
-            "mar21_pradosh": f"{hd['pradosh_kaal']} (convention)",
+            "mar21_pradosh": hd["pradosh_kaal"],
             "mar22_sunrise": rh["sunrise"],
             "mar22_sunset": rh["sunset"],
             "mar22_pradosh": f"{rh['pradosh_kaal']} (convention)",
