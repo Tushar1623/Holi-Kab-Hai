@@ -382,6 +382,34 @@ def main() -> int:
     if res_bloat.returncode != 0:
         errors.append(f"Homepage bloat/DOM guard failed:\n{res_bloat.stdout}\n{res_bloat.stderr}")
 
+    # 15. Target blog CTR title-length (<= 60 chars) & placeholder guard
+    import html as _html
+    ctr_target_slugs = [
+        "holika-dahan-2027-muhurat-timings",
+        "dol-jatra-2027-west-bengal",
+        "holashtak-2027-dates-rules",
+        "lathmar-holi-2027-barsana",
+        "rang-panchami-2027",
+        "mathura-vrindavan-holi-2027",
+        "braj-holi-guide",
+    ]
+    for slug in ctr_target_slugs:
+        sp = os.path.join(ROOT, "blog", slug, "index.html")
+        if not os.path.exists(sp):
+            errors.append(f"Missing target CTR blog page: blog/{slug}/index.html")
+            continue
+        stxt = open(sp, "r", encoding="utf-8", errors="ignore").read()
+        m_t = re.search(r"<title>(.*?)</title>", stxt, re.S)
+        if not m_t:
+            errors.append(f"blog/{slug}/index.html missing <title>")
+        else:
+            t_clean = _html.unescape(m_t.group(1)).strip()
+            if len(t_clean) > 60:
+                errors.append(f"blog/{slug}/index.html <title> exceeds 60 chars ({len(t_clean)}): {t_clean}")
+        for ph in ("[VERIFY", "[DATE]", "[AUTHOR NAME]", "[TBD]", "[TODO]"):
+            if ph in stxt:
+                errors.append(f"blog/{slug}/index.html contains placeholder {ph}")
+
     if errors:
         print("SEO VERIFICATION FAILED:")
         for e in errors:

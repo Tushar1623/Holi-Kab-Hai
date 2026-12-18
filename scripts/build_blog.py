@@ -1076,6 +1076,74 @@ def clean_pack_pages(generated_slugs: set[str], author: dict) -> int:
             return f'<script type="application/ld+json">{json.dumps(obj, ensure_ascii=False)}</script>'
 
         txt2 = re.sub(r'<script type="application/ld\+json">(.*?)</script>', _fix_pack_ld, txt2, flags=re.S)
+
+        if d == "holika-dahan-2027-muhurat-timings":
+            new_t = "Holika Dahan 2027: Mar 21 Muhurat, City Times &amp; Bhadra"
+            new_d = "Holika Dahan 2027 is Sunday, March 21 after 6:21 PM IST Purnima onset. Check Delhi &amp; Kolkata Pradosh Muhurat, Bhadra Punchha vs Mukha, and Mar 22 timing."
+            txt2 = re.sub(r"<title>.*?</title>", f"<title>{new_t}</title>", txt2, count=1, flags=re.S)
+            txt2 = re.sub(r'<meta\s+property="og:title"\s+content="[^"]*">', f'<meta property="og:title" content="{new_t}">', txt2, count=1)
+            txt2 = re.sub(r'<meta\s+name="description"\s+content="[^"]*">', f'<meta name="description" content="{new_d}">', txt2, count=1)
+            txt2 = re.sub(r'<meta\s+property="og:description"\s+content="[^"]*">', f'<meta property="og:description" content="{new_d}">', txt2, count=1)
+            if "Evening Pradosh vs. Post-Bhadra" not in txt2:
+                comp_tbl = (
+                    '\n      <div class="tbl-scroll"><table aria-label="Evening Pradosh vs. Post-Bhadra Holika Dahan Windows">'
+                    '<thead><tr><th scope="col">Window</th><th scope="col">Date &amp; Time (IST)</th><th scope="col">Scriptural Guidance</th></tr></thead>'
+                    '<tbody>'
+                    '<tr><td><strong>Evening Pradosh Muhurat</strong></td><td>Sun, Mar 21 · Delhi 6:33–8:55 PM · Kolkata 6:21–8:10 PM · Mumbai 6:50–9:12 PM</td><td>Primary community window after 6:21 PM IST Purnima onset</td></tr>'
+                    '<tr><td><strong>Bhadra Punchha</strong></td><td>Mon, Mar 22 · 1:26 AM – 2:31 AM</td><td>Secondary Bhadra-tail exception window if evening missed</td></tr>'
+                    '<tr><td><strong>Bhadra Mukha</strong></td><td>Mon, Mar 22 · 2:31 AM – 4:20 AM</td><td>Strictly avoid lighting the bonfire</td></tr>'
+                    '<tr><td><strong>Post-Bhadra Pre-Dawn Window</strong></td><td>Mon, Mar 22 · Delhi 5:14–6:23 AM · Kolkata 5:14–5:39 AM</td><td>Bhadra-free window after Bhadra ends at 5:14 AM IST</td></tr>'
+                    '</tbody></table></div>'
+                )
+                txt2 = re.sub(
+                    r"(<h2>Evening Pradosh vs\. Pre-Dawn Post-Bhadra Muhurat</h2>\s*<p>.*?</p>)",
+                    rf"\1{comp_tbl}",
+                    txt2,
+                    count=1,
+                    flags=re.S,
+                )
+        elif d == "holashtak-2027-dates-rules":
+            new_t = "Holashtak 2027: Mar 16–21 Start &amp; End Date, What to Avoid"
+            new_d = "Holashtak 2027 start date is Tuesday, March 16 and end date is Sunday, March 21 (Holika Dahan). Check North Indian rules and what auspicious tasks to pause."
+            txt2 = re.sub(r"<title>.*?</title>", f"<title>{new_t}</title>", txt2, count=1, flags=re.S)
+            txt2 = re.sub(r'<meta\s+property="og:title"\s+content="[^"]*"\s*/?>', f'<meta property="og:title" content="{new_t}" />', txt2, count=1)
+            txt2 = re.sub(r'<meta\s+name="description"\s+content="[^"]*"\s*/?>', f'<meta name="description" content="{new_d}" />', txt2, count=1)
+            txt2 = re.sub(r'<meta\s+property="og:description"\s+content="[^"]*"\s*/?>', f'<meta property="og:description" content="{new_d}" />', txt2, count=1)
+            if "Start Date (Tuesday, March 16, 2027)" not in txt2:
+                txt2 = txt2.replace(
+                    "<p>In North Indian Hindu tradition, the eight days leading up to Holika Dahan",
+                    "<p><strong>Holashtak 2027 Start Date is Tuesday, March 16, 2027, and End Date is Sunday, March 21, 2027 (Holika Dahan).</strong> In North Indian Hindu tradition, these eight days leading up to Holika Dahan",
+                    1,
+                )
+                txt2 = txt2.replace("<td>Holashtak Begins (Ashtami)</td>", "<td>Start Date (Phalguna Shukla Ashtami)</td>", 1)
+                txt2 = txt2.replace("<td>Holashtak Ends (Holika Dahan)</td>", "<td>End Date (Holika Dahan)</td>", 1)
+        elif d == "lathmar-holi-2027-barsana":
+            new_t = "Lathmar Holi 2027: Mar 16 Barsana &amp; Mar 17 Nandgaon Dates"
+            new_d = "Expected Lathmar Holi 2027 dates: Barsana Tue Mar 16, Nandgaon Wed Mar 17, Laddu Holi Mar 15. Check crowd entry timings, gear checklist, and safety tips."
+            txt2 = re.sub(r"<title>.*?</title>", f"<title>{new_t}</title>", txt2, count=1, flags=re.S)
+            txt2 = re.sub(r'<meta\s+property="og:title"\s+content="[^"]*"\s*/?>', f'<meta property="og:title" content="{new_t}" />', txt2, count=1)
+            txt2 = re.sub(r'<meta\s+name="description"\s+content="[^"]*"\s*/?>', f'<meta name="description" content="{new_d}" />', txt2, count=1)
+            txt2 = re.sub(r'<meta\s+property="og:description"\s+content="[^"]*"\s*/?>', f'<meta property="og:description" content="{new_d}" />', txt2, count=1)
+        elif d == "mathura-vrindavan-holi-2027":
+            new_t = "Mathura &amp; Vrindavan Holi 2027: 10-Day Braj Schedule"
+            new_d = "Plan Mathura &amp; Vrindavan Holi 2027 with the 10-day Braj schedule: Laddu Holi (Mar 15), Barsana Lathmar (Mar 16), Phoolon Holi (Mar 18), Huranga (Mar 23)."
+            txt2 = re.sub(r"<title>.*?</title>", f"<title>{new_t}</title>", txt2, count=1, flags=re.S)
+            txt2 = re.sub(r'<meta\s+property="og:title"\s+content="[^"]*"\s*/?>', f'<meta property="og:title" content="{new_t}" />', txt2, count=1)
+            txt2 = re.sub(r'<meta\s+name="description"\s+content="[^"]*"\s*/?>', f'<meta name="description" content="{new_d}" />', txt2, count=1)
+            txt2 = re.sub(r'<meta\s+property="og:description"\s+content="[^"]*"\s*/?>', f'<meta property="og:description" content="{new_d}" />', txt2, count=1)
+        elif d == "rang-panchami-2027":
+            new_t = "Rang Panchami 2027: Mar 27 Date, Tithi &amp; Indore Gair"
+            new_d = "Rang Panchami 2027 is Saturday, March 27 (5 days after Holi). Check Chaitra Panchami Tithi timings, Indore Rajwada Gair, and Maharashtra Shimga finale."
+            txt2 = re.sub(r"<title>.*?</title>", f"<title>{new_t}</title>", txt2, count=1, flags=re.S)
+            txt2 = re.sub(r'<meta\s+property="og:title"\s+content="[^"]*"\s*/?>', f'<meta property="og:title" content="{new_t}" />', txt2, count=1)
+            txt2 = re.sub(r'<meta\s+name="description"\s+content="[^"]*"\s*/?>', f'<meta name="description" content="{new_d}" />', txt2, count=1)
+            txt2 = re.sub(r'<meta\s+property="og:description"\s+content="[^"]*"\s*/?>', f'<meta property="og:description" content="{new_d}" />', txt2, count=1)
+            if "Rangpanchami" not in txt2:
+                txt2 = txt2.replace(
+                    "Observed on Chaitra Krishna Panchami, Rang Panchami 2027 lands on a convenient Saturday",
+                    "Observed on Chaitra Krishna Panchami, Rang Panchami (also spelled Rangpanchami) 2027 lands on a convenient Saturday",
+                    1,
+                )
         if 'src="/assets/og-holi-2027.jpg"' not in txt2:
             m_h1 = re.search(r"<h1[^>]*>(.*?)</h1>", txt2, re.S | re.I)
             pack_alt = html.escape(re.sub(r"<[^>]+>", "", m_h1.group(1)).strip() if m_h1 else "Holi 2027 Guide", quote=True)
