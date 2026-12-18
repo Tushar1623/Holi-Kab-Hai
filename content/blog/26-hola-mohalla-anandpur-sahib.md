@@ -1,10 +1,10 @@
 ---
-title: Hola Mohalla at Anandpur Sahib: Sikh Festival of Valour and Martial Arts
+title: "Hola Mohalla 2027 at Anandpur Sahib: Dates & Traditions"
 slug: hola-mohalla-anandpur-sahib
 target_keyword: hola mohalla
-meta_description: Hola Mohalla at Anandpur Sahib: the Sikh festival of martial arts, processions and langar, with visitor tips and dates to check.
-author: [AUTHOR NAME]
-last_updated: [DATE]
+meta_description: "Learn about Hola Mohalla 2027 at Sri Anandpur Sahib—initiated by Guru Gobind Singh Ji, featuring Gatka martial arts, Nihang horsemanship, and Langar."
+author: "Tushar Shaw"
+last_updated: "2026-12-18"
 ---
 
 # Hola Mohalla at Anandpur Sahib: Sikh Festival of Valour and Martial Arts
@@ -40,3 +40,35 @@ Guru Gobind Singh Ji started Hola Mohalla as a gathering where Sikhs could pract
 Anandpur Sahib is in Rupnagar district, Punjab. Buses and trains serve nearby towns, and the festival brings heavy traffic, so plan extra travel time.
 
 *Reviewed on [DATE].*
+
+## Historical Roots and Meaning
+
+Founded in **1701 CE** by **Sri Guru Gobind Singh Ji**, the tenth Sikh Guru, **Hola Mohalla** transformed the playful spring mood of Holi into an annual display of spiritual discipline, courage, and community service (*seva*). Rather than passive colour-throwing, *Khalsa* warriors gathered at **Sri Anandpur Sahib** (Punjab) for mock battles, archery, and *kirtan*.
+
+| Tradition | What Happens at Anandpur Sahib |
+| :--- | :--- |
+| **Gatka & Martial Drills** | Skilled demonstrations of traditional swordsmanship, *chakram*, and staff fighting |
+| **Nihang Cavalry Displays** | *Nihang* Singhs in royal blue *bana* performing bareback twin-horse riding and tent-pegging |
+| **Kirtan & Poetry (*Kavi Darbar*)** | Continuous *Gurbani* recitation at Takht Sri Kesgarh Sahib |
+| **24-Hour *Langar*** | Hundreds of community kitchens serving free warm meals to lakhs of pilgrims |
+
+## 2027 Timing Around Rangwali Holi
+
+Hola Mohalla follows the Nanakshahi / lunar *Chet* transition right alongside Holi—falling immediately after **Rangwali Holi (Monday, 22 March 2027)**, with multi-day gatherings across Anandpur Sahib and Kiratpur Sahib.
+
+## Visitor Etiquette at Takht Sri Kesgarh Sahib
+
+- **Cover your head** at all times inside Gurdwara premises and remove shoes at the *joda ghar*.
+- **Dress modestly** and refrain from tobacco, alcohol, or aggressive colour-throwing inside sacred precincts.
+- **Travel by train or early morning bus:** Highways from Chandigarh and Nangal see heavy pilgrim traffic during peak *Mahalla* procession day.
+
+## Frequently Asked Questions
+
+### Why is it called "Hola Mohalla" instead of "Holi"?
+"Hola" is the masculine form of Holi, and "Mohalla" refers to an organised mock army column or procession (*mahalla*) led between Gurdwara shrines.
+
+### Do Sikhs play with colours at Hola Mohalla?
+Yes—devotees often apply a joyful pinch of dry *gulal* to one another's foreheads or turbans as a sign of brotherhood alongside *kirtan* and *langar*.
+
+### Can non-Sikh visitors attend Anandpur Sahib during Hola Mohalla?
+Yes, everyone is warmly welcomed at Gurdwaras and *Langar* halls provided basic head-covering and shoe etiquette are respected.

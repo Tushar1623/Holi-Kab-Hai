@@ -1,10 +1,10 @@
 ---
-title: Thandai Recipe for Holi: Homemade Chilled Milk Drink
+title: "Thandai Recipe for Holi: Traditional Chilled Spiced Milk"
 slug: thandai-recipe
 target_keyword: thandai recipe
-meta_description: A homemade thandai recipe for Holi, made with almonds, fennel, poppy seeds and cardamom. Non-alcoholic, served chilled.
-author: [AUTHOR NAME]
-last_updated: [DATE]
+meta_description: "Prepare authentic homemade Holi thandai with soaked almonds, melon seeds, fennel, rose petals, and saffron—refreshing, aromatic, and easy to customize."
+author: "Tushar Shaw"
+last_updated: "2026-12-18"
 ---
 
 # Thandai Recipe for Holi: Homemade Chilled Milk Drink
@@ -44,3 +44,37 @@ Thandai is a chilled, spiced milk drink served on Holi. This recipe makes a fami
 Some traditional thandai recipes include bhang (cannabis). This recipe does not, and we don't recommend adding it. Intoxicants can cause harm, and it is illegal to sell or serve cannabis in many places.
 
 *Reviewed on [DATE].*
+
+## Spice & Nut Blend Proportions (Serves 6)
+
+Traditional Banarasi-style *thandai* tastes noticeably fresher than bottled syrups because whole nuts and cooling spices are ground into a silky paste:
+
+| Ingredient | Quantity | Flavour & Cooling Role |
+| :--- | :--- | :--- |
+| **Blanched Almonds & Cashews** | 1/4 cup + 2 tbsp | Creamy body without artificial thickeners |
+| **Melon Seeds (*Magaj*) & Poppy Seeds (*Khuskhus*)** | 2 tbsp + 1 tbsp | Classic nutty richness |
+| **Fennel Seeds (*Saunf*) & Green Cardamom** | 1.5 tbsp + 8 pods | Cooling digestive aroma |
+| **Black Peppercorns & Dried Rose Petals** | 8–10 corns + 2 tbsp | Gentle warmth that balances chilled milk |
+| **Full-Cream Milk & Saffron** | 1 litre + a pinch | Smooth base with golden colour |
+
+## Step-by-Step Preparation
+
+1. **Soak for 3–4 hours:** Soak almonds, cashews, melon seeds, poppy seeds, fennel, cardamom, and peppercorns in 1/2 cup water; peel the almonds afterwards.
+2. **Grind to a velvet paste:** Blend the soaked ingredients with dried rose petals and 2–3 tablespoons of milk until completely smooth.
+3. **Simmer & infuse:** Warm the remaining milk with saffron strands and sugar (or jaggery/date syrup) to taste, whisk in the nut paste, and simmer gently for 3–4 minutes.
+4. **Chill thoroughly:** Strain through a fine sieve if you prefer a silky drink, refrigerate for at least 3 hours, and serve over crushed ice with chopped pistachios.
+
+## Make-Ahead Thandai Masala Tip
+
+Dry-roast the nuts and spices lightly without water, grind into a fine powder, and store in a glass jar for up to a month—just whisk 2 tablespoons into chilled milk on **22 March 2027**.
+
+## Frequently Asked Questions
+
+### Can I make vegan or dairy-free *thandai* for guests?
+Yes. Replace cow's milk with unsweetened almond milk, oat milk, or thin coconut-almond milk for a naturally dairy-free version.
+
+### Why are black peppercorns added to a sweet cooling drink?
+A small pinch of black pepper cuts through heavy dairy richness and gives traditional *thandai* its signature subtle tingle.
+
+### How long does fresh homemade *thandai* stay good in the fridge?
+Chilled milk *thandai* keeps fresh for up to **48 hours** in a sealed glass bottle in the refrigerator.

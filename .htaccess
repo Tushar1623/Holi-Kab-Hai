@@ -1,60 +1,45 @@
+Options -Indexes
+
 # Force HTTPS and non-www (holikabhai.co.in) with 301 redirects
 <IfModule mod_rewrite.c>
 RewriteEngine On
 RewriteCond %{HTTPS} !=on [OR]
 RewriteCond %{HTTP_HOST} ^www\.holikabhai\.co\.in$ [NC]
 RewriteRule ^ https://holikabhai.co.in%{REQUEST_URI} [L,R=301]
+
+# Allow public /data/holi-2027.json; block /data/ directory and build-only JSON files
+RewriteRule ^data/?$ - [F,L]
+RewriteCond %{REQUEST_URI} !^/data/holi-2027\.json$ [NC]
+RewriteRule ^data/ - [F,L]
+
+# Consolidated thin/duplicate blog redirects (301)
+RewriteRule ^blog/holi-2027-kab-hai/?$ https://holikabhai.co.in/hi/holi-kab-hai-2027/ [R=301,L]
+RewriteRule ^blog/holika-dahan-2027-samay/?$ https://holikabhai.co.in/blog/holika-dahan-2027-muhurat/ [R=301,L]
+RewriteRule ^blog/holi-2027-din-aur-tarikh/?$ https://holikabhai.co.in/blog/holi-2027-calendar/ [R=301,L]
+RewriteRule ^blog/holi-purnima-2027/?$ https://holikabhai.co.in/blog/holi-2027-tithi/ [R=301,L]
+RewriteRule ^blog/holi-kobe-hobe-2027/?$ https://holikabhai.co.in/blog/holi-kobe-2027/ [R=301,L]
+RewriteRule ^blog/holi-2027-din-tarikh/?$ https://holikabhai.co.in/blog/holi-calendar-2027/ [R=301,L]
+RewriteRule ^blog/purnima-tithi-2027/?$ https://holikabhai.co.in/blog/holi-tithi-2027/ [R=301,L]
+RewriteRule ^blog/holi-2027-paschimbanga/?$ https://holikabhai.co.in/blog/dol-jatra-2027/ [R=301,L]
+RewriteRule ^blog/kolkata-holi-2027/?$ https://holikabhai.co.in/blog/dol-jatra-2027/ [R=301,L]
+RewriteRule ^blog/holi-in-kolkata/?$ https://holikabhai.co.in/blog/dol-jatra-2027-west-bengal/ [R=301,L]
+
+# Block internal repo/build directories and source files if deployed via Git
+RewriteRule ^(\.git|\.private|scripts|content|docs|__pycache__)(/|$) - [F,L]
+RewriteRule \.(py|md)$ - [F,L,NC]
+RewriteRule ^site\.config\.json$ - [F,L,NC]
 </IfModule>
 
-# BEGIN LSCACHE
-## LITESPEED WP CACHE PLUGIN - Do not edit the contents of this block! ##
-<IfModule LiteSpeed>
-RewriteEngine on
-CacheLookup on
-RewriteRule .* - [E=Cache-Control:no-autoflush]
-RewriteRule litespeed/debug/.*\.log$ - [F,L]
-RewriteRule \.litespeed_conf\.dat - [F,L]
+ErrorDocument 404 /404.html
 
-### marker ASYNC start ###
-RewriteCond %{REQUEST_URI} /wp-admin/admin-ajax\.php
-RewriteCond %{QUERY_STRING} action=async_litespeed
-RewriteRule .* - [E=noabort:1]
-### marker ASYNC end ###
-
-### marker DROPQS start ###
-CacheKeyModify -qs:fbclid
-CacheKeyModify -qs:gclid
-CacheKeyModify -qs:utm*
-CacheKeyModify -qs:_ga
-### marker DROPQS end ###
-
-</IfModule>
-## LITESPEED WP CACHE PLUGIN - Do not edit the contents of this block! ##
-# END LSCACHE
-# BEGIN NON_LSCACHE
-## LITESPEED WP CACHE PLUGIN - Do not edit the contents of this block! ##
-## LITESPEED WP CACHE PLUGIN - Do not edit the contents of this block! ##
-# END NON_LSCACHE
-# BEGIN WordPress
-<IfModule mod_expires.c>
-	ExpiresActive On
-	ExpiresByType image/jpg "access plus 1 year"
-	ExpiresByType image/jpeg "access plus 1 year"
-	ExpiresByType image/gif "access plus 1 year"
-	ExpiresByType image/png "access plus 1 year"
-	ExpiresByType text/css "access plus 1 month"
-	ExpiresByType application/pdf "access plus 1 month"
-	ExpiresByType text/javascript "access plus 1 month"
-	ExpiresByType image/x-icon "access plus 1 year"
-	ExpiresDefault "access plus 1 weeks"
-</IfModule>
-<IfModule mod_rewrite.c>
-RewriteEngine On
-RewriteBase /
-RewriteRule ^index\.php$ - [L]
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule . /index.php [L]
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
 </IfModule>
 
-# END WordPress
+# Allow iframe embedding for /embed/ only
+<If "%{REQUEST_URI} =~ m#^/embed/#">
+  Header unset X-Frame-Options
+  Header set Content-Security-Policy "frame-ancestors *"
+</If>

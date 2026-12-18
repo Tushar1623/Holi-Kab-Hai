@@ -1,10 +1,10 @@
 ---
-title: Holi Party Ideas: Fun, Safe and Colourful Celebrations at Home
+title: "Holi Party Ideas 2027: Fun, Safe Home & Terrace Themes"
 slug: holi-party-ideas
 target_keyword: holi party ideas
-meta_description: Holi party ideas for home and small gatherings: safe colour zones, music, food stations and games for all ages.
-author: [AUTHOR NAME]
-last_updated: [DATE]
+meta_description: "Host an unforgettable Holi 2027 party on your terrace or lawn—creative themes, herbal colour stations, DIY thandai bar, playlists, and easy clean-up ideas."
+author: "Tushar Shaw"
+last_updated: "2026-12-18"
 ---
 
 # Holi Party Ideas: Fun, Safe and Colourful Celebrations at Home
@@ -43,3 +43,31 @@ Ask guests to bring old clothes. Make it clear that no one should be coloured ag
 Lay down old sheets or tarpaulins before the party. Plan who will sweep, wash furniture and dispose of colour packets.
 
 *Reviewed on [DATE].*
+
+## 5 Crowd-Pleasing Holi Party Themes
+
+Give your **Monday, 22 March 2027** gathering structure so guests enjoy both colour play and relaxed food-and-music time:
+
+| Theme | Setup Idea | Best For |
+| :--- | :--- | :--- |
+| **Braj *Phoolon ki Holi*** | Baskets of marigold & rose petals + pastel *abir* bowls | Apartments, elders, and indoor-outdoor families |
+| **All-White *Gulal* Brunch** | White dress code, dry herbal *gulal* cones, acoustic folk | Young adults and great group photos |
+| **Eco Backyard Carnival** | *Pichkari* target games, *rangoli* corner, *dhol* hour | Families with kids |
+| **DIY *Thandai* & *Chaat* Lounge** | Shaded canopy with flavoured syrups, *chaat* counters, *gujiyas* | Daytime terrace parties |
+
+## Smooth Party Flow (10:00 AM – 2:30 PM)
+
+1. **Welcome & Barrier Station (10:00 AM):** Place small bottles of coconut oil, wet wipes, and spare sunglasses by the entrance so guests protect skin before starting.
+2. **Colour & Music Peak (10:30 AM – 12:30 PM):** Keep dry *gulal* in labelled bowls, use non-slip mats around wet areas, and enforce a strict **"no balloons / no throwing at faces"** house rule.
+3. **Refreshment & Clean-Up Transition (12:30 PM onwards):** Serve chilled *thandai*, *pani puri*, and *gujiya* under shaded seating, with hand-wash stations and dry towels ready.
+
+## Frequently Asked Questions
+
+### How much *gulal* should I buy per guest?
+Plan roughly **150–200 grams of herbal *gulal* per person** for a lively 2–3 hour gathering.
+
+### How do I protect terrace floor tiles from staining?
+Spread old cotton bedsheets or tarps under the main colour bowls, and sweep dry *gulal* before hosing down the floor.
+
+### What non-alcoholic drinks pair well with Holi snacks?
+Chilled saffron *thandai*, *aam panna*, rose *sharbat*, and *jeera* buttermilk keep guests refreshed in March heat.

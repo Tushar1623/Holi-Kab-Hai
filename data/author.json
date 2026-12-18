@@ -1,0 +1,13 @@
+{
+  "name": "Tushar Shaw",
+  "jobTitle": "Founder & Hindu Festival Calendar Researcher",
+  "bio": "Founder of HoliKabHai, sharing information, traditions, celebrations and updates about Holi.",
+  "profileUrl": "https://holikabhai.co.in/about/",
+  "sameAs": [
+    "https://github.com/Tushar1623"
+  ],
+  "city_muhurat_verified": true,
+  "march_22_23_audit_verified": true,
+  "methodology_note_unverified": "Timings are based on Purnimanta Panchang sunset/Bhadra calculations for IST; city-wise figures are undergoing final Drik Ganita verification.",
+  "methodology_note_verified": "Methodology: Timings verified against standard Drik Ganita (Purnimanta Panchang) astronomical parameters adjusted for local city sunrise/sunset (IST)."
+}

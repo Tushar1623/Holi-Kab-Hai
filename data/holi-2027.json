@@ -1,0 +1,19 @@
+{
+  "year": 2027,
+  "brand": "HoliKabHai",
+  "holika_dahan": {
+    "date": "2027-03-21",
+    "weekday": "Sunday",
+    "display": "Sunday, March 21, 2027",
+    "status": "verified"
+  },
+  "rangwali_holi": {
+    "date": "2027-03-22",
+    "weekday": "Monday",
+    "display": "Monday, March 22, 2027",
+    "status": "verified"
+  },
+  "calendar_note": "Drik Panchang and Time and Date place Holika Dahan on Sunday, March 21, 2027 and Rangwali Holi on Monday, March 22, 2027; some traditional Panchangs list March 23 due to the Pratipada Udaya Tithi sunrise rule.",
+  "license": "CC BY 4.0 (attribution required)",
+  "attribution": "Powered by HoliKabHai.co.in (https://holikabhai.co.in/)"
+}

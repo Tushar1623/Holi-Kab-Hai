@@ -1,0 +1,26 @@
+{
+  "brand": "HoliKabHai",
+  "header": [
+    {"label": "Holi 2027", "href": "/"},
+    {"label": "Muhurat", "href": "/blog/holika-dahan-2027-muhurat-timings/"},
+    {"label": "Puja Vidhi", "href": "/blog/holika-dahan-puja-vidhi/"},
+    {"label": "20-Year Calendar", "href": "/blog/holi-calendar-2026-2046/"},
+    {"label": "Holidays & Regional", "href": "/blog/holi-2027-holiday-list/"},
+    {"label": "All Guides", "href": "/blog/"}
+  ],
+  "languages": [
+    {"code": "en", "label": "EN", "href": "/"},
+    {"code": "hi", "label": "हिं", "href": "/hi/"},
+    {"code": "bn", "label": "বাং", "href": "/bn/"}
+  ],
+  "footer": [
+    {"label": "About", "href": "/about/"},
+    {"label": "Contact", "href": "/contact/"},
+    {"label": "FAQ", "href": "/#faq"},
+    {"label": "Safety", "href": "/#health"},
+    {"label": "Embed / Press Kit", "href": "/press/"},
+    {"label": "Privacy Policy", "href": "/privacy-policy/"},
+    {"label": "Terms of Service", "href": "/terms-of-service/"},
+    {"label": "Disclaimer", "href": "/disclaimer/"}
+  ]
+}
