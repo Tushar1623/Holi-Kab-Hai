@@ -78,6 +78,13 @@ def main() -> int:
     def record(ok: bool, cat: str, target: str, detail: str):
         results.append((ok, cat, target, detail))
 
+    # 0. Probe root Server header
+    server_hdr = "(unknown)"
+    try:
+        _, rhdrs, _ = http_request(base + "/", timeout, method="HEAD", follow=True)
+        server_hdr = get_header(rhdrs, "Server") or "(unset)"
+    except Exception as exc:
+        server_hdr = f"(probe failed: {exc})"
     # 1. 10 Consolidated 301 Redirect Checks (No Auto-Follow)
     redirects = load_htaccess_redirects()
     if len(redirects) != 10:
@@ -207,6 +214,7 @@ def main() -> int:
             root_xml = ET.fromstring(sitemap_txt)
             ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
             sitemap_locs = {el.text.strip() for el in root_xml.findall(".//sm:loc", ns) if el.text}
+            record(len(sitemap_locs) == 124, "SITEMAP", "/sitemap.xml", f"urls={len(sitemap_locs)} (expected 124)")
         except Exception as exc:
             record(False, "SITEMAP", "/sitemap.xml", f"XML parse error: {exc}")
 
@@ -224,7 +232,7 @@ def main() -> int:
     # Print summary table
     passed = sum(1 for r in results if r[0])
     failed = len(results) - passed
-    print(f"\n=== Live Deployment Verification ({base}) ===")
+    print(f"\n=== Live Deployment Verification ({base} | Server: {server_hdr}) ===")
     for ok, cat, target, detail in results:
         tag = "PASS" if ok else "FAIL"
         print(f"[{tag}] {cat:<7} | {target:<46} | {detail}")

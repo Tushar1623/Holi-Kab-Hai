@@ -958,10 +958,78 @@ def clean_pack_pages(generated_slugs: set[str], author: dict) -> int:
         txt2 = txt2.replace("hindutone.com", "holikabhai.co.in")
         if '<meta property="og:site_name"' not in txt2:
             txt2 = txt2.replace("</head>", '  <meta property="og:site_name" content="HoliKabHai">\n</head>', 1)
+
+        def _fix_pack_ld(m):
+            try:
+                obj = json.loads(m.group(1))
+            except Exception:
+                return m.group(0)
+            items = obj if isinstance(obj, list) else [obj]
+            changed = False
+            for it in items:
+                if isinstance(it, dict) and it.get("@type") in ("Article", "BlogPosting"):
+                    pub = it.get("publisher")
+                    if not isinstance(pub, dict):
+                        pub = {"@type": "Organization", "name": "HoliKabHai"}
+                        it["publisher"] = pub
+                        changed = True
+                    if not isinstance(pub.get("logo"), dict) or not pub["logo"].get("url"):
+                        pub["logo"] = {
+                            "@type": "ImageObject",
+                            "url": f"{BASE_URL}/assets/logo.png",
+                            "width": 512,
+                            "height": 512,
+                        }
+                        changed = True
+            if not changed:
+                return m.group(0)
+            return f'<script type="application/ld+json">{json.dumps(obj, ensure_ascii=False)}</script>'
+
+        txt2 = re.sub(r'<script type="application/ld\+json">(.*?)</script>', _fix_pack_ld, txt2, flags=re.S)
+
         if txt2 != txt:
             open(p, "w", encoding="utf-8").write(txt2)
         count += 1
     return count
+
+
+def render_shop_html(aff_cfg: dict) -> str:
+    if not aff_cfg.get("enabled"):
+        return ""
+    amz_tag = aff_cfg.get("amazon_tag", "").strip()
+    flp_id = aff_cfg.get("flipkart_affid", "").strip()
+    amz_suffix = f"&tag={amz_tag}" if amz_tag else ""
+    flp_suffix = f"&affid={flp_id}" if flp_id else ""
+    cards = [
+        ("🌿", "Natural Herbal Gulal Set", "CSIR-certified organic colors made from flowers, turmeric, and neem. 6-color set. Safe for children and sensitive skin.", "natural+herbal+gulal+holi+colors", "natural+herbal+holi+gulal"),
+        ("💦", "High-Capacity Pichkari", "5–10 litre water gun with shoulder strap. Long-range, pressure-adjustable nozzle. Popular with teens and adults.", "holi+pichkari+large", "holi+pichkari+large"),
+        ("🥽", "UV Protection Goggles", "Wraparound anti-splash goggles with UV400 protection. Essential for eye safety during Holi. Fits over prescription glasses.", "holi+protective+goggles", "holi+goggles+uv+protection"),
+        ("🫙", "Organic Coconut Oil (Pre-Holi Protection)", "Cold-pressed, virgin coconut oil — the gold standard for pre-Holi skin and hair protection. 500ml jar. USDA Organic certified.", "virgin+coconut+oil+organic+holi", "virgin+coconut+oil+cold+pressed"),
+        ("👕", "Holi White T-Shirts (Pack of 2–3)", "Traditional white cotton kurtas or tees for the full rainbow Holi experience. 100% cotton, pre-washed, color-absorbent. Old Festival classics.", "white+cotton+tshirt+holi", "white+holi+tshirt+pack"),
+        ("🍬", "Ready-Made Gujiya (Gift Pack)", "Authentic North Indian Gujiya — mawa-stuffed, deep-fried, and ready to gift. Ordered online, delivered fresh before Holi.", "gujiya+holi+sweets+gift", "gujiya+gift+pack"),
+    ]
+    cards_html = "\n".join(
+        f'''      <div class="affl-card">
+        <div class="affl-ico">{ico}</div>
+        <div class="affl-name">{name}</div>
+        <div class="affl-desc">{desc}</div>
+        <div class="affl-btns">
+          <a href="https://www.amazon.in/s?k={aq}{amz_suffix}" class="affl-btn btn-amz" target="_blank" rel="sponsored nofollow noopener">Amazon</a>
+          <a href="https://www.flipkart.com/search?q={fq}{flp_suffix}" class="affl-btn btn-flip" target="_blank" rel="sponsored nofollow noopener">Flipkart</a>
+        </div>
+      </div>'''
+        for ico, name, desc, aq, fq in cards
+    )
+    return f'''<section class="sec affl-sec" id="shop">
+  <div class="wrap">
+    <h2 class="sec-ttl" style="text-align:center">Holi Shopping: Natural Colors, Pichkaris &amp; More</h2>
+    <p class="sec-sub" style="text-align:center;margin:0 auto 28px">Curated picks for a safe, colorful, and eco-friendly Holi 2027.</p>
+    <div class="affl-grid">
+{cards_html}
+    </div>
+    <p class="affl-disclaimer" data-nosnippet>⚠️ Disclosure: Outbound links above may include affiliate links; we may earn a commission at no extra cost to you. Always verify product labels and certifications before purchase.</p>
+  </div>
+</section>'''
 
 
 def inject_into_index(nav: dict, cities: list[dict]) -> None:
@@ -976,6 +1044,12 @@ def inject_into_index(nav: dict, cities: list[dict]) -> None:
     raw = re.sub(r"(<!-- BEGIN:nav -->).*?(<!-- END:nav -->)", rf"\1\r\n{nav_html}\r\n\2", raw, count=1, flags=re.S)
     raw = re.sub(r"(<!-- BEGIN:footer -->).*?(<!-- END:footer -->)", rf"\1\r\n{footer_html}\r\n\2", raw, count=1, flags=re.S)
     raw = re.sub(r"(<!-- BEGIN:city-json -->).*?(<!-- END:city-json -->)", rf'\1\r\n<script id="city-timings-data" type="application/json">{city_json}</script>\r\n\2', raw, count=1, flags=re.S)
+
+    aff_path = os.path.join(ROOT, "data", "affiliates.json")
+    if os.path.isfile(aff_path) and "<!-- BEGIN:shop -->" in raw:
+        aff_cfg = json.load(open(aff_path, "r", encoding="utf-8"))
+        shop_html = render_shop_html(aff_cfg).replace("\n", "\r\n")
+        raw = re.sub(r"(<!-- BEGIN:shop -->).*?(<!-- END:shop -->)", rf"\1\r\n{shop_html}\r\n\2", raw, count=1, flags=re.S)
 
     with open(idx_path, "w", encoding="utf-8", newline="") as f:
         f.write(raw)
