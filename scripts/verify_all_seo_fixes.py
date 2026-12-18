@@ -195,9 +195,43 @@ def main() -> int:
         if l.startswith(BASE_URL) and not os.path.exists(resolve_internal(l[len(BASE_URL):])):
             errors.append(f"sitemap.xml broken URL: {l}")
 
-    # 10. Check HOLI_SCHEDULE & tick() preserved + og:image / author draft warnings
+    # 10. Check HOLI_SCHEDULE & tick() preserved + Point 2 factual & snippet regression guards
     if "function tick()" not in idx_txt or "const HOLI_SCHEDULE=" not in idx_txt:
         errors.append("HOLI_SCHEDULE or tick() missing in index.html")
+
+    stale_panchang = [
+        "~4:00 PM", "~6:00 PM", "~6:30 PM", "midnight IST",
+        "Feb 12", "February 12", "Feb 13", "February 13",
+        "Mar 10, Sat", "Thu, March 9", "Friday, March 10, 2028",
+    ]
+    for check_path in [
+        os.path.join(ROOT, "index.html"),
+        os.path.join(ROOT, "hi", "index.html"),
+        os.path.join(ROOT, "bn", "index.html"),
+        os.path.join(ROOT, "hi", "holi-kab-hai-2027", "index.html"),
+        os.path.join(ROOT, "data", "holi_dates.json"),
+        os.path.join(ROOT, "data", "holi-2027.json"),
+    ]:
+        ct = open(check_path, "r", encoding="utf-8", errors="ignore").read()
+        for sp in stale_panchang:
+            if sp in ct:
+                errors.append(f"{os.path.relpath(check_path, ROOT)} contains stale Panchang string {sp!r}")
+
+    for req_str in ("6:21 PM", "4:13 PM", "6:33 PM", "8:55 PM", "2:31 AM", "4:20 AM", "March 16", "March 17", "/blog/lathmar-holi-2027-barsana/", "2026-03-04", "March 4, 2026", "2028-03-11", "March 11, 2028"):
+        if req_str not in idx_txt:
+            errors.append(f"index.html missing verified Point 2 string {req_str!r}")
+
+    for hf in html_files:
+        ht = open(hf, "r", encoding="utf-8", errors="ignore").read()
+        if "to the fullest extent permitted by" in ht.lower():
+            if not re.search(r'<div[^>]*data-nosnippet[^>]*>.*?to the fullest extent permitted by.*?</div>', ht, re.S | re.I):
+                errors.append(f"{os.path.relpath(hf, ROOT)} has liability boilerplate outside data-nosnippet")
+
+    for noindex_legal in ("terms-of-service", "disclaimer", "privacy-policy"):
+        lt = open(os.path.join(ROOT, noindex_legal, "index.html"), "r", encoding="utf-8").read()
+        if "noindex, follow" not in lt:
+            errors.append(f"{noindex_legal}/index.html missing noindex, follow")
+
     m_og = re.search(r'property="og:image"[^>]*content="([^"]+)"', idx_txt)
     if m_og and not os.path.isfile(resolve_internal(m_og.group(1))):
         warnings.append(f"OG_IMAGE_PATH missing on disk (owner to supply raster): {m_og.group(1)}")
