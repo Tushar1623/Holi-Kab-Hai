@@ -1,58 +1,66 @@
 ---
-title: "2027 Mein Holi Kab Hai? March 21 or 22 & Muhurat Guide"
+title: "2027 Mein Holi Kab Hai? Date, Holika Dahan & Muhurat"
 slug: 2027-mein-holi-kab-hai
-target_keyword: 2027 में होली कब है
+target_keyword: 2027 mein holi kab hai
 english_equivalent: when is holi in 2027
-meta_description: "2027 Mein Holi Kab Hai? Holika Dahan is Sunday, March 21 and Rangwali Holi is Monday, March 22, 2027. Check Bhadra Kaal, city timings & Hindi guide."
+meta_description: "2027 mein Holi Monday, March 22 aur Holika Dahan Sunday, March 21 ko hai. March 22 vs 23 confusion, Bhadra Kaal, Delhi Muhurat aur holiday status dekhein."
 author: "Tushar Shaw"
 last_updated: "2026-12-18"
 ---
 
-# 2027 में होली कब है? पूरे साल का आसान गाइड
+# 2027 Mein Holi Kab Hai? Date, Holika Dahan Muhurat & Chhoti Holi
 
-2027 में होली **22 मार्च (सोमवार)** को है। होलिका दहन **21 मार्च (रविवार)** को होगा।
+Agar aap search kar rahe hain ki **2027 mein Holi kab hai**, toh seedha aur verified answer yeh hai: **Holika Dahan (Chhoti Holi) Sunday, March 21, 2027** ki shaam ko hogi, aur **Rangwali Holi (Dhulandi / main colour day) Monday, March 22, 2027** ko manayi jayegi.
 
-## होली की तारीख कैसे तय होती है?
+Kuch traditional sunrise-based (Pratipada Udaya Tithi) calendars **Tuesday, March 23, 2027** bhi dikhate hain, lekin Drik Panchang aur India ke zyadaatar states mein main Holi **Monday, March 22, 2027** ko hi celebrate ki jayegi. March 22 aur 23 ke beech ki poori wajah samajhne ke liye hamara [March 22 vs. March 23 Panchang Guide](/blog/why-some-calendars-say-holi-23-march-2027/) padhein.
 
-होली फाल्गुन पूर्णिमा के दिन मनाई जाती है। पूर्णिमा की तारीख चंद्रमा की गति से तय होती है, इसलिए यह हर साल अलग तारीख पर पड़ती है।
+## Ek Nazar Mein: Holi 2027 Dates & Timings Table
 
-## 2026 और 2027 की तुलना
+| Event (2027) | Date | Day | Verified Key Detail (Drik Panchang, IST) |
+| :--- | :--- | :--- | :--- |
+| **Phalguna Purnima Shuru** | March 21, 2027 | Sunday | Shaam **6:21 PM IST** se shuru |
+| **Holika Dahan (Chhoti Holi)** | March 21, 2027 | Sunday | New Delhi Pradosh window: **6:33 PM – 8:55 PM IST** |
+| **Bhadra Kaal Warning** | Mar 21 – Mar 22 | Sun–Mon | **6:21 PM (Mar 21)** se **5:14 AM IST (Mar 22)** tak; Bhadra Mukha (**2:31 AM – 4:20 AM**) mein dahan na karein |
+| **After-Bhadra Dahan (Delhi)** | March 22, 2027 | Monday | Subah **5:14 AM – 6:23 AM IST** (Bhadra Punchha: 1:26 AM – 2:31 AM) |
+| **Phalguna Purnima Khatam** | March 22, 2027 | Monday | Shaam **4:13 PM IST** par samapt |
+| **Rangwali Holi / Dol Purnima** | March 22, 2027 | Monday | Poore India mein main Holi aur Bengal mein Dol Jatra (7 Chaitra 1433) |
 
-| वर्ष | होलिका दहन | रंगवाली होली |
-|---|---|---|
-| 2026 | मंगलवार, 3 मार्च 2026 | बुधवार, 4 मार्च 2026 |
-| 2027 | रविवार, 21 मार्च | सोमवार, 22 मार्च |
+## Holika Dahan 2027 Muhurat aur Bhadra Kaal Rules
 
-## याद रखने का आसान तरीका
+2027 mein **Phalguna Purnima** Sunday, March 21 ko shaam **6:21 PM IST** se shuru hokar Monday, March 22 ko shaam **4:13 PM IST** tak rahegi. Kyunki Purnima shuru hote hi **Bhadra Kaal** lag raha hai (6:21 PM se 5:14 AM IST), isliye log dahan ke samay ko lekar kaafi sawal poochhte hain:
 
-अगर आप फाल्गुन पूर्णिमा की तारीख जानते हैं, तो होली की तारीख आसानी से पता लगा सकते हैं।
+- **New Delhi Pradosh Window:** Shaam **6:33 PM se 8:55 PM IST** (March 21).
+- **Bhadra Mukha (Strictly Avoid):** Raat **2:31 AM se 4:20 AM IST** (March 22) — is samay Holika Dahan bilkul nahi kiya jata.
+- **Bhadra Punchha & After-Bhadra:** Bhadra Punchha **1:26 AM – 2:31 AM IST** aur New Delhi after-Bhadra window **5:14 AM – 6:23 AM IST** (March 22) hai.
 
-*तारीखें [तारीख] को जाँची गईं। प्रकाशन से पहले 2026 की तारीखें पंचांग से मिलाएँ।*
+Har shahar mein sunset aur sunrise thoda alag hota hai—eastern cities jaise Kolkata (sunset 5:47 PM IST) mein bhi Holika Dahan Muhurat **6:21 PM IST** par Purnima shuru hone ke baad hi start hota hai (`6:21 PM – 8:10/8:11 PM IST`). Apne shahar ke exact timing ke liye hamara [City-Wise Holika Dahan 2027 Muhurat Guide](/blog/holika-dahan-2027-muhurat-timings/) ya [English Homepage (/)](/) par 14-city Quick-Check widget zaroor dekhein.
 
-## 2027 होली पंचांग की पूरी सारणी (Drik Panchang, IST)
+## Bank, School & Office Holiday Status (March 22, 2027)
 
-अगर आप 2027 में यात्रा, छुट्टी या पूजा की योजना बना रहे हैं, तो नीचे दी गई आधिकारिक तिथियाँ और समय नोट कर लें:
+Kyunki Holika Dahan **Sunday (March 21)** ko aur Rangwali Holi **Monday (March 22)** ko pad rahi hai, Saturday–Sunday–Monday ka ek **3-day long weekend** ban raha hai. Zyadaatar North aur East Indian states mein **Monday, March 22, 2027** ko Holi / Dol Jatra ki chhutti rehti hai, lekin **bank, school aur office holidays hamesha official state government aur RBI notification ke adheen (subject to official state notification) hote hain**. Banking aur zaroori kaam Friday (March 19) tak nipta lena safe rehta hai.
 
-| विवरण | तिथि एवं समय (IST, नई दिल्ली) |
-| :--- | :--- |
-| **फाल्गुन पूर्णिमा आरंभ** | रविवार, 21 मार्च 2027 — शाम 6:21 बजे |
-| **फाल्गुन पूर्णिमा समाप्त** | सोमवार, 22 मार्च 2027 — शाम 4:13 बजे |
-| **भद्रा काल (अनिष्टकारी काल)** | 21 मार्च शाम 6:21 PM से 22 मार्च सुबह 5:14 AM तक |
-| **होलिका दहन प्रदोष मुहूर्त (दिल्ली)** | रविवार, 21 मार्च 2027 — शाम 6:33 PM से रात 8:55 PM |
-| **भद्रा समाप्ति के बाद दहन समय** | सोमवार, 22 मार्च 2027 — सुबह 5:14 AM से 6:23 AM |
-| **रंगवाली होली / धुलंडी** | सोमवार, 22 मार्च 2027 (पूरे दिन) |
+## Regional & State Holi 2027 Guides
 
-## 21 या 22 मार्च? सारांश में सही बात समझें
+Alag-alag states mein Holi ke naam, sunrise/sunset timings aur local rituals dekhne ke liye yeh verified guides check karein:
 
-कई लोग सोशल मीडिया पर अलग-अलग तारीख देखकर उलझन में पड़ जाते हैं। सरल नियम यह है कि **21 मार्च 2027 (रविवार)** की शाम को **होलिका दहन** (छोटी होली) होगी, और उसके अगले दिन **22 मार्च 2027 (सोमवार)** को **रंगवाली होली** खेली जाएगी। कुछ पारंपरिक पंचांग सूर्योदय-व्यापिनी प्रतिपदा के कारण 23 मार्च का उल्लेख करते हैं, लेकिन मुख्य पंचांग और अधिकांश राज्यों में रंगों का पर्व **22 मार्च** को ही मनाया जाएगा।
+- **Hindi & English Hubs:** [English Holi 2027 Home (/)](/) · [Hindi Holi 2027 Main Guide](/hi/holi-kab-hai-2027/)
+- **State-Wise 2027 Guides:** [West Bengal (Dol Jatra)](/blog/dol-jatra-2027-west-bengal/) · [Uttar Pradesh (Braj / Lathmar)](/blog/holi-2027-date-uttar-pradesh/) · [Bihar (Phagua)](/blog/holi-2027-date-bihar/) · [Maharashtra](/blog/holi-2027-date-maharashtra/) · [Gujarat](/blog/holi-2027-date-gujarat/) · [Odisha (Dola Purnima)](/blog/holi-2027-date-odisha/)
 
-## अक्सर पूछे जाने वाले प्रश्न (FAQ)
+*(Braj expected 2027 dates: Barsana Laddu Mar Holi Monday, March 15; Barsana Lathmar Holi Tuesday, March 16; Nandgaon Lathmar Holi Wednesday, March 17, 2027 — final temple schedule local trust confirm karta hai.)*
 
-### 2027 में ब्रज की लठमार होली कब होने की संभावना है?
-संभावित पंचांग के अनुसार सोमवार 15 मार्च को बरसाना में लड्डू मार होली, मंगलवार 16 मार्च को बरसाना लठमार होली और बुधवार 17 मार्च 2027 को नंदगांव लठमार होली मनाई जाएगी।
+## Aksar Pooche Jaane Wale Sawal (Hinglish FAQ)
 
-### क्या 2027 में होली सोमवार को पड़ने से लंबा वीकेंड मिलेगा?
-जी हाँ, शनिवार 20 मार्च, रविवार 21 मार्च (होलिका दहन) और सोमवार 22 मार्च (होली अवकाश) मिलकर एक शानदार तीन दिवसीय अवकाश सप्ताहंत बनाते हैं।
+### 1. 2027 mein Holi kis date aur kis din hai?
+2027 mein **Rangwali Holi (Dhulandi) Monday, March 22, 2027** ko hai, aur **Holika Dahan (Chhoti Holi) Sunday, March 21, 2027** ki shaam ko hogi.
 
-### होलिका दहन के लिए भद्रा का क्या नियम है?
-भद्रा मुख (22 मार्च रात 2:31 AM – 4:20 AM) में होलिका दहन पूरी तरह वर्जित माना जाता है; अधिक जानकारी के लिए हमारा [होलिका दहन मुहूर्त गाइड](/blog/holika-dahan-2027-muhurat/) देखें।
+### 2. Kuch calendars mein Holi 23 March 2027 kyun likhi hai?
+Kuch traditional regional calendars **Pratipada Udaya Tithi** (sunrise rule) ke hisaab se Tuesday, March 23 dikhate hain, jabki Drik Panchang aur zyadaatar states mein main Holi **March 22** ko manayi jayegi.
+
+### 3. 2027 mein Holika Dahan ka Bhadra Kaal kab se kab tak hai?
+Drik Panchang (IST) ke mutabik Bhadra Kaal **March 21 shaam 6:21 PM** se **March 22 subah 5:14 AM** tak rahega, jisme **Bhadra Mukha (2:31 AM – 4:20 AM)** mein dahan varjit hota hai.
+
+### 4. Kya Monday, March 22, 2027 ko bank aur school band rahenge?
+Aksar states mein Monday, March 22 ko Holi / Dol Jatra ki chhutti hoti hai, lekin final bank aur school holiday aapke state ki official notification aur RBI list par depend karti hai.
+
+### 5. Agle saal 2028 mein Holi kab hogi?
+Drik Panchang ke mutabik **2028** mein Holika Dahan **Friday, March 10, 2028** ko aur Rangwali Holi **Saturday, March 11, 2028** ko hogi.
