@@ -1,0 +1,316 @@
+"""Unified pure-Python (stdlib only) verification suite for all SEO overhaul phases."""
+
+from __future__ import annotations
+
+import ast
+import datetime
+import html as html_lib
+import json
+import os
+import re
+import subprocess
+import sys
+import xml.etree.ElementTree as ET
+
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+if SCRIPT_DIR not in sys.path:
+    sys.path.insert(0, SCRIPT_DIR)
+
+import astronomy
+
+ROOT = os.path.dirname(SCRIPT_DIR)
+BASE_URL = "https://holikabhai.co.in"
+
+
+def resolve_internal(href: str) -> str:
+    clean = href.split("#")[0]
+    if not clean:
+        return os.path.join(ROOT, "index.html")
+    rel = clean.lstrip("/")
+    if rel.endswith("/"):
+        return os.path.join(ROOT, rel, "index.html")
+    return os.path.join(ROOT, rel)
+
+
+def main() -> int:
+    errors: list[str] = []
+    warnings: list[str] = []
+
+    author = json.load(open(os.path.join(ROOT, "data", "author.json"), "r", encoding="utf-8"))
+    nav = json.load(open(os.path.join(ROOT, "data", "nav.json"), "r", encoding="utf-8"))
+    holi_dates = json.load(open(os.path.join(ROOT, "data", "holi_dates.json"), "r", encoding="utf-8"))
+    states = json.load(open(os.path.join(ROOT, "data", "states_holi_2027.json"), "r", encoding="utf-8"))
+
+    # 1. Check index.html & built HTML for [VERIFY], HinduTone, hindutone.com, [YOUR FULL NAME], empty sameAs
+    idx_txt = open(os.path.join(ROOT, "index.html"), "r", encoding="utf-8").read()
+    html_files = [
+        os.path.join(ROOT, "index.html"),
+        os.path.join(ROOT, "404.html"),
+        os.path.join(ROOT, "blog", "index.html"),
+        os.path.join(ROOT, "hi", "index.html"),
+        os.path.join(ROOT, "bn", "index.html"),
+        os.path.join(ROOT, "hi", "holi-kab-hai-2027", "index.html"),
+        os.path.join(ROOT, "press", "index.html"),
+        os.path.join(ROOT, "about", "index.html"),
+        os.path.join(ROOT, "contact", "index.html"),
+        os.path.join(ROOT, "privacy-policy", "index.html"),
+        os.path.join(ROOT, "terms-of-service", "index.html"),
+        os.path.join(ROOT, "disclaimer", "index.html"),
+    ]
+    for d in sorted(os.listdir(os.path.join(ROOT, "blog"))):
+        p = os.path.join(ROOT, "blog", d, "index.html")
+        if os.path.isfile(p):
+            html_files.append(p)
+
+    forbidden_tokens = [
+        "[VERIFY", "[AUTHOR NAME]", "[DATE]", "[ADD:", "[जाँचें]", "[যাচাই করুন]",
+        "[Operator", "[Contact Email", "[Postal Address", "[Effective Date", "[Form Handler",
+        "YOUR_FORM_ID", "DRAFT:", "HinduTone", "hindutone.com", "[YOUR FULL NAME]", "[FILL IN REAL FULL NAME]",
+        "Holi Ka Bhai", "1111111111", "2222222222", "3333333333", "4444444444", "5555555555", "infeed-ad-row",
+    ]
+    for hf in html_files:
+        txt = open(hf, "r", encoding="utf-8", errors="ignore").read()
+        for bad in forbidden_tokens + ["og-holi-2026"]:
+            if bad.lower() in txt.lower():
+                errors.append(f"{os.path.relpath(hf, ROOT)} contains forbidden string {bad!r}")
+        if 'class="topic-tag"' in txt:
+            errors.append(f"{os.path.relpath(hf, ROOT)} still contains raw .topic-tag keyword dump")
+        if '"sameAs": []' in txt or '"sameAs":[]' in txt or '"sameAs": [""]' in txt:
+            errors.append(f"{os.path.relpath(hf, ROOT)} contains empty sameAs array")
+
+    # 2. Check 20-year calendar weekdays & 2028/2030 dates
+    dates_by_y = {e["year"]: e for e in holi_dates}
+    if dates_by_y[2028]["rangwali_holi"] != "2028-03-11" or dates_by_y[2030]["rangwali_holi"] != "2030-03-20":
+        errors.append("2028/2030 dates mismatch in data/holi_dates.json")
+    if dates_by_y[2032]["rangwali_holi"] != "2032-03-27" or dates_by_y[2038]["rangwali_holi"] != "2038-03-21" or dates_by_y[2043]["rangwali_holi"] != "2043-03-26":
+        errors.append("2032/2038/2043 Adhika Maas dates mismatch in data/holi_dates.json")
+    for e in holi_dates:
+        dh = datetime.date.fromisoformat(e["holika_dahan"])
+        dr = datetime.date.fromisoformat(e["rangwali_holi"])
+        if dh.strftime("%A") != e["holika_dahan_weekday"] or dr.strftime("%A") != e["rangwali_holi_weekday"]:
+            errors.append(f"Weekday mismatch for {e['year']}")
+
+    # 3. Check nav & footer consistency across /, /blog/, and posts
+    expected_nav_hrefs = [x["href"] for x in nav["header"]]
+    expected_foot_hrefs = [x["href"] for x in nav["footer"]]
+    for hf in (
+        os.path.join(ROOT, "index.html"),
+        os.path.join(ROOT, "blog", "index.html"),
+        os.path.join(ROOT, "blog", "holi-faq", "index.html"),
+        os.path.join(ROOT, "hi", "holi-kab-hai-2027", "index.html"),
+        os.path.join(ROOT, "blog", "holi-kobe-2027", "index.html"),
+    ):
+        txt = open(hf, "r", encoding="utf-8").read()
+        for h in expected_nav_hrefs + expected_foot_hrefs:
+            if f'href="{h}"' not in txt:
+                errors.append(f"{os.path.relpath(hf, ROOT)} missing shared nav/footer href {h}")
+
+    # 4. Check EN/HI titles, meta descriptions, #scent-match-bar -> March 23 spoke
+    m_t = re.search(r"<title>(.*?)</title>", idx_txt, re.S)
+    m_d = re.search(r'<meta\s+name="description"[^>]*content="([^"]*)"', idx_txt, re.I)
+    en_title = html_lib.unescape(m_t.group(1)).strip() if m_t else ""
+    en_desc = html_lib.unescape(m_d.group(1)).strip() if m_d else ""
+    if not (50 <= len(en_title) <= 60):
+        errors.append(f"EN title length {len(en_title)} not in 50-60")
+    if not (140 <= len(en_desc) <= 155):
+        errors.append(f"EN meta description length {len(en_desc)} not in 140-155")
+    if "/blog/why-some-calendars-say-holi-23-march-2027/" not in idx_txt:
+        errors.append("index.html missing #scent-match-bar link to /blog/why-some-calendars-say-holi-23-march-2027/")
+
+    hi_hub = open(os.path.join(ROOT, "hi", "holi-kab-hai-2027", "index.html"), "r", encoding="utf-8").read()
+    hi_t = html_lib.unescape(re.search(r"<title>(.*?)</title>", hi_hub, re.S).group(1)).strip()
+    if not (50 <= len(hi_t) <= 60):
+        errors.append(f"HI hub title length {len(hi_t)} not in 50-60: {len(hi_t)}")
+
+    # 5. Check static JSON-LD blocks on index.html & Event gate
+    schema_tags = re.findall(r'<script id="(schema-[^"]+)" type="application/ld\+json">(.*?)</script>', idx_txt, re.S)
+    if len(schema_tags) == 0:
+        errors.append("index.html has 0 static schema-* JSON-LD blocks")
+    for sid, body in schema_tags:
+        if not body.strip():
+            errors.append(f"#{sid} is empty")
+            continue
+        parsed = json.loads(body)
+        if not author.get("march_22_23_audit_verified", False):
+            items = parsed if isinstance(parsed, list) else [parsed]
+            if any(isinstance(it, dict) and it.get("@type") == "Event" for it in items):
+                errors.append(f"#{sid} emitted Event JSON-LD while march_22_23_audit_verified is false")
+
+    # 6. Check astronomy.py stdlib only & 14 cities + Kolkata/Bhubaneswar wording
+    tree = ast.parse(open(os.path.join(ROOT, "scripts", "astronomy.py"), "r", encoding="utf-8").read())
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            for a in node.names:
+                if a.name.split(".")[0] not in {"__future__", "datetime", "math"}:
+                    errors.append(f"astronomy.py non-stdlib import: {a.name}")
+    m_city = re.search(r'<script id="city-timings-data" type="application/json">(.*?)</script>', idx_txt, re.S)
+    cities = json.loads(m_city.group(1)) if m_city else []
+    if len(cities) != 14:
+        errors.append(f"Expected 14 cities in index.html, got {len(cities)}")
+    for c in cities:
+        if c["city"] == "Kolkata" and "7 Chaitra 1433" not in c["holiday_note"]:
+            errors.append("Kolkata missing Dol Purnima 7 Chaitra 1433 wording")
+        if c["city"] == "Bhubaneswar" and "udaya tithi" not in c["holiday_note"].lower():
+            errors.append("Bhubaneswar missing udaya tithi wording")
+
+    # 7. Check 6 state pages
+    for s in states:
+        sp = os.path.join(ROOT, "blog", s["slug"], "index.html")
+        if not os.path.isfile(sp):
+            errors.append(f"Missing state page {sp}")
+
+    # 8. Check reciprocal hreflang on /, /hi/, /bn/ & zero title cannibalization between /hi/ and /hi/holi-kab-hai-2027/
+    hi_idx_t = html_lib.unescape(re.search(r"<title>(.*?)</title>", open(os.path.join(ROOT, "hi", "index.html"), "r", encoding="utf-8").read(), re.S).group(1)).strip()
+    if hi_idx_t == hi_t:
+        errors.append("/hi/index.html and /hi/holi-kab-hai-2027/index.html have identical titles")
+    if not os.path.isfile(os.path.join(ROOT, "blog", "2027-mein-holi-kab-hai", "index.html")):
+        errors.append("Missing Hinglish guide /blog/2027-mein-holi-kab-hai/index.html")
+    for p_rel, req_hrefs in (
+        ("index.html", [f"{BASE_URL}/", f"{BASE_URL}/hi/", f"{BASE_URL}/bn/"]),
+        (os.path.join("hi", "index.html"), [f"{BASE_URL}/", f"{BASE_URL}/hi/", f"{BASE_URL}/bn/"]),
+        (os.path.join("bn", "index.html"), [f"{BASE_URL}/", f"{BASE_URL}/hi/", f"{BASE_URL}/bn/"]),
+    ):
+        t = open(os.path.join(ROOT, p_rel), "r", encoding="utf-8").read()
+        for rh in req_hrefs:
+            if f'href="{rh}"' not in t:
+                errors.append(f"{p_rel} missing reciprocal hreflang {rh}")
+
+    # 9. Check widget, .htaccess framing, /press/, /data/holi-2027.json, sitemap.xml
+    w_path = os.path.join(ROOT, "embed", "holi-2027-widget.html")
+    w_txt = open(w_path, "r", encoding="utf-8").read()
+    if os.path.getsize(w_path) >= 15360 or "noindex, follow" not in w_txt or "Powered by HoliKabHai.co.in" not in w_txt:
+        errors.append("Widget validation failed")
+    ht_txt = open(os.path.join(ROOT, ".htaccess"), "r", encoding="utf-8").read()
+    if 'm#^/embed/#' not in ht_txt or 'frame-ancestors *' not in ht_txt:
+        errors.append(".htaccess framing exemption missing")
+    j27 = json.loads(open(os.path.join(ROOT, "data", "holi-2027.json"), "r", encoding="utf-8").read())
+    if j27.get("year") != 2027 or "2028" in json.dumps(j27):
+        errors.append("data/holi-2027.json must be 2027-only")
+
+    sm = ET.parse(os.path.join(ROOT, "sitemap.xml"))
+    locs = [el.text.strip() for el in sm.getroot().findall("{http://www.sitemaps.org/schemas/sitemap/0.9}url/{http://www.sitemaps.org/schemas/sitemap/0.9}loc") if el.text]
+    if any("/embed/" in l or "/data/" in l for l in locs) or f"{BASE_URL}/press/" not in locs:
+        errors.append("sitemap.xml /embed/, /data/, or /press/ check failed")
+    for l in locs:
+        if l.startswith(BASE_URL):
+            target = resolve_internal(l[len(BASE_URL):])
+            if not os.path.exists(target):
+                errors.append(f"sitemap.xml broken URL: {l}")
+            elif os.path.isfile(target) and "noindex" in open(target, "r", encoding="utf-8", errors="ignore").read().lower():
+                errors.append(f"sitemap.xml includes noindex URL: {l}")
+
+    # 10. Check HOLI_SCHEDULE & tick() preserved + Point 2 factual & snippet regression guards
+    if "function tick()" not in idx_txt or "const HOLI_SCHEDULE=" not in idx_txt:
+        errors.append("HOLI_SCHEDULE or tick() missing in index.html")
+
+    stale_panchang = [
+        "~4:00 PM", "~6:00 PM", "~6:30 PM", "midnight IST",
+        "Feb 12", "February 12", "Feb 13", "February 13",
+        "Mar 10, Sat", "Thu, March 9", "Friday, March 10, 2028",
+    ]
+    for check_path in [
+        os.path.join(ROOT, "index.html"),
+        os.path.join(ROOT, "hi", "index.html"),
+        os.path.join(ROOT, "bn", "index.html"),
+        os.path.join(ROOT, "hi", "holi-kab-hai-2027", "index.html"),
+        os.path.join(ROOT, "data", "holi_dates.json"),
+        os.path.join(ROOT, "data", "holi-2027.json"),
+    ]:
+        ct = open(check_path, "r", encoding="utf-8", errors="ignore").read()
+        for sp in stale_panchang:
+            if sp in ct:
+                errors.append(f"{os.path.relpath(check_path, ROOT)} contains stale Panchang string {sp!r}")
+
+    for req_str in ("6:21 PM", "4:13 PM", "6:33 PM", "8:55 PM", "2:31 AM", "4:20 AM", "March 16", "March 17", "/blog/lathmar-holi-2027-barsana/", "2026-03-04", "March 4, 2026", "2028-03-11", "March 11, 2028"):
+        if req_str not in idx_txt:
+            errors.append(f"index.html missing verified Point 2 string {req_str!r}")
+
+    for hf in html_files:
+        ht = open(hf, "r", encoding="utf-8", errors="ignore").read()
+        if "to the fullest extent permitted by" in ht.lower():
+            if not re.search(r'<div[^>]*data-nosnippet[^>]*>.*?to the fullest extent permitted by.*?</div>', ht, re.S | re.I):
+                errors.append(f"{os.path.relpath(hf, ROOT)} has liability boilerplate outside data-nosnippet")
+
+    for noindex_legal in ("terms-of-service", "disclaimer", "privacy-policy"):
+        lt = open(os.path.join(ROOT, noindex_legal, "index.html"), "r", encoding="utf-8").read()
+        if "noindex, follow" not in lt:
+            errors.append(f"{noindex_legal}/index.html missing noindex, follow")
+    embed_txt = open(os.path.join(ROOT, "embed", "holi-2027-widget.html"), "r", encoding="utf-8").read()
+    if "noindex, follow" not in embed_txt:
+        errors.append("embed/holi-2027-widget.html missing noindex, follow")
+
+    # 10b. Verify every sitemap URL has exactly one robots meta tag with max-image-preview:large
+    for loc in locs:
+        fp = resolve_internal(loc[len("https://holikabhai.co.in"):] or "/")
+        if not os.path.isfile(fp):
+            continue
+        ptxt = open(fp, "r", encoding="utf-8", errors="ignore").read()
+        rtags = re.findall(r'<meta\s+name=["\']robots["\'][^>]*>', ptxt, re.I)
+        if len(rtags) != 1 or "max-image-preview:large" not in rtags[0]:
+            errors.append(f"{os.path.relpath(fp, ROOT)} robots meta check failed (found {len(rtags)}: {rtags})")
+
+    # 11. Rich Results required fields on Event (index.html) & Article (blog posts)
+    for sid, body in schema_tags:
+        parsed = json.loads(body)
+        items = parsed if isinstance(parsed, list) else [parsed]
+        for it in items:
+            if it.get("@type") == "Event":
+                for req_k in ("name", "description", "startDate", "endDate", "eventStatus", "eventAttendanceMode", "location", "image", "organizer"):
+                    if not it.get(req_k):
+                        errors.append(f"index.html #{sid} Event missing {req_k}")
+            elif it.get("@type") == "Organization":
+                if not it.get("logo") or not it.get("url"):
+                    errors.append(f"index.html #{sid} Organization missing logo or url")
+
+    sample_post_txt = open(os.path.join(ROOT, "blog", "holi-faq", "index.html"), "r", encoding="utf-8").read()
+    m_art = re.search(r'<script type="application/ld\+json">(.*?)</script>', sample_post_txt, re.S)
+    if not m_art:
+        errors.append("blog/holi-faq/index.html missing Article JSON-LD")
+    else:
+        art_obj = json.loads(m_art.group(1))
+        for req_k in ("headline", "datePublished", "dateModified", "image", "author", "publisher"):
+            if not art_obj.get(req_k):
+                errors.append(f"Article JSON-LD missing {req_k}")
+
+    # 12. Check zero stale 2026 hero/countdown/wish strings in T.* JS on index.html
+    m_tblock = re.search(r"const T=\{.*?\n\};", idx_txt, re.S)
+    if m_tblock:
+        tb = m_tblock.group(0)
+        for stale_t in ("होली कब है 2026", "হোলি ২০২৬ তারিখ", "होळी कधी आहे 2026", "હોળી ક્યારે છે 2026", "होली 2026 की", "होळी 2026 च्या"):
+            if stale_t in tb:
+                errors.append(f"index.html T.* JS still contains stale 2026 string: {stale_t}")
+
+    m_og = re.search(r'property="og:image"[^>]*content="([^"]+)"', idx_txt)
+    if m_og and not os.path.isfile(resolve_internal(m_og.group(1))):
+        warnings.append(f"OG_IMAGE_PATH missing on disk (owner to supply raster): {m_og.group(1)}")
+    if author.get("_is_draft") or author.get("name", "").startswith("DRAFT:"):
+        warnings.append("AUTHOR_NAME is unfilled (DRAFT mode active; Person schema omitted)")
+
+    # 13. Homepage word-count guard, FAQ parity, and JS DOM safety
+    import subprocess
+    res_bloat = subprocess.run(
+        [sys.executable, os.path.join(ROOT, "scripts", "audit_homepage_bloat.py"), "--guard"],
+        capture_output=True, text=True,
+    )
+    if res_bloat.returncode != 0:
+        errors.append(f"Homepage bloat/DOM guard failed:\n{res_bloat.stdout}\n{res_bloat.stderr}")
+
+    if errors:
+        print("SEO VERIFICATION FAILED:")
+        for e in errors:
+            print("  -", e)
+        return 1
+
+    print("OK: ALL SEO OVERHAUL CHECKS PASSED.")
+    print(f"  EN <title> ({len(en_title)} chars): {en_title}")
+    print(f"  EN meta desc ({len(en_desc)} chars): {en_desc}")
+    print(f"  HI <title> ({len(hi_t)} chars): {hi_t}")
+    print(f"  Static JSON-LD blocks on index.html: {len(schema_tags)} (Event omitted: {not author.get('march_22_23_audit_verified', False)})")
+    print(f"  Precomputed cities: {len(cities)} | State pages: {len(states)} | Sitemap URLs: {len(locs)}")
+    for w in warnings:
+        print(f"  WARNING: {w}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

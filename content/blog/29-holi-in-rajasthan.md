@@ -1,10 +1,10 @@
 ---
-title: Holi in Rajasthan: Dhulandi, Mewar Traditions and Local Celebrations
+title: "Holi in Rajasthan 2027: Dhulandi, Mewar & Folk Songs"
 slug: holi-in-rajasthan
 target_keyword: holi in rajasthan
-meta_description: Holi in Rajasthan: Dhulandi traditions, Mewar celebrations in Udaipur and folk music, explained for readers and visitors.
-author: [AUTHOR NAME]
-last_updated: [DATE]
+meta_description: "Discover how Rajasthan celebrates Holi 2027—from royal Holika Dahan at Udaipur City Palace and Jaipur Dhulandi to Bikaner Dolchi and Mali/Gair dances."
+author: "Tushar Shaw"
+last_updated: "2026-12-18"
 ---
 
 # Holi in Rajasthan: Dhulandi, Mewar Traditions and Local Celebrations
@@ -41,3 +41,34 @@ Rajasthani Holi food includes sweets such as gujiya and malpua, and savoury snac
 4. Ask before you photograph people, and be respectful at cultural events.
 
 *Reviewed on [DATE].*
+
+## Famous Holi Celebrations Across Rajasthan
+
+Across Rajasthan, **Holika Dahan (Sunday, 21 March 2027)** and **Dhulandi (Monday, 22 March 2027)** showcase royal Mewar heritage alongside spirited desert folk traditions:
+
+| City / Region | Famous Tradition | What to See |
+| :--- | :--- | :--- |
+| **Udaipur (Mewar)** | Royal *Holika Dahan* at City Palace | Ceremonial procession with caparisoned horses, palace band, and traditional bonfire |
+| **Jaipur** | *Dhulandi* & *Gulal Gota* (lacquer balls) | Handmade thin lac balls filled with *gulal* that burst softly on impact |
+| **Bikaner** | *Dolchi Holi* | Men playfully splash water from camel-leather *dolchis* in historic lanes |
+| **Pushkar & Ajmer** | Open-air *Kapda Phaad* & music gatherings | Bustling international-meets-local crowd near Varaha Ghat |
+| **Barmer / Marwar** | *Gair* folk dance & *Chang* drum circles | Men in swirling white *angarkhas* dancing to folk *dhamal* beats |
+
+## Traditional Rajasthani Holi Sweets
+
+Alongside *gujiya*, Rajasthani kitchens prepare ***ghevar***, ***mawa kachori***, crisp ***kanji vada*** (fermented mustard-spiced lentil dumplings that aid digestion), and saffron *bhang-free thandai*.
+
+## Travel Advice for Rajasthan in March 2027
+
+March brings warm, sunny days (30–34°C) across Jaipur, Jodhpur, and Udaipur. Book heritage havelis early, carry sunscreen, and prefer **private hotel courtyard celebrations** if you want a calmer, family-friendly *Dhulandi* experience.
+
+## Frequently Asked Questions
+
+### What is *Gulal Gota* in Jaipur?
+*Gulal Gota* are wafer-thin, hollow balls crafted from natural *lac* (resin) by Jaipur's traditional *Manihar* artisans and stuffed with dry *abir*—a centuries-old royal Holi custom.
+
+### When is Udaipur's royal *Holika Dahan* held in 2027?
+It takes place on the evening of **Sunday, 21 March 2027**; visitors usually purchase palace event passes in advance.
+
+### Is *Dhulandi* in Rajasthan on 22 March 2027?
+Yes—*Dhulandi* (the main colour day) falls on **Monday, 22 March 2027**.

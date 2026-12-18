@@ -1,10 +1,10 @@
 ---
-title: Braj Holi Guide: Mathura, Vrindavan and Nandgaon Celebrations
+title: "Braj Holi 2027 Guide: Mathura, Vrindavan & Barsana"
 slug: braj-holi-guide
 target_keyword: braj holi
-meta_description: A guide to Braj Holi in Mathura, Vrindavan, Nandgaon and Barsana: the traditions, the timeline and tips for visitors.
-author: [AUTHOR NAME]
-last_updated: [DATE]
+meta_description: "Plan your Braj Holi 2027 trip across Mathura, Vrindavan, Barsana, Nandgaon, and Gokul—temple highlights, expected 2027 dates, and travel advice."
+author: "Tushar Shaw"
+last_updated: "2026-12-18"
 ---
 
 # Braj Holi Guide: Mathura, Vrindavan and Nandgaon Celebrations
@@ -46,3 +46,33 @@ The exact dates for 2027 are [VERIFY: check each temple's and town's published s
 Many people visit for worship as well as celebration. Keep noise and colour play away from temple entrances, and follow local guidance.
 
 *Reviewed on [DATE].*
+
+## Braj Mandal Holi Circuit: Town-by-Town Highlights
+
+Unlike single-day city celebrations, Braj's Holi stretches across more than a week, moving from temple courtyards to historic lanes leading up to **22 March 2027**:
+
+| Town | Signature Celebration | What Makes It Unique |
+| :--- | :--- | :--- |
+| **Barsana** | *Laddu Mar* & *Lathmar Holi* (expected 15–16 Mar 2027) | Playful *lathi-dhal* folk ritual and *Rasiya* singing |
+| **Nandgaon** | Return *Lathmar Holi* (expected 17 Mar 2027) | Celebrated at Nand Baba Temple atop Nandishwar hill |
+| **Vrindavan** | *Phoolon Wali Holi* & Banke Bihari Temple colour play | Priests shower fresh petals and saffron *tesu* water |
+| **Mathura** | Janmabhoomi & Vishram Ghat *Holika* processions | Grand cultural tableaux, *chaupai* songs, and Yamuna ghat colour |
+| **Gokul** | *Chhadi Mar Holi* | Gentle stick play symbolising infant Krishna's childhood |
+| **Baldeo (Dauji)** | *Huranga* (day after Rangwali Holi) | Men's shirts torn playfully in temple courtyard water pools |
+
+## Planning Your Stay and Transport
+
+1. **Book accommodation 2–3 months early:** Hotels and *ashrams* in Vrindavan and Mathura fill up completely by January for March 2027.
+2. **Base yourself in Mathura or Vrindavan:** Use e-rickshaws locally and hire a pre-booked cab early in the morning for Barsana and Nandgaon.
+3. **Dress modestly and practically:** Old full-sleeved cotton kurtas, sunglasses, and comfortable walking shoes are essential.
+
+## Frequently Asked Questions
+
+### When is the main Rangwali Holi day in Mathura and Vrindavan in 2027?
+Following Drik Panchang, **Holika Dahan** is on **Sunday, 21 March 2027**, and **Rangwali Holi (Dhulandi)** is on **Monday, 22 March 2027**.
+
+### Which Braj event is best for families with older parents?
+*Phoolon Wali Holi* in Vrindavan (when timed outside peak afternoon crushes) or morning *aarti* at Vishram Ghat offers vibrant culture with less physical pushing than *Rangeeli Gali*.
+
+### Are ATMs reliable in Barsana and Nandgaon during Holi week?
+Rural ATMs frequently run out of cash during festival week—withdraw sufficient cash in Mathura beforehand.
