@@ -45,20 +45,32 @@ def main() -> int:
     idx_txt = open(os.path.join(ROOT, "index.html"), "r", encoding="utf-8").read()
     html_files = [
         os.path.join(ROOT, "index.html"),
+        os.path.join(ROOT, "404.html"),
         os.path.join(ROOT, "blog", "index.html"),
         os.path.join(ROOT, "hi", "index.html"),
         os.path.join(ROOT, "bn", "index.html"),
         os.path.join(ROOT, "hi", "holi-kab-hai-2027", "index.html"),
         os.path.join(ROOT, "press", "index.html"),
+        os.path.join(ROOT, "about", "index.html"),
+        os.path.join(ROOT, "contact", "index.html"),
+        os.path.join(ROOT, "privacy-policy", "index.html"),
+        os.path.join(ROOT, "terms-of-service", "index.html"),
+        os.path.join(ROOT, "disclaimer", "index.html"),
     ]
     for d in sorted(os.listdir(os.path.join(ROOT, "blog"))):
         p = os.path.join(ROOT, "blog", d, "index.html")
         if os.path.isfile(p):
             html_files.append(p)
 
+    forbidden_tokens = [
+        "[VERIFY", "[AUTHOR NAME]", "[DATE]", "[ADD:", "[जाँचें]", "[যাচাই করুন]",
+        "[Operator", "[Contact Email", "[Postal Address", "[Effective Date", "[Form Handler",
+        "YOUR_FORM_ID", "DRAFT:", "HinduTone", "hindutone.com", "[YOUR FULL NAME]", "[FILL IN REAL FULL NAME]",
+        "Holi Ka Bhai", "1111111111", "2222222222", "3333333333", "4444444444", "5555555555", "infeed-ad-row",
+    ]
     for hf in html_files:
         txt = open(hf, "r", encoding="utf-8", errors="ignore").read()
-        for bad in ("[VERIFY]", "HinduTone", "hindutone.com", "[YOUR FULL NAME]", "[FILL IN REAL FULL NAME]"):
+        for bad in forbidden_tokens:
             if bad.lower() in txt.lower():
                 errors.append(f"{os.path.relpath(hf, ROOT)} contains forbidden string {bad!r}")
         if 'class="topic-tag"' in txt:
