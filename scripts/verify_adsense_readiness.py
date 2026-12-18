@@ -160,13 +160,16 @@ def main() -> int:
                     src += "/"
                 redirects[src] = mr.group(2)
 
-    # Check 301 targets & chains
+    # Check 301 targets, chains, and shadow folders on disk
     for src, dst in redirects.items():
         dst_path = dst.replace("https://holikabhai.co.in", "")
         if dst_path in redirects:
             errors.append(f"301 chain detected: {src} -> {dst_path} -> {redirects[dst_path]}")
         if not url_to_path(dst_path).exists():
             errors.append(f"301 target missing on disk: {src} -> {dst}")
+        src_dir = ROOT / src.strip("/")
+        if src_dir.exists():
+            errors.append(f"Redirect shadow folder exists on disk for 301 source: {src} ({src_dir})")
 
     titles = defaultdict(list)
     h1s = defaultdict(list)

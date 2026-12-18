@@ -110,7 +110,11 @@ def main() -> int:
             code, hdrs, _ = http_request(url, timeout, method="HEAD", follow=False)
             loc = get_header(hdrs, "Location")
             if code == 301 and loc == expected:
-                record(True, "301", src, f"301 -> {loc}")
+                tcode, _, _ = http_request(loc, timeout, method="HEAD", follow=False)
+                if tcode == 200:
+                    record(True, "301", src, f"301 -> {loc} (200)")
+                else:
+                    record(False, "301", src, f"301 -> {loc} returned HTTP {tcode} (expected 200)")
             elif code in (200, 404):
                 record(
                     False,
@@ -218,6 +222,30 @@ def main() -> int:
             record(ok, "DATA", "/data/holi-2027.json", f"status={d.get('status')!r}, has 2027-03-21 & 2027-03-22")
         except Exception as exc:
             record(False, "DATA", "/data/holi-2027.json", f"Invalid JSON: {exc}")
+
+    # 3b-bis. Root X-Frame-Options, /data/ 403 protection, and 404 noindex check
+    try:
+        rcode, rhdrs_root, _ = http_request(base + "/" + cb_qs, timeout, method="HEAD", follow=True)
+        rxfo = get_header(rhdrs_root, "X-Frame-Options").upper()
+        record(rcode == 200 and rxfo == "SAMEORIGIN", "SEC-HDR", "/", f"HTTP {rcode} | X-Frame-Options={rxfo or '(unset)'}")
+    except Exception as exc:
+        record(False, "SEC-HDR", "/", f"Request failed: {exc}")
+
+    for blocked_path in ("/data/", "/data/author.json", "/data/nav.json"):
+        try:
+            bcode, _, _ = http_request(base + blocked_path, timeout, method="HEAD", follow=False)
+            ok = (bcode == 403) if blocked_path == "/data/" else (bcode in (403, 404))
+            record(ok, "DATA-BLK", blocked_path, f"HTTP {bcode}")
+        except Exception as exc:
+            record(False, "DATA-BLK", blocked_path, f"Request failed: {exc}")
+
+    try:
+        nf_code, _, nf_body = http_request(base + "/this-page-does-not-exist-test-404/", timeout, method="GET", follow=False)
+        nf_txt = nf_body.decode("utf-8", errors="replace")
+        nf_noindex = bool(re.search(r'<meta[^>]*name="robots"[^>]*content="[^"]*noindex', nf_txt, re.I))
+        record(nf_code == 404 and nf_noindex, "404", "/this-page-does-not-exist-test-404/", f"HTTP {nf_code} | noindex={nf_noindex}")
+    except Exception as exc:
+        record(False, "404", "/this-page-does-not-exist-test-404/", f"Request failed: {exc}")
 
     # 3c. Live legal noindex & sitemap exclusion
     sitemap_txt = bodies.get("/sitemap.xml", "")
