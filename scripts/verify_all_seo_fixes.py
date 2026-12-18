@@ -329,8 +329,16 @@ def main() -> int:
             itag = m_img.group(0)
             if f'width="{og_w}"' not in itag or f'height="{og_h}"' not in itag:
                 errors.append(f"{rel_cf} <img> missing exact width='{og_w}' height='{og_h}'")
+            if rel_cf.startswith("blog" + os.sep) or rel_cf.startswith("blog/"):
+                if 'loading="lazy"' in itag or 'fetchpriority="high"' not in itag or 'loading="eager"' not in itag:
+                    errors.append(f"{rel_cf} above-the-fold hero <img> must use loading='eager' fetchpriority='high'")
+        fp_count = len(re.findall(r'fetchpriority=["\']high["\']', ctxt, re.I))
+        if fp_count > 1:
+            errors.append(f"{rel_cf} has {fp_count} fetchpriority='high' attributes (max 1 allowed)")
         # Check ImageObject in WebPage or Article JSON-LD
         ld_ok = False
+        seen_ids = set()
+        webpage_count = 0
         for blk in re.findall(r'<script[^>]*type="application/ld\+json"[^>]*>(.*?)</script>', ctxt, re.S | re.I):
             try:
                 obj = json.loads(blk)
@@ -339,7 +347,12 @@ def main() -> int:
             for it in (obj if isinstance(obj, list) else [obj]):
                 if not isinstance(it, dict):
                     continue
+                if it.get("@id"):
+                    if it["@id"] in seen_ids:
+                        errors.append(f"{rel_cf} duplicate JSON-LD @id: {it['@id']}")
+                    seen_ids.add(it["@id"])
                 if it.get("@type") == "WebPage":
+                    webpage_count += 1
                     pio = it.get("primaryImageOfPage")
                     if isinstance(pio, dict) and pio.get("url") == expected_og_url and pio.get("width") == og_w and pio.get("height") == og_h:
                         ld_ok = True
@@ -347,6 +360,8 @@ def main() -> int:
                     im = it.get("image")
                     if isinstance(im, dict) and im.get("url") == expected_og_url and im.get("width") == og_w and im.get("height") == og_h:
                         ld_ok = True
+        if webpage_count > 1:
+            errors.append(f"{rel_cf} has {webpage_count} WebPage JSON-LD blocks (expected <= 1)")
         if not ld_ok:
             errors.append(f"{rel_cf} missing WebPage.primaryImageOfPage or Article.image ImageObject ({og_w}x{og_h})")
 
