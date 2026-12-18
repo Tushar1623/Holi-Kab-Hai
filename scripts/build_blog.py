@@ -133,6 +133,7 @@ HINDI_GROUPS = {
     ],
     "Holika Dahan, Purnima & Tithi": [
         "holika-dahan-2027-kab-hai",
+        "holashtak-2027-hindi",
         "holika-dahan-2027-muhurat",
         "holi-2027-tithi",
     ],
@@ -339,7 +340,30 @@ def load_nav_config() -> dict:
         return json.load(f)
 
 
-def render_nav_html(nav: dict, current_path: str = "/", show_lang_switcher: bool = True) -> str:
+EN_HI_PAIRS = {
+    "/blog/holika-dahan-2027-muhurat-timings/": "/blog/holika-dahan-2027-muhurat/",
+    "/blog/holika-dahan-puja-vidhi/": "/blog/holika-dahan-2027-kab-hai/",
+    "/blog/holashtak-2027-dates-rules/": "/blog/holashtak-2027-hindi/",
+    "/blog/holi-2027-holiday-list/": "/blog/holi-2027-chhuti/",
+}
+HI_EN_PAIRS = {v: k for k, v in EN_HI_PAIRS.items()}
+
+
+def pair_hreflang_block(path: str) -> str:
+    if path in EN_HI_PAIRS:
+        en_p, hi_p = path, EN_HI_PAIRS[path]
+    elif path in HI_EN_PAIRS:
+        en_p, hi_p = HI_EN_PAIRS[path], path
+    else:
+        return ""
+    return (
+        f'\n  <link rel="alternate" hreflang="en" href="{BASE_URL}{en_p}" />'
+        f'\n  <link rel="alternate" hreflang="hi" href="{BASE_URL}{hi_p}" />'
+        f'\n  <link rel="alternate" hreflang="x-default" href="{BASE_URL}{en_p}" />'
+    )
+
+
+def render_nav_html(nav: dict, current_path: str = "/", show_lang_switcher: bool = True, page_lang: str = "en") -> str:
     links = []
     for item in nav["header"]:
         active = ' aria-current="page" style="color:#FFB300;font-weight:700"' if item["href"] == current_path else ""
@@ -351,11 +375,18 @@ def render_nav_html(nav: dict, current_path: str = "/", show_lang_switcher: bool
             active_l = ' style="background:#FFB300;color:#1C0A3A;padding:3px 8px;border-radius:6px;font-weight:700"' if l["href"] == current_path else ' style="padding:3px 8px;border:1px solid rgba(255,255,255,.28);border-radius:6px"'
             lang_links.append(f'<a href="{l["href"]}"{active_l}>{html.escape(l["label"])}</a>')
         lang_html = f' <span class="lang-links" style="display:inline-flex;gap:6px;margin-left:10px">{"".join(lang_links)}</span>'
+    ctx_pill = ""
+    if page_lang == "hi" or current_path in HI_EN_PAIRS:
+        en_target = HI_EN_PAIRS.get(current_path, "/")
+        ctx_pill = f' <a href="{en_target}" style="margin-left:8px;padding:3px 9px;border:1px solid rgba(255,179,0,.6);border-radius:999px;color:#FFD54F;font-size:.82rem;white-space:nowrap">Read in English</a>'
+    elif page_lang == "en" and not current_path.startswith("/bn/"):
+        hi_target = EN_HI_PAIRS.get(current_path, "/hi/")
+        ctx_pill = f' <a href="{hi_target}" style="margin-left:8px;padding:3px 9px;border:1px solid rgba(255,179,0,.6);border-radius:999px;color:#FFD54F;font-size:.82rem;white-space:nowrap">हिंदी में पढ़ें</a>'
     return f"""  <header>
     <div class="nav-wrap">
       <a class="brand" href="/"><span>HoliKabHai</span>.co.in</a>
       <nav aria-label="Primary navigation">
-        {" ".join(links)}{lang_html}
+        {" ".join(links)}{lang_html}{ctx_pill}
       </nav>
     </div>
   </header>"""
@@ -370,6 +401,7 @@ def render_homepage_nav_html(nav: dict) -> str:
         f'      <a class="lang-btn" href="{l["href"]}" style="text-decoration:none;display:inline-flex;align-items:center">{html.escape(l["label"])}</a>'
         for l in nav["languages"]
     )
+    langs += '\r\n      <a class="lang-btn" href="/hi/" style="text-decoration:none;display:inline-flex;align-items:center;white-space:nowrap">हिंदी में पढ़ें</a>'
     return f"""<header>
   <nav aria-label="Main navigation">
     <a href="/" class="logo"><em>Holi</em>KabHai</a>
@@ -575,7 +607,7 @@ def render_post_page(post: dict, related: list, nav: dict, author: dict, lang_ov
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{t_esc}</title>
   <meta name="description" content="{d_esc}">
-  <link rel="canonical" href="{canonical}">
+  <link rel="canonical" href="{canonical}">{pair_hreflang_block(f"/blog/{post['slug']}/")}
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <meta name="theme-color" content="#1C0A3A">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -594,7 +626,7 @@ def render_post_page(post: dict, related: list, nav: dict, author: dict, lang_ov
   </style>
 </head>
 <body>
-{render_nav_html(nav, f"/blog/{post['slug']}/", show_lang_switcher=False)}
+{render_nav_html(nav, f"/blog/{post['slug']}/", show_lang_switcher=False, page_lang=("hi" if post.get("lang") == "hi" else ("bn" if post.get("lang") == "bn" else "en")))}
   <main>
     <article class="card">
       <nav aria-label="Breadcrumb" style="font-size:.86rem;color:var(--muted);margin-bottom:12px"><a href="/">Home</a> &rsaquo; <a href="/blog/">Blog</a> &rsaquo; <span>{group_name}</span></nav>
@@ -689,7 +721,7 @@ def render_state_page(state_obj: dict, states_by_slug: dict, nav: dict, author: 
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{html.escape(state_obj['title'])}</title>
   <meta name="description" content="{html.escape(state_obj['meta_description'], quote=True)}">
-  <link rel="canonical" href="{canonical}">
+  <link rel="canonical" href="{canonical}">{pair_hreflang_block(f"/blog/{slug}/")}
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <meta name="theme-color" content="#1C0A3A">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -1205,6 +1237,20 @@ def clean_pack_pages(generated_slugs: set[str], author: dict) -> int:
                 count=1,
                 flags=re.I,
             )
+
+        pack_path = f"/blog/{d}/"
+        txt2 = re.sub(r'\n?\s*<link\s+rel="alternate"\s+hreflang="[^"]+"\s+href="[^"]+"\s*/?>', "", txt2)
+        hl_blk = pair_hreflang_block(pack_path)
+        if hl_blk:
+            txt2 = re.sub(r'(<link\s+rel="canonical"\s+href="[^"]+"\s*/?>)', rf"\1{hl_blk}", txt2, count=1)
+        txt2 = re.sub(r'\s*<a[^>]*>हिंदी में पढ़ें</a>', "", txt2)
+        hi_target = EN_HI_PAIRS.get(pack_path, "/hi/")
+        txt2 = re.sub(
+            r"(</nav>\s*</div>\s*</header>)",
+            rf'        <a href="{hi_target}" style="white-space:nowrap;color:#FFD54F;font-weight:700">हिंदी में पढ़ें</a>\n      \1',
+            txt2,
+            count=1,
+        )
 
         if txt2 != txt:
             open(p, "w", encoding="utf-8").write(txt2)
