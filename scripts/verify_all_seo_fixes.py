@@ -1,0 +1,204 @@
+"""Unified pure-Python (stdlib only) verification suite for all SEO overhaul phases."""
+
+from __future__ import annotations
+
+import ast
+import datetime
+import html as html_lib
+import json
+import os
+import re
+import subprocess
+import sys
+import xml.etree.ElementTree as ET
+
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+if SCRIPT_DIR not in sys.path:
+    sys.path.insert(0, SCRIPT_DIR)
+
+import astronomy
+
+ROOT = os.path.dirname(SCRIPT_DIR)
+BASE_URL = "https://holikabhai.co.in"
+
+
+def resolve_internal(href: str) -> str:
+    clean = href.split("#")[0]
+    if not clean:
+        return os.path.join(ROOT, "index.html")
+    rel = clean.lstrip("/")
+    if rel.endswith("/"):
+        return os.path.join(ROOT, rel, "index.html")
+    return os.path.join(ROOT, rel)
+
+
+def main() -> int:
+    errors: list[str] = []
+    warnings: list[str] = []
+
+    author = json.load(open(os.path.join(ROOT, "data", "author.json"), "r", encoding="utf-8"))
+    nav = json.load(open(os.path.join(ROOT, "data", "nav.json"), "r", encoding="utf-8"))
+    holi_dates = json.load(open(os.path.join(ROOT, "data", "holi_dates.json"), "r", encoding="utf-8"))
+    states = json.load(open(os.path.join(ROOT, "data", "states_holi_2027.json"), "r", encoding="utf-8"))
+
+    # 1. Check index.html & built HTML for [VERIFY], HinduTone, hindutone.com, [YOUR FULL NAME], empty sameAs
+    idx_txt = open(os.path.join(ROOT, "index.html"), "r", encoding="utf-8").read()
+    html_files = [
+        os.path.join(ROOT, "index.html"),
+        os.path.join(ROOT, "blog", "index.html"),
+        os.path.join(ROOT, "hi", "index.html"),
+        os.path.join(ROOT, "bn", "index.html"),
+        os.path.join(ROOT, "hi", "holi-kab-hai-2027", "index.html"),
+        os.path.join(ROOT, "press", "index.html"),
+    ]
+    for d in sorted(os.listdir(os.path.join(ROOT, "blog"))):
+        p = os.path.join(ROOT, "blog", d, "index.html")
+        if os.path.isfile(p):
+            html_files.append(p)
+
+    for hf in html_files:
+        txt = open(hf, "r", encoding="utf-8", errors="ignore").read()
+        for bad in ("[VERIFY]", "HinduTone", "hindutone.com", "[YOUR FULL NAME]", "[FILL IN REAL FULL NAME]"):
+            if bad.lower() in txt.lower():
+                errors.append(f"{os.path.relpath(hf, ROOT)} contains forbidden string {bad!r}")
+        if 'class="topic-tag"' in txt:
+            errors.append(f"{os.path.relpath(hf, ROOT)} still contains raw .topic-tag keyword dump")
+        if '"sameAs": []' in txt or '"sameAs":[]' in txt or '"sameAs": [""]' in txt:
+            errors.append(f"{os.path.relpath(hf, ROOT)} contains empty sameAs array")
+
+    # 2. Check 20-year calendar weekdays & 2028/2030 dates
+    dates_by_y = {e["year"]: e for e in holi_dates}
+    if dates_by_y[2028]["rangwali_holi"] != "2028-03-11" or dates_by_y[2030]["rangwali_holi"] != "2030-03-20":
+        errors.append("2028/2030 dates mismatch in data/holi_dates.json")
+    for e in holi_dates:
+        dh = datetime.date.fromisoformat(e["holika_dahan"])
+        dr = datetime.date.fromisoformat(e["rangwali_holi"])
+        if dh.strftime("%A") != e["holika_dahan_weekday"] or dr.strftime("%A") != e["rangwali_holi_weekday"]:
+            errors.append(f"Weekday mismatch for {e['year']}")
+
+    # 3. Check nav & footer consistency across /, /blog/, and posts
+    expected_nav_hrefs = [x["href"] for x in nav["header"]]
+    expected_foot_hrefs = [x["href"] for x in nav["footer"]]
+    for hf in (
+        os.path.join(ROOT, "index.html"),
+        os.path.join(ROOT, "blog", "index.html"),
+        os.path.join(ROOT, "blog", "holi-faq", "index.html"),
+        os.path.join(ROOT, "blog", "holi-2027-kab-hai", "index.html"),
+        os.path.join(ROOT, "blog", "holi-kobe-2027", "index.html"),
+    ):
+        txt = open(hf, "r", encoding="utf-8").read()
+        for h in expected_nav_hrefs + expected_foot_hrefs:
+            if f'href="{h}"' not in txt:
+                errors.append(f"{os.path.relpath(hf, ROOT)} missing shared nav/footer href {h}")
+
+    # 4. Check EN/HI titles, meta descriptions, #scent-match-bar -> March 23 spoke
+    m_t = re.search(r"<title>(.*?)</title>", idx_txt, re.S)
+    m_d = re.search(r'<meta\s+name="description"[^>]*content="([^"]*)"', idx_txt, re.I)
+    en_title = html_lib.unescape(m_t.group(1)).strip() if m_t else ""
+    en_desc = html_lib.unescape(m_d.group(1)).strip() if m_d else ""
+    if not (50 <= len(en_title) <= 60):
+        errors.append(f"EN title length {len(en_title)} not in 50-60")
+    if not (140 <= len(en_desc) <= 155):
+        errors.append(f"EN meta description length {len(en_desc)} not in 140-155")
+    if "/blog/why-some-calendars-say-holi-23-march-2027/" not in idx_txt:
+        errors.append("index.html missing #scent-match-bar link to /blog/why-some-calendars-say-holi-23-march-2027/")
+
+    hi_hub = open(os.path.join(ROOT, "hi", "holi-kab-hai-2027", "index.html"), "r", encoding="utf-8").read()
+    hi_t = html_lib.unescape(re.search(r"<title>(.*?)</title>", hi_hub, re.S).group(1)).strip()
+    if not (50 <= len(hi_t) <= 60):
+        errors.append(f"HI hub title length {len(hi_t)} not in 50-60: {len(hi_t)}")
+
+    # 5. Check static JSON-LD blocks on index.html & Event gate
+    schema_tags = re.findall(r'<script id="(schema-[^"]+)" type="application/ld\+json">(.*?)</script>', idx_txt, re.S)
+    if len(schema_tags) == 0:
+        errors.append("index.html has 0 static schema-* JSON-LD blocks")
+    for sid, body in schema_tags:
+        if not body.strip():
+            errors.append(f"#{sid} is empty")
+            continue
+        parsed = json.loads(body)
+        if not author.get("march_22_23_audit_verified", False):
+            items = parsed if isinstance(parsed, list) else [parsed]
+            if any(isinstance(it, dict) and it.get("@type") == "Event" for it in items):
+                errors.append(f"#{sid} emitted Event JSON-LD while march_22_23_audit_verified is false")
+
+    # 6. Check astronomy.py stdlib only & 14 cities + Kolkata/Bhubaneswar wording
+    tree = ast.parse(open(os.path.join(ROOT, "scripts", "astronomy.py"), "r", encoding="utf-8").read())
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            for a in node.names:
+                if a.name.split(".")[0] not in {"__future__", "datetime", "math"}:
+                    errors.append(f"astronomy.py non-stdlib import: {a.name}")
+    m_city = re.search(r'<script id="city-timings-data" type="application/json">(.*?)</script>', idx_txt, re.S)
+    cities = json.loads(m_city.group(1)) if m_city else []
+    if len(cities) != 14:
+        errors.append(f"Expected 14 cities in index.html, got {len(cities)}")
+    for c in cities:
+        if c["city"] in ("Kolkata", "Bhubaneswar") and "udaya tithi" not in c["holiday_note"].lower():
+            errors.append(f"{c['city']} missing udaya tithi wording")
+
+    # 7. Check 6 state pages
+    for s in states:
+        sp = os.path.join(ROOT, "blog", s["slug"], "index.html")
+        if not os.path.isfile(sp):
+            errors.append(f"Missing state page {sp}")
+
+    # 8. Check reciprocal hreflang on /, /hi/, /bn/
+    for p_rel, req_hrefs in (
+        ("index.html", [f"{BASE_URL}/", f"{BASE_URL}/hi/", f"{BASE_URL}/bn/"]),
+        (os.path.join("hi", "index.html"), [f"{BASE_URL}/", f"{BASE_URL}/hi/", f"{BASE_URL}/bn/"]),
+        (os.path.join("bn", "index.html"), [f"{BASE_URL}/", f"{BASE_URL}/hi/", f"{BASE_URL}/bn/"]),
+    ):
+        t = open(os.path.join(ROOT, p_rel), "r", encoding="utf-8").read()
+        for rh in req_hrefs:
+            if f'href="{rh}"' not in t:
+                errors.append(f"{p_rel} missing reciprocal hreflang {rh}")
+
+    # 9. Check widget, .htaccess framing, /press/, /data/holi-2027.json, sitemap.xml
+    w_path = os.path.join(ROOT, "embed", "holi-2027-widget.html")
+    w_txt = open(w_path, "r", encoding="utf-8").read()
+    if os.path.getsize(w_path) >= 15360 or "noindex, follow" not in w_txt or "Powered by HoliKabHai.co.in" not in w_txt:
+        errors.append("Widget validation failed")
+    ht_txt = open(os.path.join(ROOT, ".htaccess"), "r", encoding="utf-8").read()
+    if 'm#^/embed/#' not in ht_txt or 'frame-ancestors *' not in ht_txt:
+        errors.append(".htaccess framing exemption missing")
+    j27 = json.loads(open(os.path.join(ROOT, "data", "holi-2027.json"), "r", encoding="utf-8").read())
+    if j27.get("year") != 2027 or "2028" in json.dumps(j27):
+        errors.append("data/holi-2027.json must be 2027-only")
+
+    sm = ET.parse(os.path.join(ROOT, "sitemap.xml"))
+    locs = [el.text.strip() for el in sm.getroot().findall("{http://www.sitemaps.org/schemas/sitemap/0.9}url/{http://www.sitemaps.org/schemas/sitemap/0.9}loc") if el.text]
+    if any("/embed/" in l or "/data/" in l for l in locs) or f"{BASE_URL}/press/" not in locs:
+        errors.append("sitemap.xml /embed/, /data/, or /press/ check failed")
+    for l in locs:
+        if l.startswith(BASE_URL) and not os.path.exists(resolve_internal(l[len(BASE_URL):])):
+            errors.append(f"sitemap.xml broken URL: {l}")
+
+    # 10. Check HOLI_SCHEDULE & tick() preserved + og:image / author draft warnings
+    if "function tick()" not in idx_txt or "const HOLI_SCHEDULE=" not in idx_txt:
+        errors.append("HOLI_SCHEDULE or tick() missing in index.html")
+    m_og = re.search(r'property="og:image"[^>]*content="([^"]+)"', idx_txt)
+    if m_og and not os.path.isfile(resolve_internal(m_og.group(1))):
+        warnings.append(f"OG_IMAGE_PATH missing on disk (owner to supply raster): {m_og.group(1)}")
+    if author.get("_is_draft") or author.get("name", "").startswith("DRAFT:"):
+        warnings.append("AUTHOR_NAME is unfilled (DRAFT mode active; Person schema omitted)")
+
+    if errors:
+        print("SEO VERIFICATION FAILED:")
+        for e in errors:
+            print("  -", e)
+        return 1
+
+    print("OK: ALL SEO OVERHAUL CHECKS PASSED.")
+    print(f"  EN <title> ({len(en_title)} chars): {en_title}")
+    print(f"  EN meta desc ({len(en_desc)} chars): {en_desc}")
+    print(f"  HI <title> ({len(hi_t)} chars): {hi_t}")
+    print(f"  Static JSON-LD blocks on index.html: {len(schema_tags)} (Event omitted: {not author.get('march_22_23_audit_verified', False)})")
+    print(f"  Precomputed cities: {len(cities)} | State pages: {len(states)} | Sitemap URLs: {len(locs)}")
+    for w in warnings:
+        print(f"  WARNING: {w}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

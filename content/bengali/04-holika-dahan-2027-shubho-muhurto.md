@@ -1,5 +1,5 @@
 ---
-title: হোলিকা দহন ২০২৭ শুভ মুহূর্ত: শহরভিত্তিক সময়সূচি
+title: হোলিকা দহন ২০২৭: ভদ্রা কাল ও শহরভিত্তিক শুভ মুহূর্ত
 slug: holika-dahan-2027-shubho-muhurto
 target_keyword: হোলিকা দহন ২০২৭ শুভ মুহূর্ত
 english_equivalent: holika dahan 2027 date and time

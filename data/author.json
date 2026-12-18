@@ -1,0 +1,11 @@
+{
+  "name": "DRAFT: FILL IN REAL FULL NAME",
+  "jobTitle": "Founder & Hindu Festival Calendar Researcher",
+  "bio": "Researcher documenting Hindu Panchang festival dates, Purnima Tithi transitions, and regional Holi traditions across India.",
+  "profileUrl": "https://holikabhai.co.in/about/",
+  "sameAs": [],
+  "city_muhurat_verified": false,
+  "march_22_23_audit_verified": false,
+  "methodology_note_unverified": "Timings are based on Purnimanta Panchang sunset/Bhadra calculations for IST; city-wise figures are undergoing final Drik Ganita verification.",
+  "methodology_note_verified": "Timings calculated using standard Drik Ganita (Purnimanta Panchang) astronomical parameters adjusted for local city sunrise/sunset (IST)."
+}

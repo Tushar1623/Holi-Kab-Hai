@@ -1,5 +1,5 @@
 ---
-title: होलिका दहन 2027 मुहूर्त: शहर के अनुसार समय
+title: होलिका दहन 2027: भद्रा काल कब है? शहर-वार शुभ मुहूर्त
 slug: holika-dahan-2027-muhurat
 target_keyword: होलिका दहन 2027 मुहूर्त
 english_equivalent: holika dahan 2027 date and time

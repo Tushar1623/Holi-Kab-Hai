@@ -58,3 +58,9 @@ RewriteRule . /index.php [L]
 </IfModule>
 
 # END WordPress
+
+# Allow iframe embedding for /embed/ only
+<If "%{REQUEST_URI} =~ m#^/embed/#">
+  Header unset X-Frame-Options
+  Header set Content-Security-Policy "frame-ancestors *"
+</If>

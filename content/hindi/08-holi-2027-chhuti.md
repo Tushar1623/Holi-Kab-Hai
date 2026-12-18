@@ -1,5 +1,5 @@
 ---
-title: होली 2027 छुट्टी: सरकारी, बैंक और स्कूल की जानकारी कहाँ देखें
+title: होली 2027 छुट्टी: 22 या 23 मार्च? बैंक और स्कूल लिस्ट
 slug: holi-2027-chhuti
 target_keyword: होली 2027 छुट्टी
 english_equivalent: holi 2027 holiday

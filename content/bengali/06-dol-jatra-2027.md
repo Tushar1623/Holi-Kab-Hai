@@ -1,5 +1,5 @@
 ---
-title: দোলযাত্রা ২০২৭ কবে? বাংলার দোলযাত্রার রীতি ও নিয়ম
+title: দোল পূর্ণিমা ২০২৭: ২১ না ২২ মার্চ? বাংলা পঞ্জিকা ও সময়
 slug: dol-jatra-2027
 target_keyword: দোলযাত্রা ২০২৭ কবে
 english_equivalent: dol jatra 2027
