@@ -1076,6 +1076,32 @@ def clean_pack_pages(generated_slugs: set[str], author: dict) -> int:
             return f'<script type="application/ld+json">{json.dumps(obj, ensure_ascii=False)}</script>'
 
         txt2 = re.sub(r'<script type="application/ld\+json">(.*?)</script>', _fix_pack_ld, txt2, flags=re.S)
+
+        if d == "holika-dahan-2027-muhurat-timings":
+            new_t = "Holika Dahan 2027: Mar 21 Muhurat, City Times &amp; Bhadra"
+            new_d = "Holika Dahan 2027 is Sunday, March 21 after 6:21 PM IST Purnima onset. Check Delhi &amp; Kolkata Pradosh Muhurat, Bhadra Punchha vs Mukha, and Mar 22 timing."
+            txt2 = re.sub(r"<title>.*?</title>", f"<title>{new_t}</title>", txt2, count=1, flags=re.S)
+            txt2 = re.sub(r'<meta\s+property="og:title"\s+content="[^"]*">', f'<meta property="og:title" content="{new_t}">', txt2, count=1)
+            txt2 = re.sub(r'<meta\s+name="description"\s+content="[^"]*">', f'<meta name="description" content="{new_d}">', txt2, count=1)
+            txt2 = re.sub(r'<meta\s+property="og:description"\s+content="[^"]*">', f'<meta property="og:description" content="{new_d}">', txt2, count=1)
+            if "Evening Pradosh vs. Post-Bhadra" not in txt2:
+                comp_tbl = (
+                    '\n      <div class="tbl-scroll"><table aria-label="Evening Pradosh vs. Post-Bhadra Holika Dahan Windows">'
+                    '<thead><tr><th scope="col">Window</th><th scope="col">Date &amp; Time (IST)</th><th scope="col">Scriptural Guidance</th></tr></thead>'
+                    '<tbody>'
+                    '<tr><td><strong>Evening Pradosh Muhurat</strong></td><td>Sun, Mar 21 · Delhi 6:33–8:55 PM · Kolkata 6:21–8:10 PM · Mumbai 6:50–9:12 PM</td><td>Primary community window after 6:21 PM IST Purnima onset</td></tr>'
+                    '<tr><td><strong>Bhadra Punchha</strong></td><td>Mon, Mar 22 · 1:26 AM – 2:31 AM</td><td>Secondary Bhadra-tail exception window if evening missed</td></tr>'
+                    '<tr><td><strong>Bhadra Mukha</strong></td><td>Mon, Mar 22 · 2:31 AM – 4:20 AM</td><td>Strictly avoid lighting the bonfire</td></tr>'
+                    '<tr><td><strong>Post-Bhadra Pre-Dawn Window</strong></td><td>Mon, Mar 22 · Delhi 5:14–6:23 AM · Kolkata 5:14–5:39 AM</td><td>Bhadra-free window after Bhadra ends at 5:14 AM IST</td></tr>'
+                    '</tbody></table></div>'
+                )
+                txt2 = re.sub(
+                    r"(<h2>Evening Pradosh vs\. Pre-Dawn Post-Bhadra Muhurat</h2>\s*<p>.*?</p>)",
+                    rf"\1{comp_tbl}",
+                    txt2,
+                    count=1,
+                    flags=re.S,
+                )
         if 'src="/assets/og-holi-2027.jpg"' not in txt2:
             m_h1 = re.search(r"<h1[^>]*>(.*?)</h1>", txt2, re.S | re.I)
             pack_alt = html.escape(re.sub(r"<[^>]+>", "", m_h1.group(1)).strip() if m_h1 else "Holi 2027 Guide", quote=True)
