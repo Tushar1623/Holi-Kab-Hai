@@ -574,6 +574,45 @@ def main() -> int:
         if _dt.date.fromisoformat(cal_iso).strftime("%A") != cal_wd:
             errors.append(f"Festival calendar weekday mismatch {cal_iso}")
 
+    # 19. Solution 6: data/cities-2027.json (>=30 cities, clamped >=18:21 IST, DST), WhatsApp/print UX, 6-track leave planner, widget link
+    c33_path = os.path.join(ROOT, "data", "cities-2027.json")
+    if not os.path.isfile(c33_path):
+        errors.append("Missing data/cities-2027.json")
+    else:
+        c33 = json.loads(open(c33_path, "r", encoding="utf-8").read())
+        if len(c33) < 30:
+            errors.append(f"data/cities-2027.json has only {len(c33)} cities (expected >= 30)")
+        for c in c33:
+            if c.get("region") == "India":
+                m_st = re.match(r"(\d{1,2}:\d{2}\s+[AP]M)\s+IST", c.get("mar21_pradosh", ""))
+                if not m_st:
+                    errors.append(f"cities-2027.json Indian city {c.get('city')} bad mar21_pradosh")
+                else:
+                    dt_st = _dt.datetime.strptime(m_st.group(1), "%I:%M %p")
+                    if (dt_st.hour, dt_st.minute) < (18, 21):
+                        errors.append(f"cities-2027.json {c.get('city')} starts before 18:21 IST")
+                    if c.get("city") == "Kolkata" and not c.get("mar21_pradosh", "").startswith("6:21 PM IST"):
+                        errors.append("cities-2027.json Kolkata must start at 6:21 PM IST")
+
+    if "wa.me/?text=" not in idx_txt or "@media print" not in idx_txt or 'id="ics-btn"' not in idx_txt:
+        errors.append("index.html missing WhatsApp share, @media print, or .ics button")
+    for bad_pdf in ("jspdf", "html2pdf", "pdfmake"):
+        if bad_pdf in idx_txt.lower():
+            errors.append(f"index.html must not load heavy PDF library {bad_pdf}")
+
+    cal20_txt = open(os.path.join(ROOT, "blog", "holi-calendar-2026-2046", "index.html"), "r", encoding="utf-8").read()
+    for lp_marker in ("12/2/2023-JCA", "4418-F(P2)", "44027", "4611/Protocol", "19063", "705/", "March 26, 2027"):
+        if lp_marker not in cal20_txt:
+            errors.append(f"holi-calendar-2026-2046 missing Leave Planner marker {lp_marker!r}")
+
+    emb_txt = open(os.path.join(ROOT, "embed", "holi-2027-widget.html"), "r", encoding="utf-8").read()
+    if "best holi" in emb_txt.lower() or "HoliKabHai" not in emb_txt:
+        errors.append("embed/holi-2027-widget.html must use plain branded HoliKabHai attribution")
+
+    for w_iso, w_wd in [("2027-03-20", "Saturday"), ("2027-03-28", "Sunday"), ("2027-03-14", "Sunday"), ("2027-04-04", "Sunday")]:
+        if _dt.date.fromisoformat(w_iso).strftime("%A") != w_wd:
+            errors.append(f"DST/leave weekday mismatch {w_iso}")
+
     if errors:
         print("SEO VERIFICATION FAILED:")
         for e in errors:

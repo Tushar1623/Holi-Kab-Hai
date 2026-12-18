@@ -1030,8 +1030,9 @@ def render_press_page(data: dict, nav: dict) -> str:
         <li><strong>Holika Dahan Muhurat Rule:</strong> Performed during Bhadra-free Pradosh Kaal after sunset while Phalguna Purnima Tithi is active.</li>
         <li><strong>March 22 vs. March 23 Udaya Tithi Note:</strong> {html.escape(data['calendar_note'])} Read <a href="/blog/why-some-calendars-say-holi-23-march-2027/">Why Some Calendars Say Holi Is on March 23, 2027</a>.</li>
       </ul>
-      <h2>2027-Only JSON Endpoint</h2>
-      <p>Machine-readable 2027 dataset with status, license, and attribution: <a href="/data/holi-2027.json">/data/holi-2027.json</a>.</p>
+      <h2>2027-Only JSON Endpoints &amp; Shareable Leave Planner</h2>
+      <p>Machine-readable 2027 datasets with status, license, and attribution: <a href="/data/holi-2027.json">/data/holi-2027.json</a> &middot; <a href="/data/cities-2027.json">/data/cities-2027.json</a> (33 India, GCC &amp; NRI cities).</p>
+      <p>Shareable 6-track holiday graphic &amp; printable table: <a href="/assets/holi-2027-leave-planner.svg">Holi 2027 Leave Planner SVG</a> &middot; <a href="/blog/holi-calendar-2026-2046/">20-Year Holi Calendar &amp; Multi-Track Leave Planner</a>.</p>
       <h2>Live Countdown Widget Preview &amp; Embed Code</h2>
       <div style="margin:16px 0"><iframe src="/embed/holi-2027-widget.html" width="100%" height="230" style="border:0;border-radius:14px;max-width:440px" loading="lazy" title="Holi 2027 Countdown Widget Preview"></iframe></div>
       <pre id="embed-snippet">{html.escape(embed_code)}</pre>
@@ -1235,6 +1236,31 @@ def clean_pack_pages(generated_slugs: set[str], author: dict) -> int:
                 txt2 = txt2.replace("</head>", print_css, 1)
                 btn_html = '<div class="no-print" style="margin:12px 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center"><button type="button" onclick="window.print()" style="background:#5B21B6;color:#fff;border:0;padding:8px 14px;border-radius:8px;font-weight:700;cursor:pointer">Print Samagri Checklist</button><span style="font-size:.88rem;color:#5c5275">Check <a href="/blog/holika-dahan-2027-muhurat-timings/">City Muhurat &amp; Bhadra (avoid 2:31–4:20 AM)</a> &middot; <a href="/blog/holi-aarti-mantras-braj-songs/">Holi Aarti &amp; Mantras</a></span></div>\n      <div class="table-wrap">'
                 txt2 = txt2.replace('<div class="table-wrap">', btn_html, 1)
+        elif d == "holi-calendar-2026-2046":
+            if "6-Track Holi 2027 Leave Planner" not in txt2:
+                leave_html = (
+                    '<h2>Best Long-Weekend Holi Years (2027–2036) &amp; 6-Track Holi 2027 Leave Planner</h2>\n'
+                    '      <p>For 2027 (<strong>Sat, Mar 20 – Sun, Mar 28, 2027</strong> = 9 calendar days; Good Friday = <strong>Friday, March 26, 2027</strong>), required leave days depend on whether your workplace follows Panchang Mon Mar 22 or official Central/State notifications (see <a href="/blog/holi-2027-holiday-list/">Holi 2027 Holiday List</a>; Maharashtra State GAD remains pending as of Dec 2026 while CGEWCC Mumbai is Tue, Mar 23).</p>\n'
+                    '      <div class="no-print" style="margin:10px 0"><button type="button" onclick="window.print()" style="background:#5B21B6;color:#fff;border:0;padding:8px 14px;border-radius:8px;font-weight:700;cursor:pointer">Print / Save Leave Planner PDF</button></div>\n'
+                    '      <div class="tbl-scroll"><table aria-label="6-Track Holi 2027 Leave Planner (Mar 20 to Mar 28)"><thead><tr><th>Track / Jurisdiction</th><th>Official Holidays (Mar 22–26, 2027)</th><th>Leaves Needed for 9-Day Break</th></tr></thead><tbody>'
+                    '<tr><td>1. Panchang / Private Offices</td><td>Mon Mar 22 (Holi) + Fri Mar 26 (Good Friday)</td><td><strong>3 leaves</strong> (Tue 23, Wed 24, Thu 25)</td></tr>'
+                    '<tr><td>2. Central Govt Delhi (DoPT 12/2/2023-JCA)</td><td>Tue Mar 23 (Gazetted) + Fri Mar 26 (GF) · Mon Mar 22 RH</td><td><strong>2 leaves</strong> (Wed 24, Thu 25) + 1 RH (Mon 22)</td></tr>'
+                    '<tr><td>3. Gujarat (GAD GS/34/2026/.../4611/Protocol)</td><td>Tue Mar 23 (Dhuleti Public) + Fri Mar 26 (GF) · Mon Mar 22 Opt.</td><td><strong>2 leaves</strong> (Wed 24, Thu 25) + 1 Opt. (Mon 22)</td></tr>'
+                    '<tr><td>4. West Bengal (4418-F(P2)) &amp; Odisha (44027)</td><td>Mon Mar 22 + Tue Mar 23 + Fri Mar 26 (Public)</td><td><strong>2 leaves</strong> (Wed 24, Thu 25)</td></tr>'
+                    '<tr><td>5. Uttar Pradesh (GAD 705/तीन-2026-39(2)/2016)</td><td>Mon Mar 22 + Tue Mar 23 + Fri Mar 26 (Public) · Wed 24 RH</td><td><strong>1 leave</strong> (Thu 25) + 1 RH (Wed 24)</td></tr>'
+                    '<tr><td>6. Bihar (GAD 19063 / Gazette 1280)</td><td>Mon Mar 22 (Bihar Diwas) + Tue 23 + Wed 24 + Fri 26</td><td><strong>1 leave</strong> (Thu 25)</td></tr>'
+                    '</tbody></table></div>\n'
+                    '      <p><a href="/assets/holi-2027-leave-planner.svg">View / Download Shareable 2027 Leave Planner Graphic (SVG)</a></p>'
+                )
+                txt2 = re.sub(
+                    r"<h2>Best Long-Weekend Holi Years \(2027–2036\)</h2>\s*<p>.*?</p>",
+                    leave_html,
+                    txt2,
+                    count=1,
+                    flags=re.S,
+                )
+                print_css = '<style>@media print{.site-header,.site-footer,.breadcrumb,.category-badge,.meta-row,.disclaimer-box,.author-box,.related-box,.no-print,figure{display:none!important}.article-card{box-shadow:none;border:0;padding:0}}</style>\n</head>'
+                txt2 = txt2.replace("</head>", print_css, 1)
         if 'src="/assets/og-holi-2027.jpg"' not in txt2:
             m_h1 = re.search(r"<h1[^>]*>(.*?)</h1>", txt2, re.S | re.I)
             pack_alt = html.escape(re.sub(r"<[^>]+>", "", m_h1.group(1)).strip() if m_h1 else "Holi 2027 Guide", quote=True)
