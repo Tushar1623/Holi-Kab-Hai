@@ -63,6 +63,21 @@ Drop half a teaspoon of dry *gulal* into a glass of plain water and stir:
 
 Even certified herbal powders can irritate eyes or trigger sneezing if blown directly into someone's face. Always apply dry *gulal* gently to cheeks, avoid throwing handfuls near eyes, and pair safe colours with our [Before-Holi Skin Care Guide](/blog/skin-care-before-holi/).
 
+## Make Your Own Natural Holi Colors: 8-Shade DIY Recipe Table
+
+If you prefer making *gulal* at home from kitchen and botanical ingredients, these traditional combinations avoid heavy metals and industrial dyes:
+
+| Color | Main Ingredient(s) | Preparation Method | Skin Properties | Safe For |
+| :--- | :--- | :--- | :--- | :--- |
+| **Yellow** | Turmeric (*Haldi*) + Maize / Arrowroot Starch | Mix 2 tbsp turmeric with 1 cup starch; optionally add 2–3 drops sandalwood oil, sift, and store airtight | Anti-inflammatory, antiseptic | All skin types, children, pets |
+| **Green** | Dried Neem Leaves or Dried Henna (*Mehndi*) | Sun-dry leaves 3–4 days, blend to fine powder, sieve, and mix 1:3 with cornstarch | Antibacterial, cooling | All skin types, children (avoid henna for G6PD deficiency) |
+| **Pink / Rose** | Dried Rose Petals + Arrowroot Powder | Sun-dry petals 2–3 days (avoid stove heat), powder finely, mix 1:4 with arrowroot, add 2 drops rose water | Soothing, mildly astringent | Sensitive skin, babies |
+| **Red / Orange** | *Palash* (*Tesu*) Flowers / Madder Root (*Manjistha*) | Shade-dry *palash* flowers, powder, and mix 1:3 with starch (or boil *manjistha* root for wet colour) | Astringent, traditional Ayurvedic | Most skin types (patch test *manjistha*) |
+| **Blue** | Dried Indigo Leaves / Jacaranda Flowers | Boil 2 cups dried indigo leaves in 1 L water for 30 min, strain, mix with cornstarch, and air-dry overnight | Mildly antibacterial | Most adults (avoid on broken skin) |
+| **Purple** | Beetroot Powder + Cornstarch | Dehydrate sliced beetroot at 60°C for 2 hrs, powder, and blend 1:3 with cornstarch | Antioxidant betalain pigments | All skin types, children, elderly |
+| **Deep Orange** | Dried Marigold (*Genda*) Petals + Rice Flour | Sun-dry marigold petals 3–4 days, powder finely, mix 1:3 with rice flour + pinch of turmeric | Anti-inflammatory (*Calendula*) | Sensitive & allergy-prone skin |
+| **White** | Food-Grade Arrowroot, Cornstarch, or Rice Flour | Use plain sifted starch scented lightly with sandalwood or vetiver (*khus*) powder | Gentle, absorbent | Babies, elderly, sensitive skin |
+
 ## Frequently Asked Questions
 
 ### Does a "100% Herbal" sticker guarantee the powder is safe?

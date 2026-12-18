@@ -273,6 +273,15 @@ def main() -> int:
     if author.get("_is_draft") or author.get("name", "").startswith("DRAFT:"):
         warnings.append("AUTHOR_NAME is unfilled (DRAFT mode active; Person schema omitted)")
 
+    # 13. Homepage word-count guard, FAQ parity, and JS DOM safety
+    import subprocess
+    res_bloat = subprocess.run(
+        [sys.executable, os.path.join(ROOT, "scripts", "audit_homepage_bloat.py"), "--guard"],
+        capture_output=True, text=True,
+    )
+    if res_bloat.returncode != 0:
+        errors.append(f"Homepage bloat/DOM guard failed:\n{res_bloat.stdout}\n{res_bloat.stderr}")
+
     if errors:
         print("SEO VERIFICATION FAILED:")
         for e in errors:

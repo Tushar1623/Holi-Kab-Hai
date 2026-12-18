@@ -58,6 +58,10 @@ Holi's richness comes from the way multiple regional stories and ancient seasona
 2. **Classical Sanskrit drama:** King Harsha's 7th-century play *Ratnavali* vividly describes citizens sprinkling coloured water from bamboo *pichkaris* during the spring festival (*Vasantotsava*).
 3. **Temple & court art:** Medieval sculptures at Hampi and Pahari/Mughal miniature paintings depict royals and villagers alike celebrating with *abir* and *gulal*.
 
+## South India's Kaman Pandigai and Kama Dahanam
+
+In Tamil Nadu (*Kaman Pandigai*, காமன் பண்டிகை) and across Andhra Pradesh, Telangana, and parts of Karnataka (*Kama Dahanam*), the Phalgun Purnima bonfire commemorates the *Shiva Purana* and *Skanda Purana* account of **Kamadeva** and **Rati**. When Lord Shiva was absorbed in deep *tapasya* after Sati's passing, the gods sent Kamadeva to awaken his love for Parvati with a flower-strung bow. Struck by the arrow, Shiva opened his third eye and reduced Kamadeva's physical body to ashes—later restoring him in bodiless form as *Ananga* ("the Bodiless One") after Rati's devotion. Communities build effigies of Kamadeva and Rati from banana stems, sugarcane, and flowers and burn them on Phalguna Purnima night (**Sunday, 21 March 2027**), reflecting on restraint, devotion, and cosmic renewal.
+
 ## Frequently Asked Questions
 
 ### Which legend is celebrated on the night before Rangwali Holi?
