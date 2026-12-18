@@ -286,7 +286,94 @@ def main() -> int:
     if author.get("_is_draft") or author.get("name", "").startswith("DRAFT:"):
         warnings.append("AUTHOR_NAME is unfilled (DRAFT mode active; Person schema omitted)")
 
-    # 13. Homepage word-count guard, FAQ parity, and JS DOM safety
+    # 13. Visible og-holi-2027.jpg <img>, ImageObject schema, and semantic summary <table> checks
+    import struct
+    og_path = os.path.join(ROOT, "assets", "og-holi-2027.jpg")
+    og_bytes = open(og_path, "rb").read()
+    og_w = og_h = 0
+    idx_b = 2
+    while idx_b < len(og_bytes):
+        if og_bytes[idx_b] != 0xFF:
+            idx_b += 1
+            continue
+        mk = og_bytes[idx_b + 1]
+        if mk in (0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7, 0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF):
+            og_h, og_w = struct.unpack(">HH", og_bytes[idx_b + 5 : idx_b + 9])
+            break
+        if mk in (0xD8, 0xD9) or (0xD0 <= mk <= 0xD7):
+            idx_b += 2
+        else:
+            idx_b += 2 + struct.unpack(">H", og_bytes[idx_b + 2 : idx_b + 4])[0]
+    if og_w <= 0 or og_h <= 0:
+        errors.append("Could not read JPEG dimensions of assets/og-holi-2027.jpg")
+
+    expected_og_url = "https://holikabhai.co.in/assets/og-holi-2027.jpg"
+    img_check_files = [
+        os.path.join(ROOT, "index.html"),
+        os.path.join(ROOT, "hi", "index.html"),
+        os.path.join(ROOT, "bn", "index.html"),
+        os.path.join(ROOT, "hi", "holi-kab-hai-2027", "index.html"),
+    ] + [os.path.join(ROOT, "blog", s["slug"], "index.html") for s in states]
+    for slug in sorted(set(re.findall(r"<loc>https://holikabhai\.co\.in/blog/([^/]+)/</loc>", open(os.path.join(ROOT, "sitemap.xml"), "r", encoding="utf-8").read()))):
+        bp = os.path.join(ROOT, "blog", slug, "index.html")
+        if os.path.isfile(bp) and bp not in img_check_files:
+            img_check_files.append(bp)
+
+    for cf in img_check_files:
+        ctxt = open(cf, "r", encoding="utf-8", errors="ignore").read()
+        rel_cf = os.path.relpath(cf, ROOT)
+        m_img = re.search(r'<img\b[^>]*src=["\']/assets/og-holi-2027\.jpg["\'][^>]*>', ctxt, re.I)
+        if not m_img:
+            errors.append(f"{rel_cf} missing visible <img src='/assets/og-holi-2027.jpg'>")
+        else:
+            itag = m_img.group(0)
+            if f'width="{og_w}"' not in itag or f'height="{og_h}"' not in itag:
+                errors.append(f"{rel_cf} <img> missing exact width='{og_w}' height='{og_h}'")
+            if rel_cf.startswith("blog" + os.sep) or rel_cf.startswith("blog/"):
+                if 'loading="lazy"' in itag or 'fetchpriority="high"' not in itag or 'loading="eager"' not in itag:
+                    errors.append(f"{rel_cf} above-the-fold hero <img> must use loading='eager' fetchpriority='high'")
+        fp_count = len(re.findall(r'fetchpriority=["\']high["\']', ctxt, re.I))
+        if fp_count > 1:
+            errors.append(f"{rel_cf} has {fp_count} fetchpriority='high' attributes (max 1 allowed)")
+        # Check ImageObject in WebPage or Article JSON-LD
+        ld_ok = False
+        seen_ids = set()
+        webpage_count = 0
+        for blk in re.findall(r'<script[^>]*type="application/ld\+json"[^>]*>(.*?)</script>', ctxt, re.S | re.I):
+            try:
+                obj = json.loads(blk)
+            except Exception:
+                continue
+            for it in (obj if isinstance(obj, list) else [obj]):
+                if not isinstance(it, dict):
+                    continue
+                if it.get("@id"):
+                    if it["@id"] in seen_ids:
+                        errors.append(f"{rel_cf} duplicate JSON-LD @id: {it['@id']}")
+                    seen_ids.add(it["@id"])
+                if it.get("@type") == "WebPage":
+                    webpage_count += 1
+                    pio = it.get("primaryImageOfPage")
+                    if isinstance(pio, dict) and pio.get("url") == expected_og_url and pio.get("width") == og_w and pio.get("height") == og_h:
+                        ld_ok = True
+                elif it.get("@type") in ("Article", "BlogPosting"):
+                    im = it.get("image")
+                    if isinstance(im, dict) and im.get("url") == expected_og_url and im.get("width") == og_w and im.get("height") == og_h:
+                        ld_ok = True
+        if webpage_count > 1:
+            errors.append(f"{rel_cf} has {webpage_count} WebPage JSON-LD blocks (expected <= 1)")
+        if not ld_ok:
+            errors.append(f"{rel_cf} missing WebPage.primaryImageOfPage or Article.image ImageObject ({og_w}x{og_h})")
+
+    for tbl_f in [os.path.join(ROOT, "index.html")] + [os.path.join(ROOT, "blog", s["slug"], "index.html") for s in states]:
+        ttxt = open(tbl_f, "r", encoding="utf-8", errors="ignore").read()
+        rel_tf = os.path.relpath(tbl_f, ROOT)
+        if not re.search(r"<table\b[^>]*>.*?<thead>.*?<tbody>.*?</table>", ttxt, re.S | re.I):
+            errors.append(f"{rel_tf} missing semantic <table> with <thead> and <tbody>")
+        if not re.search(r"(overflow-x\s*:\s*auto|tbl-scroll|twrap|scroll-x)", ttxt, re.I):
+            errors.append(f"{rel_tf} missing responsive table overflow wrapper")
+
+    # 14. Homepage word-count guard, FAQ parity, and JS DOM safety
     import subprocess
     res_bloat = subprocess.run(
         [sys.executable, os.path.join(ROOT, "scripts", "audit_homepage_bloat.py"), "--guard"],
