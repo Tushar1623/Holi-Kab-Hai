@@ -410,6 +410,23 @@ def main() -> int:
             if ph in stxt:
                 errors.append(f"blog/{slug}/index.html contains placeholder {ph}")
 
+    # 16. Homepage factual & footer data-nosnippet guard
+    idx_txt = open(os.path.join(ROOT, "index.html"), "r", encoding="utf-8").read()
+    for bad_pat, bad_lbl in [
+        (r"~4:00\s*PM", "~4:00 PM"),
+        (r"~6:00\s*PM", "~6:00 PM"),
+        (r"~6:30\s*PM[–-]midnight", "~6:30 PM–midnight"),
+        (r"February\s+12[–-]13", "February 12–13"),
+        (r"Thu,\s*March\s*9,\s*2028", "Thu, March 9, 2028"),
+        (r"Sat,\s*Mar\s*8,\s*202[678]", "Sat, Mar 8 (2026-2028)"),
+    ]:
+        if re.search(bad_pat, idx_txt, re.I):
+            errors.append(f"index.html contains stale/wrong date or timing: {bad_lbl}")
+    if not re.search(r"<(?:div|span|section)\b[^>]*\bdata-nosnippet\b", idx_txt, re.I):
+        errors.append("index.html missing data-nosnippet on a div, span, or section")
+    if re.search(r"<footer\b[^>]*\bdata-nosnippet\b", idx_txt, re.I):
+        errors.append("index.html puts data-nosnippet directly on <footer> (unsupported by Google)")
+
     if errors:
         print("SEO VERIFICATION FAILED:")
         for e in errors:
