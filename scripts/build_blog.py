@@ -1117,6 +1117,20 @@ def clean_pack_pages(generated_slugs: set[str], author: dict) -> int:
                 )
                 txt2 = txt2.replace("<td>Holashtak Begins (Ashtami)</td>", "<td>Start Date (Phalguna Shukla Ashtami)</td>", 1)
                 txt2 = txt2.replace("<td>Holashtak Ends (Holika Dahan)</td>", "<td>End Date (Holika Dahan)</td>", 1)
+        elif d == "lathmar-holi-2027-barsana":
+            new_t = "Lathmar Holi 2027: Mar 16 Barsana &amp; Mar 17 Nandgaon Dates"
+            new_d = "Expected Lathmar Holi 2027 dates: Barsana Tue Mar 16, Nandgaon Wed Mar 17, Laddu Holi Mar 15. Check crowd entry timings, gear checklist, and safety tips."
+            txt2 = re.sub(r"<title>.*?</title>", f"<title>{new_t}</title>", txt2, count=1, flags=re.S)
+            txt2 = re.sub(r'<meta\s+property="og:title"\s+content="[^"]*"\s*/?>', f'<meta property="og:title" content="{new_t}" />', txt2, count=1)
+            txt2 = re.sub(r'<meta\s+name="description"\s+content="[^"]*"\s*/?>', f'<meta name="description" content="{new_d}" />', txt2, count=1)
+            txt2 = re.sub(r'<meta\s+property="og:description"\s+content="[^"]*"\s*/?>', f'<meta property="og:description" content="{new_d}" />', txt2, count=1)
+        elif d == "mathura-vrindavan-holi-2027":
+            new_t = "Mathura &amp; Vrindavan Holi 2027: 10-Day Braj Schedule"
+            new_d = "Plan Mathura &amp; Vrindavan Holi 2027 with the 10-day Braj schedule: Laddu Holi (Mar 15), Barsana Lathmar (Mar 16), Phoolon Holi (Mar 18), Huranga (Mar 23)."
+            txt2 = re.sub(r"<title>.*?</title>", f"<title>{new_t}</title>", txt2, count=1, flags=re.S)
+            txt2 = re.sub(r'<meta\s+property="og:title"\s+content="[^"]*"\s*/?>', f'<meta property="og:title" content="{new_t}" />', txt2, count=1)
+            txt2 = re.sub(r'<meta\s+name="description"\s+content="[^"]*"\s*/?>', f'<meta name="description" content="{new_d}" />', txt2, count=1)
+            txt2 = re.sub(r'<meta\s+property="og:description"\s+content="[^"]*"\s*/?>', f'<meta property="og:description" content="{new_d}" />', txt2, count=1)
         if 'src="/assets/og-holi-2027.jpg"' not in txt2:
             m_h1 = re.search(r"<h1[^>]*>(.*?)</h1>", txt2, re.S | re.I)
             pack_alt = html.escape(re.sub(r"<[^>]+>", "", m_h1.group(1)).strip() if m_h1 else "Holi 2027 Guide", quote=True)
